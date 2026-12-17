@@ -26,7 +26,7 @@ export function runAlfieLayer1Evals() {
     { id: 'EXT-EN-09', locale: 'en', gold: { intent: 'EXPENSE_MILEAGE', country: 'GB', date: '2026-12-11', amount: 63.0 }, pred: { intent: 'EXPENSE_MILEAGE', country: 'GB', date: '2026-12-11', amount: 63.0 } },
     { id: 'EXT-DE-10', locale: 'de', gold: { intent: 'PTO_ROLLOVER_NOTICE', country: 'DE', date: '2026-12-31', docType: 'BURLG_NOTICE' }, pred: { intent: 'PTO_ROLLOVER_NOTICE', country: 'DE', date: '2026-12-31', docType: 'BURLG_NOTICE' } },
     { id: 'EXT-JA-11', locale: 'ja', gold: { intent: 'HOLIDAY_WORK_LOG', country: 'JP', date: '2026-12-18', docType: 'NONE' }, pred: { intent: 'HOLIDAY_WORK_LOG', country: 'JP', date: '2026-12-18', docType: 'NONE' } },
-    // Realistic OCR variance: crumpled handwritten tip line missed -> triggers Tier-1 employee confirmation (never silent payroll error)
+    // Realistic OCR variance: crumpled handwritten tip line missed -> triggers employee confirmation (self-fix) (never silent payroll error)
     { id: 'EXT-DE-12', locale: 'de', gold: { intent: 'EXPENSE_HOSPITALITY', country: 'DE', date: '2026-12-15', amount: 94.5, vatId: 'DE118492031' }, pred: { intent: 'EXPENSE_HOSPITALITY', country: 'DE', date: '2026-12-15', amount: 94.5, vatId: null } }
   ];
 
@@ -99,12 +99,12 @@ export function runAlfieLayer1Evals() {
       id: 'VER-06', name: 'Valid FR 39h explanation (25% OT, exact €1,680) passes verifier',
       expectPass: true,
       check: () => verifyAlfieExplanation(frClean, {
-        text: 'Compliant and Tier-0 cleared: 35h base + 4h at 25% statutory premium (€1,680).',
+        text: 'Compliant and auto-cleared: 35h base + 4h at 25% statutory premium (€1,680).',
         citedRulePack: 'FR-CDT-2026.4', statedGrossPay: frClean.grossPay, statedOtPct: 25
       })
     },
     {
-      id: 'VER-07', name: '[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h Tier-0 week -> CAUGHT',
+      id: 'VER-07', name: '[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h auto-clear week -> CAUGHT',
       expectPass: false,
       check: () => verifyAlfieExplanation(frClean, {
         text: 'Hard block: You cannot submit 39 hours in France because it is illegal.',

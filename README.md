@@ -2,13 +2,13 @@
 
 [![Launch-gate test harness](https://github.com/bhanupsc-thakur/pebl-lifecycle-case-study/actions/workflows/evals.yml/badge.svg)](https://github.com/bhanupsc-thakur/pebl-lifecycle-case-study/actions/workflows/evals.yml)
 
-**Lifecycle Guard.** Alfie deflects 83.5% of Pebl support tickets, but time-off tickets fell only 18% (Pebl, June 2026). Requests that change pay still go through a local specialist. This proposal puts a deterministic rules engine between "employee submits" and "payroll pays": AI handles intake and explanation, the engine decides, and specialists handle real exceptions. The MVP covers Time and statutory leave in 6 owned-entity markets, gated by 2 payroll cycles of shadow mode. Expenses follow on the same engine.
+**Lifecycle Guard.** Alfie deflects 83.5% of Pebl support tickets, but time-off tickets fell only 18% (Pebl, June 2026). Requests that change pay still go through a local specialist. This proposal puts a deterministic rules engine between "employee submits" and "payroll pays": AI handles intake and explanation, the engine decides, and specialists handle real exceptions. Checks go live in 3 markets by Week 6 in advise mode; auto-approval turns on only after 2 payroll cycles prove it. Expenses follow on the same engine, on top of Expensify rather than replacing it. The case is grounded in public user reviews, Pebl's own help centre, a competitor scan (Deel, Remote, Oyster) and outside benchmarks (EY, NFP).
 
 ## Links (GitHub Pages)
 
 - Hub: https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/
-- Write-up (4 pages, printable): https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/docs/case-study-writeup.html
-- Deck (15 slides, 30 min): https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/deck/
+- Write-up (5 pages, printable): https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/docs/case-study-writeup.html
+- Deck (17 slides, 30 min): https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/deck/
 - Prototype: https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/prototype/
 - Test harness: https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/evals/
 
@@ -16,12 +16,12 @@
 
 | Item | File | Notes |
 | :--- | :--- | :--- |
-| Write-up | [`docs/case-study-writeup.html`](./docs/case-study-writeup.html) · [`docs/01-case-study-writeup.md`](./docs/01-case-study-writeup.md) | Problem and sizing, approach, assumptions, cuts, MVP plan, PRD excerpt, metrics. |
+| Write-up | [`docs/case-study-writeup.html`](./docs/case-study-writeup.html) · [`docs/01-case-study-writeup.md`](./docs/01-case-study-writeup.md) | Problem with user evidence and sizing, competitors and why now, approach, assumptions, cuts, plan (incl. expenses), PRD excerpt, metrics, sources. |
 | Deck | [`deck/index.html`](./deck/index.html) | Speaker notes (`N`), timer (`T`), slide grid (`G`). |
 | Talk track | [`docs/02-panel-presentation-guide.md`](./docs/02-panel-presentation-guide.md) | Timing, demo script, tailoring by audience. |
 | Q&A prep | [`docs/03-panel-qa-prep.md`](./docs/03-panel-qa-prep.md) | Likely questions with short answers. |
 | Appendix | [`docs/04-architecture-and-prd-specs.md`](./docs/04-architecture-and-prd-specs.md) | Data boundaries, rule precedence, Japan Art. 36 rule format, cutoff state machine, metric queries. |
-| Prototype | [`prototype/index.html`](./prototype/index.html) | Employee, client admin and specialist views on one rules engine. Self-contained. |
+| Prototype | [`prototype/index.html`](./prototype/index.html) | Guided 6-step demo (employee, client admin, Pebl specialist). Each screen shows a decision slip: the rules engine's decision on top, Alfie's checked explanation below. Self-contained, works offline. |
 | Test harness | [`evals/`](./evals/) | Shows how launch gates run in CI. See the note below. |
 
 ## About the test harness
@@ -46,3 +46,7 @@ node evals/run_all_evals.mjs   # Node 18+, no dependencies
 | 65 owned entities, 185+ countries, 200+ local experts | Pebl website and rebrand announcement |
 | ~2,200 specialist hours/month per 10k employees; ~800 saved (~36%) | My estimate; inputs to validate in Week 1 |
 | ~1.5x headcount headroom overall (~2.5x in launch markets) | Follows from the line above |
+| ~$24 per employee per month in time-related payroll errors; $339 per error | EY survey for Paycom, Oct 2026 |
+| Half of US employers spend 3+ hours per leave case | NFP 2026 US Leave Management Report |
+| Deel PTO agent and Payroll AI; Deel $599 / Remote $699 / Pebl $399 per seat | Deel, The Big Deel 2026; Multiplier pricing comparison |
+| Expenses: Expensify capture, twice-monthly payout, non-compliant claims grossed up via payroll | Pebl help centre |

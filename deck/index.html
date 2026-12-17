@@ -244,7 +244,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <span class="brand-pill"><span class="brand-dot"></span> Pebl Case Study · Sr. PM, Time</span>
-      <span id="slideCounter" style="color:#94A3B8; font-weight:600;">Slide 1 / 15</span>
+      <span id="slideCounter" style="color:#94A3B8; font-weight:600;">Slide 1 / 17</span>
       <span id="pacingBadge" style="color:#6EE7B7; font-size:12px;">0:00–0:01 · Opening</span>
     </div>
     <div class="topbar-controls">
@@ -258,8 +258,9 @@
     </div>
   </header>
 
+  <main class="stage-wrap">
     <!-- 1 TITLE -->
-    <section class="slide hero active" data-title="Title" data-time="0:00–1:00 · Opening" data-notes="Thanks for having me. I'll spend about 20 minutes on this and leave the rest for questions, but please interrupt any time. The short version: Alfie is already very good at answering questions. The next step is having it handle requests that change someone's pay, like timesheets, leave and expenses. That only works if Pebl can trust the decision without a specialist checking it, so my proposal is built around a rules engine that makes the call, with Alfie on either side of it. I'll cover the problem, the approach, a short demo, what I'd test first, what I'd cut, the MVP, and how we'd measure it.">
+    <section class="slide hero active" data-title="Title" data-time="0:00–1:00 · Opening" data-notes="Thanks for having me. I'll spend about 23 minutes and leave the rest for questions, but please interrupt any time. The short version: Alfie is already very good at answering questions. The next step is handling requests that change someone's pay: timesheets, leave and expenses. That only works if Pebl can trust the decision without a specialist checking it, so the proposal is built around a rules engine that makes the call, with Alfie on either side of it. I'll cover the problem with some evidence, where competitors are, the approach, a short demo, what I'd test first and cut, the plan, and how we'd measure it.">
       <div>
         <div class="eyebrow">Pebl · Core Employee Experience &amp; Workforce Management</div>
         <h1 class="s-title">Lifecycle Guard: automating Time, Leave and Expenses without adding compliance risk</h1>
@@ -268,22 +269,22 @@
       <div class="grid-3" style="margin-top: 12px;">
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
           <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; font-weight: 700;">Problem</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Alfie deflects 83.5% of tickets, but time-off tickets fell only 18%. Requests that change pay still go through a specialist.</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Alfie deflects 83.5% of tickets, but time-off tickets fell only 18%. Requests that change pay still go through a person, and delay is users' top complaint.</div>
         </div>
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
           <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #6EE7B7; font-weight: 700;">Approach</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">AI explains, a deterministic rules engine decides, specialists handle real exceptions.</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Check at the moment of entry. AI explains, a deterministic rules engine decides, specialists handle real exceptions.</div>
         </div>
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
           <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #FCD34D; font-weight: 700;">Plan</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Time and statutory leave in 6 owned-entity markets first, gated by 2 payroll cycles of shadow mode. Expenses next, on the same engine.</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Checks live in 3 markets by Week 6. Auto-approval only after 2 payroll cycles prove it. Expenses next, on the same engine.</div>
         </div>
       </div>
       <div class="s-footer"><span>30 minutes · questions welcome throughout</span><span class="pg"></span></div>
     </section>
 
     <!-- 2 PROBLEM -->
-    <section class="slide" data-title="Alfie answers well; requests still need a person" data-time="1:00–3:00 · Problem" data-notes="Start with what's already working. Pebl's June announcement reported 98.2% deflection on hiring and compliance questions and 83.5% overall. Leave Forecasting shipped in November, pay slips in Alfie at the end of November, and the new sidebar last week. But time-off tickets only fell 18%. My read is that this isn't a model quality problem. An answer doesn't change anything, so it's safe to automate. A timesheet or a leave request changes someone's pay and can create a legal obligation for Pebl as the employer, so a specialist still checks it before cutoff. The gap is a decision Pebl can trust without a person.">
+    <section class="slide" data-title="Alfie answers well; requests still need a person" data-time="1:00–3:00 · Problem" data-notes="Start with what's already working. Pebl reported 98.2% deflection on hiring and compliance questions and 83.5% overall. But time-off tickets fell only 18%. An answer doesn't change anything, so it's safe to automate. A timesheet or leave request changes someone's pay and creates a legal obligation for Pebl, so a person still checks it. The right side is what users and Pebl's own help centre say. Delay is the top complaint on G2. A Capterra reviewer says slow turnaround puts HR compliance at risk. And expenses run on two systems: Expensify plus Pebl's expense team, with anything non-compliant grossed up into monthly payroll. Be honest that ratings are positive overall; these are signals to test in Week 1.">
       <div class="s-header">
         <div class="eyebrow">01 · The problem</div>
         <h2 class="s-title">Alfie answers questions well. Requests that change pay still need a person.</h2>
@@ -297,24 +298,23 @@
               <div class="bar-row"><div class="bar-label">All support tickets</div><div class="bar-track"><div class="bar-fill" style="width:83.5%; background:#2563EB;"></div></div><div class="bar-val">83.5%</div></div>
               <div class="bar-row"><div class="bar-label">Time-off tickets</div><div class="bar-track"><div class="bar-fill" style="width:18%; background:#DC2626;"></div></div><div class="bar-val">18%</div></div>
             </div>
-            <p style="font-size:12px; color:var(--subtle); margin-top:10px;">Recent building blocks: Alfie Workforce Agent (Jun), Leave Forecasting (Nov 6), pay slips in Alfie (Nov 30), Ask Alfie sidebar (Dec 11).</p>
+            <p style="margin-top:10px;">An answer is read-only. A timesheet, leave request or expense changes pay, and Pebl carries the liability if it's wrong. So a person still checks it.</p>
           </div>
           <div class="card brand">
-            <h3>Why the gap</h3>
+            <h3>What users and Pebl's help centre say</h3>
             <ul>
-              <li>An answer is read-only. A timesheet, leave request or expense changes pay.</li>
-              <li>As legal employer, Pebl carries the liability if that pay is wrong.</li>
-              <li>So a local specialist checks most submissions by hand before payroll cutoff.</li>
-              <li><strong>What's missing is a decision Pebl can trust without a person in the loop.</strong> A better chatbot won't supply it.</li>
+              <li><strong>Delay is the top complaint.</strong> "Delays" is the most-mentioned negative in Pebl's G2 reviews.</li>
+              <li><strong>Slow turnaround is a compliance risk.</strong> A Capterra reviewer says long turnaround for admins and employees puts HR compliance at risk. A Trustpilot reviewer's accrued sick time was never approved.</li>
+              <li><strong>Expenses span two systems.</strong> Submitted in Expensify, approved by Pebl's expense team. Non-compliant claims are grossed up and paid with monthly payroll; compliant ones twice a month.</li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="s-footer"><span>Source: Pebl Alfie Workforce Agent announcement, June 2026; Pebl platform updates</span><span class="pg"></span></div>
+      <div class="s-footer"><span>Sources: Pebl announcement (Jun 2026); G2, Capterra, Trustpilot via Gloroots and The Best EOR; Pebl help centre</span><span class="pg"></span></div>
     </section>
 
     <!-- 3 SIZING -->
-    <section class="slide" data-title="What it costs today" data-time="3:00–4:00 · Sizing" data-notes="This is a back-of-envelope model, not Pebl data, and the first thing I'd do in Week 1 is replace every input with real numbers. Per 10,000 supported employees: about 15,000 submissions a month, about 65% touched by a specialist, 12 minutes for routine items and 45 for statutory leave. That's about 2,200 hours a month, roughly 14 people, or 3 to 4.5% of a 399-dollar seat. If the 6 launch markets are about 60% of that load and we take out 60% of touches there, we save about 800 hours, about 36% overall. Be precise here: that's 2.5x headroom in the launch markets, but about 1.5x across the whole business. On risk, the penalties differ a lot by country, and for an EOR the bigger cost is losing the client's trust.">
+    <section class="slide" data-title="What it costs today" data-time="3:00–4:00 · Sizing" data-notes="This is my back-of-envelope model, and I'd replace every input with real data in Week 1. Per 10,000 supported employees: about 15,000 submissions a month, about 65% touched, 12 minutes routine and 45 for statutory leave. That's about 2,200 hours, roughly 14 people, or 3 to 4.5% of a 399-dollar seat. Two outside checks: EY's 2026 survey for Paycom puts time-related payroll errors at about 24 dollars per employee per month, the same order as my number, and NFP finds half of US employers spend 3 or more hours per leave case, so my 45 minutes is conservative. Savings: about 800 hours, 36%. Be precise: 2.5x headroom in launch markets, 1.5x overall.">
       <div class="s-header">
         <div class="eyebrow">02 · Sizing (per 10,000 supported employees · my estimates, replaced with real data in Week 1)</div>
         <h2 class="s-title">Roughly 14 specialists' worth of manual checks per 10k employees</h2>
@@ -326,23 +326,56 @@
           <div class="card emerald"><div class="kpi-num" style="color:#059669;">~800</div><div class="kpi-label">Hours saved a month (~36%)</div><p style="font-size:12px; margin-top:6px;">−60% touches in 6 launch markets carrying ~60% of load</p></div>
           <div class="card emerald"><div class="kpi-num" style="color:#059669;">1.5x</div><div class="kpi-label">Headcount growth before adding specialists</div><p style="font-size:12px; margin-top:6px;">~2.5x within the launch markets</p></div>
         </div>
-        <div class="card red">
-          <h3>The other side: a wrong automated decision is a wrong paycheck</h3>
-          <ul>
-            <li><strong>California:</strong> PAGA penalties per employee, per pay period, on top of unpaid overtime.</li>
-            <li><strong>Japan:</strong> an Article 36 violation carries up to ¥300k or 6 months' imprisonment, plus possible public naming.</li>
-            <li><strong>France:</strong> back-pay of overtime premiums and URSSAF reassessment.</li>
-          </ul>
-          <p style="margin-top:6px;">For an EOR, the larger cost is the client's trust, which is why the design never lets the model make the call.</p>
+        <div class="grid-2">
+          <div class="card brand">
+            <h3>Outside checks</h3>
+            <ul>
+              <li><strong>EY for Paycom (2026):</strong> time-related payroll errors cost ~$290k a year per 1,000 employees (~$24 per employee per month); $339 per error.</li>
+              <li><strong>NFP (2026):</strong> half of US employers spend 3+ hours per leave case, so my 45 minutes is conservative.</li>
+            </ul>
+          </div>
+          <div class="card red">
+            <h3>A wrong automated decision is a wrong paycheck</h3>
+            <ul>
+              <li><strong>California:</strong> PAGA penalties per employee, per pay period.</li>
+              <li><strong>Japan:</strong> Art. 36 violation up to ¥300k or 6 months, plus possible public naming.</li>
+              <li><strong>France:</strong> back-pay of overtime premiums.</li>
+            </ul>
+          </div>
         </div>
       </div>
       <div class="s-footer"><span>Inputs to validate: submission volume, touch rate, handle time, market mix</span><span class="pg"></span></div>
     </section>
 
-    <!-- 4 WHY HARD -->
-    <section class="slide" data-title="Why this is hard" data-time="4:00–5:00 · Problem depth" data-notes="Quick grounding for anyone outside HR and legal. The three workflows look like separate features, but each depends on country rules that vary a lot, sit in layers of statute, collective agreement, client policy and contract, and change pay or tax. Underneath they need the same things: versioned rules, a check before submit, an audit trail and a clean handoff to payroll. That's why I build the engine once, for Time and Leave first, and add Expenses on top.">
+    <!-- 4 COMPETITION -->
+    <section class="slide" data-title="Why now, and where Pebl can win" data-time="4:00–5:00 · Competition" data-notes="Competitors are moving from answering to acting. Deel announced a PTO agent that checks policy and local law for managers, and Payroll AI that catches anomalies before the cycle. Remote's time tracking is mostly for records. So 'AI that handles leave' will be table stakes in 2027 deals. Where Pebl can win: check at the moment of entry and explain it to the employee, which is the cheapest point to fix anything. Pebl's own entities mean the party making the decision is the party with the liability. Pebl is the cheapest of the three, so manual work hurts its margin most. And compliance is Pebl's brand; this makes it visible to the client admin, the paying customer. Say that you'd confirm Deel's exact behavior in a demo.">
       <div class="s-header">
-        <div class="eyebrow">03 · Why this is hard</div>
+        <div class="eyebrow">03 · Why now</div>
+        <h2 class="s-title">Competitors are automating leave. Pebl can win by checking earlier and explaining.</h2>
+      </div>
+      <div class="s-body" style="gap:12px;">
+        <table>
+          <thead><tr><th style="width:16%;">Provider</th><th style="width:52%;">What it says it automates</th><th>What that leaves open</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Deel</strong> ($599/seat)</td><td>Custom overtime rules ("availability varies by country"). 2026: a PTO agent that checks policy and local law for managers; Payroll AI that flags anomalies before the cycle.</td><td>Checks help managers and payroll after the employee submits (to confirm in a demo).</td></tr>
+            <tr><td><strong>Remote</strong> ($699/seat)</td><td>Time tracking mainly for records; affects pay only for overtime in some countries.</td><td>Little guidance while entering time.</td></tr>
+            <tr><td><strong>Oyster</strong></td><td>Automated workflows for time off and expenses.</td><td>Routing rather than rule checking.</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-4">
+          <div class="card emerald"><h3>Check at entry</h3><p>The cheapest point to fix an error: no rework, no correction run ($339 each).</p></div>
+          <div class="card emerald"><h3>Liability-backed</h3><p>In 65 owned entities, the decision comes from the legal employer.</p></div>
+          <div class="card emerald"><h3>Margin</h3><p>At $399 vs $599–699, manual work per seat hurts Pebl most.</p></div>
+          <div class="card emerald"><h3>Brand</h3><p>Makes Pebl's compliance promise visible to the paying admin.</p></div>
+        </div>
+      </div>
+      <div class="s-footer"><span>Sources: Deel (Big Deel 2026, Time Tracking), Remote Help Center, Multiplier pricing comparison</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 5 WHY HARD -->
+    <section class="slide" data-title="Why this is hard" data-time="5:00–6:00 · Problem depth" data-notes="Quick grounding for anyone outside HR and legal. The three workflows look like separate features, but each depends on country rules that vary a lot, sit in layers of statute, collective agreement, client policy and contract, and change pay or tax. Underneath they need the same plumbing: versioned rules, a check before submit, an audit trail and a clean handoff to payroll. That's why I build the engine once, for Time and Leave first, and add Expenses on top.">
+      <div class="s-header">
+        <div class="eyebrow">04 · Why this is hard</div>
         <h2 class="s-title">Three workflows, the same underlying problem</h2>
       </div>
       <div class="s-body">
@@ -352,7 +385,7 @@
             <h3 style="margin-top:8px;">Time &amp; attendance</h3>
             <ul>
               <li><strong>France:</strong> 35h week; +25% for hours 36–43, +50% beyond; 10h/day and 48h/week max; <em>forfait jours</em> (218 days) for some staff.</li>
-              <li><strong>Japan:</strong> Art. 36 agreement: 45h/month, 360h/year; special clause up to 720h/year, 80h 2–6-month average, &lt;100h in any month; 50% rate above 60h/month.</li>
+              <li><strong>Japan:</strong> Art. 36: 45h/month, 360h/year; special clause up to 720h/year, 80h 2–6-month average, &lt;100h in any month; 50% rate above 60h/month.</li>
               <li><strong>US:</strong> FLSA exempt vs. non-exempt; California daily OT (&gt;8h 1.5x, &gt;12h 2x) and meal breaks.</li>
             </ul>
           </div>
@@ -361,16 +394,16 @@
             <h3 style="margin-top:8px;">Leave</h3>
             <ul>
               <li><strong>Protected windows:</strong> Germany <em>Mutterschutz</em> 6 weeks before / 8 after birth, then <em>Elternzeit</em>.</li>
-              <li><strong>Who pays:</strong> German sick pay moves from employer to health insurer after 6 weeks.</li>
-              <li><strong>Documents and expiry:</strong> UK fit note after 7 days; in Germany, the employer must warn staff before carried-over holiday lapses.</li>
+              <li><strong>Who pays:</strong> German sick pay moves from employer to health insurer after 6 weeks; UK SSP is paid from day 1 since April 2026.</li>
+              <li><strong>Documents and expiry:</strong> UK fit note after 7 days; in Germany, the employer must remind staff before carried-over holiday lapses.</li>
             </ul>
           </div>
           <div class="card white">
             <span class="pill slate">Phase 2</span>
             <h3 style="margin-top:8px;">Expenses</h3>
             <ul>
-              <li><strong>VAT/GST:</strong> supplier tax ID and itemized receipt above local thresholds (Germany: €250).</li>
-              <li><strong>Caps:</strong> meal and per-diem limits; the excess becomes a taxable benefit.</li>
+              <li><strong>VAT/GST:</strong> full invoice with supplier tax ID above local thresholds (Germany: €250).</li>
+              <li><strong>Caps:</strong> meal and per-diem limits; the excess becomes taxable.</li>
               <li><strong>Mileage:</strong> statutory rates (e.g., HMRC 45p/mile, Germany €0.30/km), updated yearly.</li>
             </ul>
           </div>
@@ -380,17 +413,17 @@
       <div class="s-footer"><span>Rules evaluated in order: statute → collective agreement / entity policy → client policy → contract</span><span class="pg"></span></div>
     </section>
 
-    <!-- 5 USERS -->
-    <section class="slide" data-title="Who it's for" data-time="5:00–6:00 · Users" data-notes="Three users, and all three lose today. Employees find out about local rules when something is rejected. Client admins, often in the US, don't know whether approving overtime in Japan is legal, and late approvals hold up payroll. Specialists' workload grows with headcount. The goal for each is in the right-hand column.">
+    <!-- 6 USERS -->
+    <section class="slide" data-title="Who it's for" data-time="6:00–6:30 · Users" data-notes="Three users, and all three lose today. Employees find out about local rules when something is rejected. Client admins, often in the US, don't know whether approving overtime in Japan is legal, and late approvals hold up payroll. Specialists' workload grows with headcount.">
       <div class="s-header">
-        <div class="eyebrow">04 · Users</div>
+        <div class="eyebrow">05 · Users</div>
         <h2 class="s-title">Three users, three different jobs to be done</h2>
       </div>
       <div class="s-body">
         <table>
           <thead><tr><th style="width:20%;">User</th><th style="width:40%;">Today</th><th>With Lifecycle Guard</th></tr></thead>
           <tbody>
-            <tr><td><strong>Supported employee</strong></td><td>Learns local rules when something is rejected. Leave pay is unclear. Waits days for approval.</td><td>Sees the rule and the pay impact before submitting. Most items approved the same day.</td></tr>
+            <tr><td><strong>Supported employee</strong></td><td>Learns local rules when something is rejected. Leave pay is unclear. Expense status lives in two systems.</td><td>Sees the rule and the pay impact before submitting. Most items approved the same day.</td></tr>
             <tr><td><strong>Client admin / manager</strong></td><td>Unsure whether approving overtime or leave abroad is legal. Late approvals hold up payroll.</td><td>Items already checked against local law. Batch-approve the clean ones. Reminders before cutoff.</td></tr>
             <tr><td><strong>Pebl local specialist</strong></td><td>Workload grows with headcount. Cutoff crunch. Chasing documents.</td><td>Sees only real exceptions, each with documents, applicable rules and pay impact.</td></tr>
           </tbody>
@@ -399,10 +432,10 @@
       <div class="s-footer"><span>Partner countries: Alfie collects a complete, pre-checked packet for the in-country partner</span><span class="pg"></span></div>
     </section>
 
-    <!-- 6 APPROACH -->
-    <section class="slide" data-title="Approach: AI explains, rules decide" data-time="6:00–8:00 · Approach" data-notes="This is the main decision in the proposal. Even a 99% accurate model makes 1,000 wrong decisions per 100,000 submissions, and each one is a wrong paycheck. So the model never makes the compliance call. Alfie handles intake and explanation, and every explanation is checked against the engine's verdict before it's shown. If they disagree, Alfie falls back to a template. The rules engine reads from HRIS and the leave ledger, doesn't keep its own copy of the data, and returns pass, warn, block or send to a specialist, with the pay impact and an audit record. Routing estimates are assumptions I'd confirm in shadow mode. In partner countries, Pebl doesn't run payroll, so nothing auto-clears there.">
+    <!-- 7 APPROACH -->
+    <section class="slide" data-title="Approach: AI explains, rules decide" data-time="6:30–8:00 · Approach" data-notes="This is the main decision in the proposal. Even a 99% accurate model makes 1,000 wrong decisions per 100,000 submissions, and each one is a wrong paycheck. So the model never makes the compliance call. Alfie handles intake and explanation, and every explanation is checked against the engine's verdict before it's shown. If they disagree, Alfie falls back to a template. The rules engine reads from HRIS and the leave ledger, keeps no copy of the data, and returns pass, warn, block or send to a specialist, with the pay impact and an audit record. The split estimates are assumptions I'd confirm. In partner countries nothing auto-clears.">
       <div class="s-header">
-        <div class="eyebrow">05 · Approach</div>
+        <div class="eyebrow">06 · Approach</div>
         <h2 class="s-title">AI explains, rules decide, people handle exceptions</h2>
         <p class="s-sub">Even a 99%-accurate model makes 1,000 wrong decisions per 100,000 submissions. So the model never makes the compliance call.</p>
       </div>
@@ -423,13 +456,13 @@
           <div class="card red"><h3>Specialist · est. 5–10%</h3><p>Arrives as a prepared case with documents and rules.</p></div>
         </div>
       </div>
-      <div class="s-footer"><span>Split estimates are assumptions, confirmed in shadow mode</span><span class="pg"></span></div>
+      <div class="s-footer"><span>Split estimates are assumptions, confirmed in advise mode</span><span class="pg"></span></div>
     </section>
 
-    <!-- 7 DESIGN & ENG -->
-    <section class="slide" data-title="Design and engineering choices" data-time="8:00–9:00 · Choices" data-notes="Two columns for the two audiences. On design, the idea is to prevent problems at entry rather than reject them afterwards, and to always show why. On engineering, the important things are no duplicate data, a clean answer for edits after payroll lock, a cutoff process that never delays base pay, and defaulting to a specialist whenever the engine is unsure. One correction to my own first draft: carrying unapproved overtime to the next cycle is only allowed where local pay-timing law permits. Otherwise it goes to a specialist before cutoff.">
+    <!-- 8 DESIGN & ENG -->
+    <section class="slide" data-title="Design and engineering choices" data-time="8:00–9:00 · Choices" data-notes="Two columns for the two audiences. On design, prevent problems at entry rather than reject them afterwards, and always show why. On engineering: no duplicate data, a clean answer for edits after payroll lock, a cutoff process that never delays base pay, and defaulting to a specialist whenever the engine is unsure. Carrying unapproved overtime to the next cycle is only allowed where local pay-timing law permits; otherwise it goes to a specialist before cutoff.">
       <div class="s-header">
-        <div class="eyebrow">06 · Design and engineering</div>
+        <div class="eyebrow">07 · Design and engineering</div>
         <h2 class="s-title">The choices that make it trustworthy</h2>
       </div>
       <div class="s-body">
@@ -450,7 +483,7 @@
               <li><strong>Edits after payroll lock</strong> create an adjustment dated to the original period.</li>
               <li><strong>Cutoff:</strong> reminders at 72h and 24h (backup admin); base pay always runs on time; unapproved OT carries over only where local law allows.</li>
               <li><strong>Fail safe:</strong> unmapped agreements or timeouts go to a specialist, never a silent pass.</li>
-              <li><strong>Rules as code:</strong> each rule pack ships with test cases and a replay against past periods (Phase 2 lets Legal Ops author them).</li>
+              <li><strong>Rules as code:</strong> each rule pack ships with test cases and a replay against past periods.</li>
             </ul>
           </div>
         </div>
@@ -458,27 +491,29 @@
       <div class="s-footer"><span>Next: 7-minute demo</span><span class="pg"></span></div>
     </section>
 
-    <!-- 8 DEMO -->
-    <section class="slide hero" data-title="Demo" data-time="9:00–16:00 · Demo (7 min)" data-notes="Switch to the prototype. Four moments. One: Kenji in Tokyo goes over the Japan Article 36 monthly limit. Show the inline block, the Why panel and the special-clause request, then open the rule inspector to show the multi-month checks. Two: Camille in Paris submits a clean week that auto-clears; switch her to forfait jours to show the form change. Three: switch to the client admin for batch approval and the cutoff reminders, then the specialist view to resolve Kenji's case. Four: Germany, maternity timeline and who pays what, the holiday reminder, and a Munich dinner receipt over €250 without a full invoice as a Phase 2 preview. Say once that everything on screen is demo data with fictional employees.">
+    <!-- 9 DEMO -->
+    <section class="slide hero" data-title="Demo" data-time="9:00–16:00 · Demo (7 min)" data-notes="Switch to the prototype and open the demo guide along the bottom; it walks the six moments in order. One: Kenji in Tokyo goes over the Japan monthly overtime limit. Point at the decision panel: the top half is the rules engine, the bottom half is Alfie explaining it, and the explanation is checked against the decision. Two: Camille in Paris submits a clean week that clears without anyone touching it. Three: the client admin approves the checked items before cutoff. Four: the Pebl specialist resolves Kenji's case from one prepared view. Five: Hannah plans maternity leave in Germany and sees who pays what. Six: a Munich dinner receipt over 250 euros without a full invoice, as the Phase 2 preview. Say once that everything is demo data.">
       <div>
-        <div class="eyebrow">07 · Demo</div>
-        <h2 class="s-title">Working prototype: three users, one rules engine</h2>
-        <p class="s-sub">Self-contained; no backend. The rules engine behind it is the same code the test harness runs.</p>
+        <div class="eyebrow">08 · Demo</div>
+        <h2 class="s-title">Working prototype: every screen shows the decision and the explanation side by side</h2>
+        <p class="s-sub">Self-contained, no backend, demo data. Uses the same rules as the engine the test harness checks.</p>
       </div>
-      <div class="grid-4" style="margin-top:14px;">
-        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#93C5FD; font-weight:700;">1 · BLOCK AT ENTRY</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Kenji (Tokyo) crosses the Art. 36 monthly limit; requests a special-clause exception.</div></div>
-        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#6EE7B7; font-weight:700;">2 · AUTO-CLEAR</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Camille (Paris) submits a clean week; the form adapts for <em>forfait jours</em>.</div></div>
-        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#FCD34D; font-weight:700;">3 · ADMIN &amp; SPECIALIST</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Batch-approve before cutoff; the specialist resolves Kenji's case in one view.</div></div>
-        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#FCA5A5; font-weight:700;">4 · LEAVE &amp; EXPENSES</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">German maternity pay split and holiday-expiry notice; Phase 2 VAT receipt check.</div></div>
+      <div class="grid-3" style="margin-top:14px;">
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#93C5FD; font-weight:700;">1 · OVER A LIMIT</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Kenji (Tokyo) goes over Japan's monthly overtime limit and requests an exception.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#6EE7B7; font-weight:700;">2 · CLEARS ITSELF</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Camille (Paris) submits a clean week; nobody needs to touch it.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#FCD34D; font-weight:700;">3 · BEFORE CUTOFF</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">The client admin approves all checked items in one go.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#FCA5A5; font-weight:700;">4 · PREPARED CASE</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">The Pebl specialist resolves Kenji's case from one view.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#C4B5FD; font-weight:700;">5 · LEAVE PLAN</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Hannah (Berlin) plans maternity leave and sees who pays what.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#94A3B8; font-weight:700;">6 · PHASE 2</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">A receipt over €250 without a full invoice is caught at upload.</div></div>
       </div>
-      <div style="margin-top:18px;"><a class="tb-btn demo-cta" href="../prototype/index.html" target="_blank" style="font-size:14px; padding:10px 16px;">Open prototype ↗</a></div>
-      <div class="s-footer"><span>Demo data throughout · fictional employees · rules engine is real code</span><span class="pg"></span></div>
+      <div style="margin-top:16px;"><a class="tb-btn demo-cta" href="../prototype/index.html" target="_blank" style="font-size:14px; padding:10px 16px;">Open prototype ↗</a></div>
+      <div class="s-footer"><span>Demo data throughout · fictional employees</span><span class="pg"></span></div>
     </section>
 
-    <!-- 9 ASSUMPTIONS -->
-    <section class="slide" data-title="Assumptions and what I'd test first" data-time="16:00–18:00 · Assumptions" data-notes="I don't have Pebl's data, so the plan rests on five assumptions, each with a cheap way to check it. A5, payroll accepting adjustments through an API, is the biggest delivery risk, which is why it's a Week-1 spike. The launch gate is shadow mode over two real monthly payroll cycles, roughly Weeks 5 to 12. Auto-clear turns on per market only if it agrees with specialists at least 99.5% of the time and never passes something they blocked. I want to be upfront about the test harness I built. The test cases are synthetic and I wrote them, so it shows how the gates would run in CI. It doesn't prove the targets are reachable on Pebl data.">
+    <!-- 10 ASSUMPTIONS -->
+    <section class="slide" data-title="Assumptions and what I'd test first" data-time="16:00–17:30 · Assumptions" data-notes="I don't have Pebl's data, so the plan rests on five assumptions, each with a cheap way to check it. A5, payroll accepting adjustments through an API, is the biggest delivery risk, so it's a Week-1 spike. The launch gate uses advise mode: from Week 6 the checks run live but people still approve everything, so we can compare the engine with specialists for free over two monthly payroll cycles. Be upfront about the test harness: the test cases are synthetic and I wrote them, so it shows how the gates would run in CI, not that the targets are reachable on Pebl data.">
       <div class="s-header">
-        <div class="eyebrow">08 · Assumptions and first tests</div>
+        <div class="eyebrow">09 · Assumptions and first tests</div>
         <h2 class="s-title">Five assumptions, each with a cheap test, before anything auto-clears</h2>
       </div>
       <div class="s-body" style="gap:12px;">
@@ -486,24 +521,24 @@
           <thead><tr><th style="width:5%;">#</th><th style="width:55%;">Assumption</th><th>How I'd check it</th></tr></thead>
           <tbody>
             <tr><td>A1</td><td>6 owned-entity markets (US, UK, DE, FR, JP, CA) drive 55–65% of manual Time and Leave hours.</td><td>Week 1: 90 days of tickets and handle time by country and type.</td></tr>
-            <tr><td>A2</td><td>70–80% of timesheets and routine leave are clean once rules are encoded.</td><td>Shadow mode over 2 payroll cycles.</td></tr>
+            <tr><td>A2</td><td>70–80% of timesheets and routine leave are clean once rules are encoded.</td><td>Advise mode over 2 payroll cycles.</td></tr>
             <tr><td>A3</td><td>40%+ of specialist leave time is chasing documents and working out who pays.</td><td>Week 2: shadow 8 specialists across regions.</td></tr>
             <tr><td>A4</td><td>Showing the rule before submit gets &gt;75% of employees to self-fix, without hurting CSAT.</td><td>Weeks 2–3: prototype test with 12 users.</td></tr>
             <tr><td>A5</td><td>Payroll accepts OT and leave adjustments via API without re-architecture.</td><td>Week 1 spike with Payroll and HRIS eng. <strong>Biggest delivery risk.</strong></td></tr>
           </tbody>
         </table>
         <div class="grid-2">
-          <div class="card emerald"><h3>Launch gate · Weeks 5–12</h3><p>Engine runs silently beside specialists in FR, US-CA and JP for 2 monthly cycles. Auto-clear per market only if: ≥99.5% agreement, 0 false passes, extraction F1 ≥98.5% on real labeled requests.</p></div>
+          <div class="card emerald"><h3>Launch gate · Weeks 6–14</h3><p>Checks run live in advise mode; people still approve. Auto-clear per market only after 2 monthly cycles show ≥99.5% agreement, 0 false passes, and extraction F1 ≥98.5% on real labeled requests.</p></div>
           <div class="card amber"><h3>About the test harness</h3><p>I built the engine and a CI test harness for this case. The test cases are synthetic and written by me, so they show the gates working. They aren't evidence the targets hold on Pebl data.</p></div>
         </div>
       </div>
       <div class="s-footer"><span>If Week-1 data shows expenses cost more hours than Time, I swap Phase 1 and 2</span><span class="pg"></span></div>
     </section>
 
-    <!-- 10 CUTS -->
-    <section class="slide" data-title="What I cut" data-time="18:00–19:00 · Trade-offs" data-notes="Four things I deliberately left out. All 185 countries, because encoding every labor code up front delays launch by a year and the long tail runs on partner payroll anyway. Expenses in Phase 1, because overtime and leave errors are wage violations while expense errors are usually fixable next cycle; it's also the core of this role. Letting AI do the math or file with governments, for the reasons on the approach slide. And importing client handbooks automatically, because handbooks often fall below local minimums.">
+    <!-- 11 CUTS -->
+    <section class="slide" data-title="What I cut" data-time="17:30–18:30 · Trade-offs" data-notes="Four things I deliberately left out. All 185 countries, because encoding every labor code up front delays launch by a year. Expenses in Phase 1, because overtime and leave errors are wage violations while expense errors cost money but are fixable; Time and Leave are also the core of this role. Replacing Expensify, because capture already works; the problem is what happens after it. And letting AI do the math or file with governments.">
       <div class="s-header">
-        <div class="eyebrow">09 · Trade-offs</div>
+        <div class="eyebrow">10 · Trade-offs</div>
         <h2 class="s-title">What's not in the MVP, and why</h2>
       </div>
       <div class="s-body">
@@ -511,59 +546,101 @@
           <thead><tr><th style="width:24%;">Not in MVP</th><th style="width:46%;">Why</th><th>When</th></tr></thead>
           <tbody>
             <tr><td><strong>All 185 countries</strong></td><td>Encoding every labor code up front delays launch by a year; long-tail countries are low volume and run on partner payroll.</td><td>6 markets → 20+ in Phase 2; partner packets elsewhere.</td></tr>
-            <tr><td><strong>Expenses in Phase 1</strong></td><td>OT and leave errors are wage violations; expense errors are usually fixable next cycle. Core of a Time PM's charter.</td><td>Phase 2, same engine.</td></tr>
+            <tr><td><strong>Expenses in Phase 1</strong></td><td>OT and leave errors are wage violations; expense errors cost money (gross-up, slower payout) but are fixable. Core of a Time PM's charter.</td><td>Phase 2, same engine.</td></tr>
+            <tr><td><strong>Replacing Expensify</strong></td><td>Receipt capture works and employees know it. The pain is after capture.</td><td>Phase 2 adds the check and one status view on top.</td></tr>
             <tr><td><strong>AI doing the math or government filings</strong></td><td>Models get boundary math wrong; government portals change without notice.</td><td>Engine computes; specialists sign filings.</td></tr>
-            <tr><td><strong>Auto-importing client handbooks</strong></td><td>Handbooks often fall below local minimums, which would encode illegal defaults.</td><td>Guided setup that enforces statutory floors.</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="s-footer"><span>Also out: shift kiosks and biometrics (not Pebl's typical worker); external trackers come in via API later</span><span class="pg"></span></div>
+      <div class="s-footer"><span>Also out: shift kiosks and biometrics; auto-importing client handbooks (they often fall below local minimums)</span><span class="pg"></span></div>
     </section>
 
-    <!-- 11 PLAN -->
-    <section class="slide" data-title="MVP plan" data-time="19:00–20:00 · Plan" data-notes="The six launch markets aren't just high volume. They cover four different kinds of rules: daily overtime and exempt status in the US, a 35-hour week with tiers in France, multi-window caps in Japan, and split-payer leave with expiry rules in Germany, the UK and Canada. If the engine handles those four, adding similar countries is mostly configuration. Auto-clear turns on market by market after the shadow gate, so the earliest real automation is around Week 12.">
+    <!-- 12 PLAN -->
+    <section class="slide" data-title="Plan" data-time="18:30–19:30 · Plan" data-notes="The key change from a typical plan: value ships by Week 6, not Week 14. The pre-check and prepared cases carry no auto-approval risk, so they go live early in advise mode, and those same live checks are the shadow mode for auto-clear. France, California and Japan first because they cover three different kinds of overtime rule; Germany, the UK and Canada add split-payer leave and holiday expiry. Auto-clear turns on market by market from around Week 14.">
       <div class="s-header">
-        <div class="eyebrow">10 · Plan</div>
-        <h2 class="s-title">Six markets that cover four kinds of rules, then scale</h2>
+        <div class="eyebrow">11 · Plan</div>
+        <h2 class="s-title">Value by Week 6, automation only once it's proven</h2>
       </div>
       <div class="s-body">
-        <div class="grid-3">
+        <div class="grid-4">
+          <div class="card white">
+            <span class="pill slate">Weeks 1–5</span>
+            <h3 style="margin-top:8px;">Build</h3>
+            <ul>
+              <li>Data audit and payroll API spike</li>
+              <li>Rules for France, California, Japan</li>
+            </ul>
+          </div>
           <div class="card brand">
-            <span class="pill blue">Weeks 1–12</span>
-            <h3 style="margin-top:8px;">Phase 1: Time and statutory leave</h3>
+            <span class="pill blue">Week 6</span>
+            <h3 style="margin-top:8px;">First value</h3>
             <ul>
-              <li>US (Fed/CA/NY), FR, JP, DE, UK, CA</li>
-              <li>Rules engine, timesheet pre-check, leave assistant (builds on Leave Forecasting), specialist queue</li>
-              <li>Shadow mode Weeks 5–12; auto-clear per market after the gate</li>
+              <li>Pre-check and prepared cases live in 3 markets</li>
+              <li>Advise mode: people still approve</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <span class="pill green">Weeks 6–14</span>
+            <h3 style="margin-top:8px;">Prove, then automate</h3>
+            <ul>
+              <li>2 payroll cycles compared with specialists</li>
+              <li>Add Germany, UK, Canada</li>
+              <li>Auto-clear per market from ~Week 14</li>
             </ul>
           </div>
           <div class="card white">
-            <span class="pill slate">Weeks 13–24</span>
-            <h3 style="margin-top:8px;">Phase 2: Expenses and 20+ markets</h3>
+            <span class="pill slate">Weeks 15–26</span>
+            <h3 style="margin-top:8px;">Expenses and 20+ markets</h3>
             <ul>
-              <li>Receipt reading + deterministic VAT/GST, meal-cap and mileage checks</li>
-              <li>Rule authoring for Legal Ops; each pack needs ≥25 test cases + 30-day replay</li>
-              <li>API for external time trackers</li>
-            </ul>
-          </div>
-          <div class="card white">
-            <span class="pill slate">Months 6–12</span>
-            <h3 style="margin-top:8px;">Phase 3: Cross-module checks</h3>
-            <ul>
-              <li>Work logged during leave</li>
-              <li>Travel that triggers tax residency</li>
-              <li>Alerts 10 days before cutoff</li>
+              <li>Check at receipt upload</li>
+              <li>Legal Ops authors rules (≥25 tests + 30-day replay)</li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="s-footer"><span>4 rule types: daily OT + exempt (US) · 35h tiers (FR) · multi-window caps (JP) · split-payer leave + expiry (DE/UK/CA)</span><span class="pg"></span></div>
+      <div class="s-footer"><span>Months 7–12: cross-module checks (work logged during leave, tax residency, alerts 10 days before cutoff)</span><span class="pg"></span></div>
     </section>
 
-    <!-- 12 PRD -->
-    <section class="slide" data-title="PRD excerpt" data-time="20:00–21:00 · PRD" data-notes="This is the experience-level slice of the PRD: the timesheet pre-check and the leave assistant. The write-up has the full version with edge cases. The two I'd call out are the cutoff behavior, where base pay always runs on time, and the medical-detail rule for client admins.">
+    <!-- 13 EXPENSES -->
+    <section class="slide" data-title="Expenses in Phase 2" data-time="19:30–20:30 · Expenses" data-notes="The brief asked for all three, so here is expenses concretely. Today, from Pebl's own help centre: employees submit in Expensify, Pebl's expense team approves, compliant claims are paid twice a month, and non-compliant ones are grossed up as taxable pay and paid with monthly payroll, with status in a different system. The fix is not a new expense tool. Keep Expensify for capture and run the same rules engine at upload, so the missing invoice is fixed before submit, more claims take the fast path, fewer get grossed up, and there's one status. The metrics are fast-path share, grossed-up claims, and expense-team touches.">
       <div class="s-header">
-        <div class="eyebrow">11 · PRD excerpt</div>
+        <div class="eyebrow">12 · Expenses in Phase 2</div>
+        <h2 class="s-title">Move more claims onto the fast path, without replacing Expensify</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card red">
+            <h3>Today (Pebl help centre)</h3>
+            <ul>
+              <li>Submitted in Expensify; approved by Pebl's expense team.</li>
+              <li>Compliant claims paid on two dates a month.</li>
+              <li>Non-compliant claims grossed up as taxable pay and paid with monthly payroll. The client pays the tax on top.</li>
+              <li>Status lives in Expensify or the Global Work Platform, depending on the route.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Phase 2</h3>
+            <ul>
+              <li>Keep Expensify for capture.</li>
+              <li>At upload, Alfie reads the receipt and the engine checks invoice thresholds, VAT IDs, meal caps and mileage rates.</li>
+              <li>The employee fixes problems before submitting, not after a rejection.</li>
+              <li>One status for every expense in the Global Work Platform.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card white"><div class="kpi-label">Fast-path share</div><p>Claims paid twice-monthly vs grossed up</p></div>
+          <div class="card white"><div class="kpi-label">Grossed-up claims per 1k employees</div><p>Each one costs the client tax on top</p></div>
+          <div class="card white"><div class="kpi-label">Expense-team touches</div><p>Rejections and back-and-forth avoided</p></div>
+        </div>
+      </div>
+      <div class="s-footer"><span>Source: Pebl help centre, Expensify reimbursement and non-compliant expense FAQs</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 14 PRD -->
+    <section class="slide" data-title="PRD excerpt" data-time="20:30–21:00 · PRD" data-notes="This is the experience-level slice of the PRD: the timesheet pre-check and the leave assistant. The write-up has the full version with edge cases. Call out the cutoff behavior, where base pay always runs on time, and the medical-detail rule for client admins.">
+      <div class="s-header">
+        <div class="eyebrow">13 · PRD excerpt</div>
         <h2 class="s-title">Timesheet pre-check and leave assistant</h2>
       </div>
       <div class="s-body">
@@ -572,8 +649,8 @@
           <tbody>
             <tr><td>FR-1</td><td>Employee</td><td>As hours are entered, show progress against local limits, the OT split and gross pay impact (incl. public holidays) in &lt;200ms. Form adapts to contract type. "Why?" shows the rule and its source.</td></tr>
             <tr><td>FR-2</td><td>Employee</td><td>Warning → confirm. Block → "adjust to the limit", "request an exception" or "ask a specialist" with context attached.</td></tr>
-            <tr><td>FR-3</td><td>Employee</td><td>Describe leave in plain language → dates, protection period, who pays, missing documents. Medical details hidden from admins. Warns before holiday expires.</td></tr>
-            <tr><td>FR-4</td><td>Client admin</td><td>One-click approval for clean items. Reminders at 72h / 24h. Base pay always on time; unapproved OT carries over only where law allows.</td></tr>
+            <tr><td>FR-3</td><td>Employee</td><td>Describe leave in plain language → dates, protection period, who pays, missing documents. Medical details hidden from admins. Reminds before holiday would lapse.</td></tr>
+            <tr><td>FR-4</td><td>Client admin</td><td>One-click approval for checked items. Reminders at 72h / 24h. Base pay always on time; unapproved OT carries over only where law allows.</td></tr>
             <tr><td>FR-5</td><td>Specialist</td><td>Exceptions only, each with documents, rules, deadlines and pay impact; approve and sync to payroll in one step.</td></tr>
           </tbody>
         </table>
@@ -581,10 +658,10 @@
       <div class="s-footer"><span>Edge cases in write-up: post-lock edits, inherited tenure, cross-midnight shifts, unmapped agreements</span><span class="pg"></span></div>
     </section>
 
-    <!-- 13 METRICS -->
-    <section class="slide" data-title="How we'd know it worked" data-time="21:00–22:00 · Metrics" data-notes="The north star pairs automation with correctness: paid correctly, with no specialist touch and no later correction. I don't know the baseline; the 65% touch estimate implies it's at most about 35%, and I'd measure it in Week 1. The compliance metric needs care, because you can't count breaches you don't see. So specialists re-check a random 2% of auto-cleared items every week, and any miss pauses auto-clear for that rule pack. The gaming metric catches people logging 44.5 hours in Japan while actually working more.">
+    <!-- 15 METRICS -->
+    <section class="slide" data-title="How we'd know it worked" data-time="21:00–22:00 · Metrics" data-notes="The north star pairs automation with correctness: paid correctly, with no specialist touch and no later correction. I don't know the baseline; the 65% touch estimate implies it's at most about 35%, and I'd measure it in Week 1. You can't count breaches you don't see, so specialists re-check a random 2% of auto-cleared items every week, and any miss pauses auto-clear for that rule pack. The gaming metric catches people logging 44.5 hours in Japan while actually working more. And time-off deflection, Pebl's own 18% number, should move.">
       <div class="s-header">
-        <div class="eyebrow">12 · Metrics</div>
+        <div class="eyebrow">14 · Metrics</div>
         <h2 class="s-title">One north star, with guardrails that stop us gaming it</h2>
       </div>
       <div class="s-body" style="gap:12px;">
@@ -603,31 +680,31 @@
             <tr><td><strong>Speed</strong></td><td>Median time to approval: timesheets / leave plan</td><td>&lt;6h / &lt;24h</td></tr>
             <tr><td><strong>Compliance</strong></td><td>Breaches found in a weekly random 2% re-check of auto-cleared items</td><td>0; any miss pauses that rule pack</td></tr>
             <tr><td><strong>Quality</strong></td><td>Wrongful blocks / later payroll corrections</td><td>&lt;3% / &lt;0.5%</td></tr>
-            <tr><td><strong>Gaming</strong></td><td>Hours bunching just under limits (44.5–45h JP, 7.9h CA)</td><td>Alert above normal</td></tr>
+            <tr><td><strong>Customers</strong></td><td>Time-off ticket deflection (today 18%); CSAT; self-fix rate</td><td>≥65%; ≥4.6/5; ≥75%</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="s-footer"><span>Also tracked: employee and admin CSAT (≥4.6/5), self-fix rate (≥75%)</span><span class="pg"></span></div>
+      <div class="s-footer"><span>Also watched: hours bunching just under limits (44.5–45h JP, 7.9h CA) as a sign of under-reporting</span><span class="pg"></span></div>
     </section>
 
-    <!-- 14 RISKS -->
-    <section class="slide" data-title="Risks" data-time="22:00–23:00 · Risks" data-notes="Four risks I'd watch. Specialists re-checking everything anyway would wipe out the savings, so they help write the test cases and see shadow results directly. Under-reporting below caps is the subtle one, handled by making exceptions easy and watching for bunching. Annual law changes are why rules need to be authorable by Legal Ops with tests. And big clients who track time elsewhere come in through the same engine via API.">
+    <!-- 16 RISKS -->
+    <section class="slide" data-title="Risks" data-time="22:00–23:00 · Risks" data-notes="Four risks. Specialists re-checking everything would wipe out the savings, so they co-write the test cases and see advise-mode results directly. Under-reporting below caps is the subtle one, handled by making exceptions easy and watching for bunching. Annual law changes are why rules need to be authorable by Legal Ops with tests. And competitors moving fast: Deel already announced a PTO agent, which is why value ships by Week 6.">
       <div class="s-header">
-        <div class="eyebrow">13 · Risks</div>
+        <div class="eyebrow">15 · Risks</div>
         <h2 class="s-title">What could go wrong</h2>
       </div>
       <div class="s-body">
         <div class="grid-2">
-          <div class="card white"><h3>Specialists don't trust it and re-check everything</h3><p>They co-write the test cases, see shadow results first-hand, and auto-clear starts with standard weeks before overtime.</p></div>
+          <div class="card white"><h3>Specialists don't trust it and re-check everything</h3><p>They co-write the test cases, see advise-mode results first-hand, and auto-clear starts with standard weeks before overtime.</p></div>
           <div class="card white"><h3>Employees under-report to avoid a block</h3><p>Blocks are explained, not punitive; requesting an exception takes 2 clicks; bunching just below caps alerts Legal Ops.</p></div>
-          <div class="card white"><h3>Annual law changes swamp engineering</h3><p>Rules carry effective dates; Legal Ops authors them in Phase 2 with required tests and replay.</p></div>
-          <div class="card white"><h3>Large clients track time in other tools</h3><p>The engine is also an API, so imported timesheets get the same checks.</p></div>
+          <div class="card white"><h3>Annual law changes swamp engineering</h3><p>Rules carry effective dates; Legal Ops authors them in Phase 2 with required tests and replay. (UK sick pay changed in April 2026.)</p></div>
+          <div class="card white"><h3>Competitors ship first</h3><p>Deel has announced a PTO agent. Shipping the pre-check by Week 6 puts something visible in front of clients early.</p></div>
         </div>
       </div>
       <div class="s-footer"><span>Biggest delivery risk remains A5: payroll accepting adjustments via API</span><span class="pg"></span></div>
     </section>
 
-    <!-- 15 Q&A -->
+    <!-- 17 Q&A -->
     <section class="slide hero" data-title="Questions" data-time="23:00–30:00 · Q&amp;A" data-notes="Open it up. If there's a lull, ask the panel the three questions on screen. They're the things that would change my plan the most, and asking them shows you know where your own assumptions are weakest.">
       <div>
         <div class="eyebrow">Questions</div>
@@ -640,7 +717,6 @@
       </div>
       <div class="s-footer"><span>Write-up · prototype · test harness linked from the case study hub</span><span class="pg"></span></div>
     </section>
-
   </main>
 
   <aside class="notes-drawer" id="notesDrawer">

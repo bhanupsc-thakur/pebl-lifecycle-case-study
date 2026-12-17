@@ -4,43 +4,49 @@ Deck: `deck/index.html` (arrow keys to move, `N` for notes, `T` for the timer, `
 
 ## The three lines to land
 
-1. **Problem:** Alfie answers questions well (83.5% deflection), but requests that change pay still go through a specialist (time-off tickets down only 18%).
-2. **Approach:** AI explains, a deterministic rules engine decides, specialists handle real exceptions. The model never makes the compliance call.
-3. **Plan:** Time and statutory leave in 6 owned-entity markets first, with nothing auto-cleared until 2 payroll cycles of shadow mode pass. Expenses next, on the same engine.
+1. **Problem:** Alfie answers questions well (83.5% deflection), but requests that change pay still go through a person (time-off tickets down only 18%). Delay is users' top complaint.
+2. **Approach:** check at the moment of entry. AI explains, a deterministic rules engine decides, specialists handle real exceptions. The model never makes the compliance call.
+3. **Plan:** checks live in 3 markets by Week 6 in advise mode. Auto-approval only after 2 payroll cycles prove it. Expenses next, on the same engine and without replacing Expensify.
 
 ## Timing
 
 | Time | Slide | What to say (short version) |
 | :--- | :--- | :--- |
 | 0:00–1:00 | 1 · Title | The three lines above. Invite interruptions. |
-| 1:00–3:00 | 2 · Problem | Credit what Pebl shipped (Workforce Agent, Leave Forecasting, pay slips, sidebar). Then the 18%. Answers are read-only; submissions change pay. |
-| 3:00–4:00 | 3 · Sizing | Say "my estimate" out loud. ~2,200 hrs/mo per 10k employees; ~800 saved; **~1.5x overall, ~2.5x in launch markets**. Don't round up. |
-| 4:00–5:00 | 4 · Why it's hard | Pick one example per column. Close on "same plumbing, build once." |
-| 5:00–6:00 | 5 · Users | One sentence per user. |
-| 6:00–8:00 | 6 · Approach | The 1,000-per-100k line. Explanation check before display. Partner countries never auto-clear. |
-| 8:00–9:00 | 7 · Choices | Design: prevent, show why, fit the contract. Eng: no duplicate data, base pay always on time, fail to a specialist. |
-| 9:00–16:00 | 8 · Demo | See below. Hard stop at 16:00. |
-| 16:00–18:00 | 9 · Assumptions | A5 (payroll API) is the biggest risk. Read the test-harness caveat out loud before anyone asks. |
-| 18:00–19:00 | 10 · Cuts | Expenses in Phase 2, and that you'd swap if Week-1 data says so. |
-| 19:00–20:00 | 11 · Plan | Six markets = four kinds of rules. Earliest real auto-clear ~Week 12. |
-| 20:00–21:00 | 12 · PRD | Call out FR-4 (base pay always on time) and medical details hidden from admins. |
-| 21:00–22:00 | 13 · Metrics | Baseline unknown (≤35%). How you measure "zero breaches": weekly 2% random re-check. |
-| 22:00–23:00 | 14 · Risks | Under-reporting below caps is the one people don't expect. |
-| 23:00–30:00 | 15 · Q&A | If it goes quiet, ask the three questions on screen. |
+| 1:00–3:00 | 2 · Problem | Credit what Pebl shipped. Then the 18%. Then the evidence: delay is the top G2 complaint, slow turnaround is a compliance risk, expenses span two systems. Say ratings are positive overall. |
+| 3:00–4:00 | 3 · Sizing | Say "my estimate" out loud. ~2,200 hrs/mo per 10k; EY and NFP as outside checks; **~1.5x overall, ~2.5x in launch markets**. |
+| 4:00–5:00 | 4 · Why now | Deel's PTO agent makes this table stakes. Pebl wins by checking at entry, with liability-backed decisions, and it matters most at $399/seat. |
+| 5:00–6:00 | 5 · Why it's hard | One example per column. Close on "same plumbing, build once." |
+| 6:00–6:30 | 6 · Users | One sentence per user. |
+| 6:30–8:00 | 7 · Approach | The 1,000-per-100k line. Explanation check before display. Partner countries never auto-clear. |
+| 8:00–9:00 | 8 · Choices | Prevent, show why, fit the contract. Base pay always on time; fail to a specialist. |
+| 9:00–16:00 | 9 · Demo | See below. Hard stop at 16:00. |
+| 16:00–17:30 | 10 · Assumptions | A5 (payroll API) is the biggest risk. Advise mode doubles as shadow mode. Read the test-harness caveat before anyone asks. |
+| 17:30–18:30 | 11 · Cuts | Expenses in Phase 2; not replacing Expensify. Swap if Week-1 data says so. |
+| 18:30–19:30 | 12 · Plan | Value by Week 6, auto-clear from ~Week 14. |
+| 19:30–20:30 | 13 · Expenses | Today's two-speed flow from Pebl's own help centre; check at upload; three metrics. |
+| 20:30–21:00 | 14 · PRD | FR-4 (base pay always on time) and medical details hidden from admins. |
+| 21:00–22:00 | 15 · Metrics | Baseline unknown (≤35%). "Zero breaches" is measured with a weekly 2% re-check. |
+| 22:00–23:00 | 16 · Risks | Under-reporting below caps; competitors shipping first. |
+| 23:00–30:00 | 17 · Q&A | If it goes quiet, ask the three questions on screen. |
 
-If you're running long, cut slides 5 and 7 to one sentence each. Never cut slide 9.
+If you're running long, cut slides 5, 6 and 8 to one sentence each. Never cut slides 9, 10 or 13.
 
 ## Demo (7 minutes)
 
-1. **Kenji, Tokyo (2 min).** Add hours until he crosses the Art. 36 monthly limit. Show the inline block, click "Why?", then click "Request an exception". Open the rule inspector to show the multi-month checks.
-2. **Camille, Paris (1.5 min).** Submit a clean week and show it auto-clear. Switch her contract to *forfait jours* and show the form change to a day count.
-3. **Client admin, then specialist (2 min).** Click "Approve all checked items" and point at the cutoff banner. Switch to the specialist view and approve Kenji's case.
-4. **Germany (1.5 min).** Hannah's maternity timeline and who-pays split, then the holiday reminder. Finish on the Munich dinner receipt (over €250, no full invoice) as the Phase 2 preview.
+Open the prototype and turn on **Demo guide** (bottom bar). It walks six scenes in order; click each number as you go. Say once at the start that everything is demo data with fictional employees.
 
-Everything on screen is demo data with fictional employees; say so once at the start. The rules engine behind it is real code.
+1. **Kenji, Tokyo: over a limit (1.5 min).** He's over Japan's 45-hour monthly overtime limit. Point at the decision panel on the right: the top half is the rules engine (decision, rules applied in order, pay), the bottom half is Alfie explaining it, with a line confirming the explanation matches the decision. Click "Request an exception".
+2. **Camille, Paris: clears itself (1 min).** A clean 39-hour week, including 4 overtime hours at 125%. Submit it. Then switch her contract to *forfait jours* and show the form change to a day count.
+3. **Client admin: before cutoff (1 min).** The cutoff timeline, then "Approve all checked items".
+4. **Pebl specialist: prepared case (1.5 min).** Kenji's case arrives with the rule found, his overtime windows, the pay impact and the next step. Approve and sync.
+5. **Hannah, Berlin: leave plan (1.5 min).** Timeline, who pays what (93% employer top-up, refunded to Pebl via U2), documents, and the holiday reminder.
+6. **Phase 2: receipt (0.5 min).** A €285 Munich dinner without a full invoice, caught at upload. Upload the full invoice and it clears.
+
+If time is short, skip scene 2's contract switch and scene 6.
 
 ## Adjusting for who's in the room
 
-- **Product:** spend longer on slides 3, 10 and 13. Expect "why 6 markets" and "why not expenses first."
-- **Engineering:** spend longer on slides 6 and 7. Expect payroll lock, collective agreements, outages, and how the explanation check works.
-- **Design:** spend longer in the demo on the "Why?" panel and the *forfait jours* form. Expect "doesn't blocking feel punitive?"
+- **Product:** spend longer on slides 3, 4, 11 and 15. Expect "why 6 markets", "why not expenses first" and "how do you beat Deel".
+- **Engineering:** spend longer on slides 7 and 8 and the rule inspector in the demo. Expect payroll lock, collective agreements, outages, and how the explanation check works.
+- **Design:** spend longer on the decision panel and the *forfait jours* form in the demo. Expect "doesn't blocking feel punitive?"

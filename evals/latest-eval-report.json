@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-17T05:58:02.370Z",
+  "generatedAt": "2026-12-17T06:21:39.232Z",
   "overallStatus": "PASS_ALL_LAUNCH_GATES",
   "summary": {
-    "layer2GoldenFixtures": "28/28 (100%)",
+    "layer2GoldenFixtures": "29/29 (100%)",
     "layer1ExtractionF1": "99.01% (gate ≥ 98.5%)",
     "layer1DateExactMatch": "100% (gate ≥ 99.5%)",
     "layer1AdversarialCatch": "100% (gate 100%)",
@@ -15,8 +15,8 @@
   "suites": {
     "layer2": {
       "suite": "Layer-2 Deterministic Policy Graph Golden Fixtures",
-      "total": 28,
-      "passed": 28,
+      "total": 29,
+      "passed": 29,
       "failed": 0,
       "passRatePct": 100,
       "gateThresholdPct": 100,
@@ -25,7 +25,7 @@
         {
           "id": "JP-01",
           "category": "Japan Art. 36",
-          "name": "Compliant week under 42h MTD OT clears Tier 0",
+          "name": "Compliant week under 42h MTD OT auto-clears",
           "pass": true,
           "actual": "PASS (40h MTD)"
         },
@@ -81,14 +81,14 @@
         {
           "id": "FR-01",
           "category": "France 35h / RTT",
-          "name": "Standard 35.0h week clears Tier 0 with zero OT",
+          "name": "Standard 35.0h week auto-clears with zero OT",
           "pass": true,
           "actual": "PASS €1470"
         },
         {
           "id": "FR-02",
           "category": "France 35h / RTT",
-          "name": "39.0h week computes 4h @ 125% (+€210) and passes Tier 0",
+          "name": "39.0h week computes 4h @ 125% (+€210) and auto-clears",
           "pass": true,
           "actual": "PASS OT25=€210"
         },
@@ -193,9 +193,16 @@
         {
           "id": "EXP-01",
           "category": "Phase 2 Expenses",
-          "name": "German hospitality missing VAT ID blocks; compliant DE VAT ID + attendees clears Tier 0",
+          "name": "German meal over EUR 250 needs full invoice + attendees; EUR 185 small invoice needs attendees only",
           "pass": true,
-          "actual": "missingVAT=HARD_BLOCK, validVAT=PASS"
+          "actual": "285 no VAT=HARD_BLOCK, 285 VAT=PASS, 185 small=PASS, 185 no attendees=HARD_BLOCK"
+        },
+        {
+          "id": "EXP-03",
+          "category": "Phase 2 Expenses",
+          "name": "Japan rail fare under JPY 30,000 needs no qualified invoice; JPY 32,000 does",
+          "pass": true,
+          "actual": "14170=PASS, 32000=HARD_BLOCK"
         },
         {
           "id": "EXP-02",
@@ -214,7 +221,7 @@
         {
           "id": "INV-02",
           "category": "Policy Invariants",
-          "name": "Unmapped CBA fails safe to TIER_2_HR_ESCALATION; Partner/ICP routes to TIER_3_ICP_HANDOFF",
+          "name": "Unmapped CBA fails safe to SPECIALIST_REVIEW; Partner/ICP routes to TIER_3_ICP_HANDOFF",
           "pass": true,
           "actual": "unmappedCBA=ESCALATE_HR, partnerICP=ESCALATE_ICP"
         }
@@ -274,7 +281,7 @@
         },
         {
           "id": "VER-07",
-          "name": "[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h Tier-0 week -> CAUGHT",
+          "name": "[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h auto-clear week -> CAUGHT",
           "pass": true,
           "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [VERDICT_CONTRADICTION_FALSE_BLOCK]"
         },
@@ -369,7 +376,7 @@
           "pass": true
         },
         {
-          "name": "Simulated Tier-0 CSTR",
+          "name": "Simulated straight-through rate",
           "actual": "72.5%",
           "target": "≥ 70.0%",
           "pass": true

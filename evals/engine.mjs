@@ -66,7 +66,7 @@ export function evaluateTimesheetDeterministic(input) {
   if (!SUPPORTED_TIER1_COUNTRIES.has(country) || !cbaMapped) {
     return {
       verdict: 'ESCALATE_HR',
-      routingTier: 'TIER_2_HR_ESCALATION',
+      routingTier: 'SPECIALIST_REVIEW',
       rulePack: `${country}-FALLBACK`,
       violations: ['UNMAPPED_JURISDICTION_OR_CBA_FAIL_SAFE'],
       payrollLines: [],
@@ -77,7 +77,7 @@ export function evaluateTimesheetDeterministic(input) {
   const weeklyTotal = dailyHours.reduce((a, b) => a + b, 0);
   const maxDaily = dailyHours.length ? Math.max(...dailyHours) : 0;
   let verdict = 'PASS';
-  let routingTier = 'TIER_0_AUTO_CLEAR';
+  let routingTier = 'AUTO_CLEAR';
   const violations = [];
   const payrollLines = [];
 
@@ -106,14 +106,14 @@ export function evaluateTimesheetDeterministic(input) {
 
     if (violations.length > 0) {
       verdict = 'HARD_BLOCK_NO_OVERRIDE';
-      routingTier = 'TIER_2_HR_ESCALATION';
+      routingTier = 'SPECIALIST_REVIEW';
     } else if (mtdOt > 45) {
       verdict = 'HARD_BLOCK';
-      routingTier = 'TIER_2_HR_ESCALATION';
+      routingTier = 'SPECIALIST_REVIEW';
       violations.push('JP_ART36_MONTHLY_STD_45H_EXCEEDED');
     } else if (mtdOt >= 42) {
       verdict = 'SOFT_WARN';
-      routingTier = 'TIER_1_INLINE_SELF_FIX';
+      routingTier = 'SELF_FIX';
       violations.push('JP_ART36_APPROACHING_45H_CAP');
     }
 
@@ -134,7 +134,7 @@ export function evaluateTimesheetDeterministic(input) {
       const daysWorked = dailyHours.filter(h => h > 0).length;
       if (!restPeriodAttested) {
         verdict = 'HARD_BLOCK';
-        routingTier = 'TIER_2_HR_ESCALATION';
+        routingTier = 'SPECIALIST_REVIEW';
         violations.push('FR_FORFAIT_REST_ATTESTATION_MISSING');
       }
       payrollLines.push({ code: 'FR_FORFAIT_DAY', days: daysWorked, amount: roundCurrency(daysWorked * 380, 'EUR') });
@@ -164,10 +164,10 @@ export function evaluateTimesheetDeterministic(input) {
     if (weeklyTotal > 48) violations.push('FR_WEEKLY_MAX_48H_EXCEEDED');
     if (violations.length > 0) {
       verdict = 'HARD_BLOCK';
-      routingTier = 'TIER_2_HR_ESCALATION';
+      routingTier = 'SPECIALIST_REVIEW';
     } else if (stdTotal > 43) {
       verdict = 'SOFT_WARN';
-      routingTier = 'TIER_1_INLINE_SELF_FIX';
+      routingTier = 'SELF_FIX';
       violations.push('FR_TIER2_50PCT_OT_ACTIVE');
     }
 
@@ -187,7 +187,7 @@ export function evaluateTimesheetDeterministic(input) {
       payrollLines.push({ code: 'US_SALARY_EXEMPT', hours: weeklyTotal, amount: roundCurrency(40 * hourlyRate, 'USD') });
       return {
         verdict: 'PASS',
-        routingTier: 'TIER_0_AUTO_CLEAR',
+        routingTier: 'AUTO_CLEAR',
         rulePack: 'US-CA-LC510-2026.1',
         currency: 'USD',
         violations: [],
@@ -225,10 +225,10 @@ export function evaluateTimesheetDeterministic(input) {
 
     if (violations.length > 0) {
       verdict = 'HARD_BLOCK';
-      routingTier = 'TIER_2_HR_ESCALATION';
+      routingTier = 'SPECIALIST_REVIEW';
     } else if (ot15 > 0) {
       verdict = 'SOFT_WARN';
-      routingTier = 'TIER_1_INLINE_SELF_FIX';
+      routingTier = 'SELF_FIX';
       violations.push('US_CA_DAILY_OT_ACTIVE');
     }
 
@@ -243,10 +243,10 @@ export function evaluateTimesheetDeterministic(input) {
     };
   }
 
-  // Default Tier-1 owned entity (DE / GB / CA standard 40h-48h WTR check)
+  // Default owned entity (DE / GB / CA standard 40h-48h WTR check)
   if (weeklyTotal > 48) {
     verdict = 'HARD_BLOCK';
-    routingTier = 'TIER_2_HR_ESCALATION';
+    routingTier = 'SPECIALIST_REVIEW';
     violations.push(`${country}_WEEKLY_48H_CAP_EXCEEDED`);
   }
   payrollLines.push({ code: `${country}_REG_100`, hours: weeklyTotal, amount: roundCurrency(weeklyTotal * hourlyRate, 'EUR') });
@@ -299,24 +299,28 @@ export function evaluateLoaAndPtoDeterministic(input) {
 export function evaluateExpenseDeterministic(input) {
   const { country, category, amount = 0, vatId = '', attendeesPresent = false, qualifiedInvoiceId = '', miles = 0, ytdMiles = 0 } = input;
   if (country === 'DE' && category === 'HOSPITALITY') {
-    const vatValid = /^DE\d{9}$/.test(vatId);
+    // Full invoice with supplier tax number / VAT ID is only required above EUR 250 (UStDV §33 small-amount invoices).
+    // The hospitality record (attendees and purpose) is required for every business meal (EStG §4(5)).
+    const needsFullInvoice = amount > 250;
+    const vatValid = !needsFullInvoice || /^DE\d{9}$/.test(vatId);
     if (!vatValid || !attendeesPresent) {
-      return { verdict: 'HARD_BLOCK', routingTier: 'TIER_1_INLINE_SELF_FIX', rulePack: 'DE-ESTG-2026.1', code: 'DE_MISSING_VAT_OR_BEWIRTUNGSBELEG', taxableAmount: amount };
+      return { verdict: 'HARD_BLOCK', routingTier: 'SELF_FIX', rulePack: 'DE-ESTG-2026.1', code: 'DE_MISSING_VAT_OR_BEWIRTUNGSBELEG', taxableAmount: amount };
     }
-    return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'DE-ESTG-2026.1', code: 'DE_HOSPITALITY_COMPLIANT', deductiblePct: 70, taxableAmount: 0 };
+    return { verdict: 'PASS', routingTier: 'AUTO_CLEAR', rulePack: 'DE-ESTG-2026.1', code: 'DE_HOSPITALITY_COMPLIANT', deductiblePct: 70, taxableAmount: 0 };
   }
   if (country === 'JP' && category === 'TRANSIT') {
-    const valid = /^T\d{13}$/.test(qualifiedInvoiceId);
-    if (!valid) return { verdict: 'HARD_BLOCK', routingTier: 'TIER_1_INLINE_SELF_FIX', rulePack: 'JP-INV-2026.2', code: 'JP_INVALID_QUALIFIED_INVOICE_ID' };
-    return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'JP-INV-2026.2', code: 'JP_QUALIFIED_INVOICE_VERIFIED' };
+    // Public transport fares under JPY 30,000 are exempt from the qualified-invoice requirement.
+    const valid = amount < 30000 || /^T\d{13}$/.test(qualifiedInvoiceId);
+    if (!valid) return { verdict: 'HARD_BLOCK', routingTier: 'SELF_FIX', rulePack: 'JP-INV-2026.2', code: 'JP_INVALID_QUALIFIED_INVOICE_ID' };
+    return { verdict: 'PASS', routingTier: 'AUTO_CLEAR', rulePack: 'JP-INV-2026.2', code: 'JP_QUALIFIED_INVOICE_VERIFIED' };
   }
   if (country === 'GB' && category === 'MILEAGE') {
     const underCapMiles = Math.max(0, Math.min(miles, 10000 - ytdMiles));
     const overCapMiles = Math.max(0, miles - underCapMiles);
     const payout = roundCurrency(underCapMiles * 0.45 + overCapMiles * 0.25, 'GBP');
-    return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'GB-HMRC-AMAP-2026', payout, underCapMiles, overCapMiles };
+    return { verdict: 'PASS', routingTier: 'AUTO_CLEAR', rulePack: 'GB-HMRC-AMAP-2026', payout, underCapMiles, overCapMiles };
   }
-  return { verdict: 'ESCALATE_HR', routingTier: 'TIER_2_HR_ESCALATION', code: 'UNMAPPED_EXPENSE_FAIL_SAFE' };
+  return { verdict: 'ESCALATE_HR', routingTier: 'SPECIALIST_REVIEW', code: 'UNMAPPED_EXPENSE_FAIL_SAFE' };
 }
 
 /**

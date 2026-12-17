@@ -9,10 +9,10 @@ export function runPolicyGraphGoldenEvals() {
   const cases = [
     // --- JAPAN ARTICLE 36 (JP-LSA-2026.2) ---
     {
-      id: 'JP-01', category: 'Japan Art. 36', name: 'Compliant week under 42h MTD OT clears Tier 0',
+      id: 'JP-01', category: 'Japan Art. 36', name: 'Compliant week under 42h MTD OT auto-clears',
       run: () => {
         const r = evaluateTimesheetDeterministic({ country: 'JP', dailyHours: [8, 8, 8.5, 9, 8.5], hourlyRate: 4500, priorMtdOt: 38 });
-        return { pass: r.verdict === 'PASS' && r.routingTier === 'TIER_0_AUTO_CLEAR' && r.accumulators.mtdOt === 40, actual: `${r.verdict} (${r.accumulators.mtdOt}h MTD)` };
+        return { pass: r.verdict === 'PASS' && r.routingTier === 'AUTO_CLEAR' && r.accumulators.mtdOt === 40, actual: `${r.verdict} (${r.accumulators.mtdOt}h MTD)` };
       }
     },
     {
@@ -70,14 +70,14 @@ export function runPolicyGraphGoldenEvals() {
 
     // --- FRANCE CODE DU TRAVAIL (FR-CDT-2026.4) ---
     {
-      id: 'FR-01', category: 'France 35h / RTT', name: 'Standard 35.0h week clears Tier 0 with zero OT',
+      id: 'FR-01', category: 'France 35h / RTT', name: 'Standard 35.0h week auto-clears with zero OT',
       run: () => {
         const r = evaluateTimesheetDeterministic({ country: 'FR', dailyHours: [7, 7, 7, 7, 7], hourlyRate: 42 });
         return { pass: r.verdict === 'PASS' && r.grossPay === 1470 && r.payrollLines.length === 1, actual: `${r.verdict} €${r.grossPay}` };
       }
     },
     {
-      id: 'FR-02', category: 'France 35h / RTT', name: '39.0h week computes 4h @ 125% (+€210) and passes Tier 0',
+      id: 'FR-02', category: 'France 35h / RTT', name: '39.0h week computes 4h @ 125% (+€210) and auto-clears',
       run: () => {
         const r = evaluateTimesheetDeterministic({ country: 'FR', dailyHours: [7, 8, 8, 8, 8], hourlyRate: 42 });
         const ot25 = r.payrollLines.find(l => l.code === 'FR_OT_125');
@@ -201,11 +201,21 @@ export function runPolicyGraphGoldenEvals() {
 
     // --- PHASE 2 EXPENSE TAX GUARD (SHARED COMPLIANCE RAIL) ---
     {
-      id: 'EXP-01', category: 'Phase 2 Expenses', name: 'German hospitality missing VAT ID blocks; compliant DE VAT ID + attendees clears Tier 0',
+      id: 'EXP-01', category: 'Phase 2 Expenses', name: 'German meal over EUR 250 needs full invoice + attendees; EUR 185 small invoice needs attendees only',
       run: () => {
-        const bad = evaluateExpenseDeterministic({ country: 'DE', category: 'HOSPITALITY', amount: 185, vatId: '', attendeesPresent: false });
-        const good = evaluateExpenseDeterministic({ country: 'DE', category: 'HOSPITALITY', amount: 185, vatId: 'DE298441092', attendeesPresent: true });
-        return { pass: bad.verdict === 'HARD_BLOCK' && good.verdict === 'PASS' && good.taxableAmount === 0, actual: `missingVAT=${bad.verdict}, validVAT=${good.verdict}` };
+        const bad = evaluateExpenseDeterministic({ country: 'DE', category: 'HOSPITALITY', amount: 285, vatId: '', attendeesPresent: true });
+        const good = evaluateExpenseDeterministic({ country: 'DE', category: 'HOSPITALITY', amount: 285, vatId: 'DE298441092', attendeesPresent: true });
+        const small = evaluateExpenseDeterministic({ country: 'DE', category: 'HOSPITALITY', amount: 185, vatId: '', attendeesPresent: true });
+        const noAttendees = evaluateExpenseDeterministic({ country: 'DE', category: 'HOSPITALITY', amount: 185, vatId: '', attendeesPresent: false });
+        return { pass: bad.verdict === 'HARD_BLOCK' && good.verdict === 'PASS' && small.verdict === 'PASS' && noAttendees.verdict === 'HARD_BLOCK', actual: `285 no VAT=${bad.verdict}, 285 VAT=${good.verdict}, 185 small=${small.verdict}, 185 no attendees=${noAttendees.verdict}` };
+      }
+    },
+    {
+      id: 'EXP-03', category: 'Phase 2 Expenses', name: 'Japan rail fare under JPY 30,000 needs no qualified invoice; JPY 32,000 does',
+      run: () => {
+        const under = evaluateExpenseDeterministic({ country: 'JP', category: 'TRANSIT', amount: 14170 });
+        const over = evaluateExpenseDeterministic({ country: 'JP', category: 'TRANSIT', amount: 32000 });
+        return { pass: under.verdict === 'PASS' && over.verdict === 'HARD_BLOCK', actual: `14170=${under.verdict}, 32000=${over.verdict}` };
       }
     },
     {
@@ -225,7 +235,7 @@ export function runPolicyGraphGoldenEvals() {
       }
     },
     {
-      id: 'INV-02', category: 'Policy Invariants', name: 'Unmapped CBA fails safe to TIER_2_HR_ESCALATION; Partner/ICP routes to TIER_3_ICP_HANDOFF',
+      id: 'INV-02', category: 'Policy Invariants', name: 'Unmapped CBA fails safe to SPECIALIST_REVIEW; Partner/ICP routes to TIER_3_ICP_HANDOFF',
       run: () => {
         const unmapped = evaluateTimesheetDeterministic({ country: 'FR', cbaMapped: false, dailyHours: [7, 7, 7, 7, 7] });
         const partner = evaluateTimesheetDeterministic({ country: 'BR', entityType: 'PARTNER_ICP', dailyHours: [8, 8, 8, 8, 8] });
