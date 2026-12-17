@@ -2,6 +2,12 @@
 
 > **Alfie Lifecycle Guard:** Closing the gap between conversational HR AI (98.2% pre-hire deflection) and legally binding global EOR execution (18% time-off deflection) across **Time & Attendance, Leave of Absence (LOA), and Expense Management**—targeting **≥70% Compliant Straight-Through Rate**, **-60% Local HR manual touches**, **<6h timesheet approvals**, and **0.00% statutory compliance breaches**.
 
+### Live Interactive Links (GitHub Pages)
+- **Case Study Portal:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/
+- **Clickable Interactive Prototype:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/prototype/
+- **30-Minute Panel Presentation Deck:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/deck/
+- **Print-to-PDF 5-Page Write-Up:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/docs/case-study-writeup.html
+
 ---
 
 ## Repository Map & Deliverables
