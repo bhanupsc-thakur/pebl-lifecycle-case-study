@@ -32,12 +32,12 @@ If you're running long, cut slides 5 and 7 to one sentence each. Never cut slide
 
 ## Demo (7 minutes)
 
-1. **Kenji, Tokyo (2 min).** Add hours until he crosses the Art. 36 monthly limit. Show the inline block, click "Why?", then request a special-clause exception. Open the rule inspector to show the multi-month checks.
+1. **Kenji, Tokyo (2 min).** Add hours until he crosses the Art. 36 monthly limit. Show the inline block, click "Why?", then click "Request an exception". Open the rule inspector to show the multi-month checks.
 2. **Camille, Paris (1.5 min).** Submit a clean week and show it auto-clear. Switch her contract to *forfait jours* and show the form change to a day count.
-3. **Client admin, then specialist (2 min).** Batch-approve clean items and point at the cutoff reminders. Switch to the specialist view and resolve Kenji's case in one screen.
-4. **Germany (1.5 min).** Maternity leave pay split and the holiday-expiry notice. Finish on the Berlin receipt missing a VAT ID as the Phase 2 preview.
+3. **Client admin, then specialist (2 min).** Click "Approve all checked items" and point at the cutoff banner. Switch to the specialist view and approve Kenji's case.
+4. **Germany (1.5 min).** Hannah's maternity timeline and who-pays split, then the holiday reminder. Finish on the Munich dinner receipt (over €250, no full invoice) as the Phase 2 preview.
 
-The prototype uses older labels: "Tier 0" means auto-clear, and "Evidence Dossier" means the prepared specialist case. Say so once at the start of the demo.
+Everything on screen is demo data with fictional employees; say so once at the start. The rules engine behind it is real code.
 
 ## Adjusting for who's in the room
 
