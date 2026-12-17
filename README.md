@@ -1,10 +1,13 @@
 # Pebl Case Study — Automating Post-Onboarding Lifecycle Management (Sr. PM, Time)
 
+[![Alfie Lifecycle Guard — Compliance & AI Evals](https://github.com/bhanupsc-thakur/pebl-lifecycle-case-study/actions/workflows/evals.yml/badge.svg)](https://github.com/bhanupsc-thakur/pebl-lifecycle-case-study/actions/workflows/evals.yml)
+
 > **Alfie Lifecycle Guard:** Closing the gap between conversational HR AI (98.2% pre-hire deflection) and legally binding global EOR execution (18% time-off deflection) across **Time & Attendance, Leave of Absence (LOA), and Expense Management**—targeting **≥70% Compliant Straight-Through Rate**, **-60% Local HR manual touches**, **<6h timesheet approvals**, and **0.00% statutory compliance breaches**.
 
 ### Live Interactive Links (GitHub Pages)
 - **Case Study Portal:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/
 - **Clickable Interactive Prototype:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/prototype/
+- **Live Compliance & AI Evals Dashboard:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/evals/
 - **30-Minute Panel Presentation Deck:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/deck/
 - **Print-to-PDF 5-Page Write-Up:** https://bhanupsc-thakur.github.io/pebl-lifecycle-case-study/docs/case-study-writeup.html
 
@@ -14,8 +17,9 @@
 
 | Deliverable | File | Purpose |
 | :--- | :--- | :--- |
-| **Landing Hub** | [`index.html`](./index.html) | Clean GitHub Pages portal launching the prototype, deck, and docs. |
+| **Landing Hub** | [`index.html`](./index.html) | Clean GitHub Pages portal launching the prototype, evals, deck, and docs. |
 | **Tangible Clickable Prototype** | [`prototype/index.html`](./prototype/index.html) | Self-contained 3-persona interactive demo with 60-sec walkthrough, Japan multi-window Art. 36, France 35h & *Forfait Jours*, Public Holiday simulation, Germany *BUrlG* PTO Rollover guard, Payroll Cutoff SLA, Phase 2 Expense VAT guard, Ask Alfie sidebar & live **Rule Engine Inspector**. |
+| **Executable Compliance & AI Evals** | [`evals/`](./evals/) · [`evals/index.html`](./evals/index.html) · [`.github/workflows/evals.yml`](./.github/workflows/evals.yml) | Zero-dependency eval harness executed in GitHub Actions CI and live in-browser: 28 Layer-2 statutory golden fixtures (100%), 12 multilingual extraction evals (99.01% F1), 8 adversarial hallucination verifier tests (100% caught), 6 GDPR Art. 9 redaction tests (0 leaks), and 200-case Shadow-Mode launch-gate replay (0.00% false-pass breaches). |
 | **30-Min Panel Slide Deck** | [`deck/index.html`](./deck/index.html) | 14 keyboard-navigable slides with toggleable Presenter Notes (`N`), live 30-min timer (`T`), and Q&A slide overview grid (`G`). |
 | **≤5-Page Case Study Write-Up** | [`docs/01-case-study-writeup.md`](./docs/01-case-study-writeup.md) · [`docs/case-study-writeup.html`](./docs/case-study-writeup.html) | Strategy & Execution Brief extending Pebl's H2 2026 launches, Fermi unit-economics sizing, 65 Owned vs. 120+ Partner entity routing, assumptions, 2-cycle Shadow Mode gate, deprioritization matrix, MVP Plan, Experience-Level PRD & CSTR metrics (print-to-PDF ready). |
 | **30-Min Panel Presentation Guide** | [`docs/02-panel-presentation-guide.md`](./docs/02-panel-presentation-guide.md) | Minute-by-minute pacing plan, 7-minute live demo choreography script, and cross-functional tailoring (Product / Engineering / Design). |
@@ -32,8 +36,10 @@
 
 ---
 
-## Running Locally or via GitHub Pages
+## Running the Eval Suite Locally
 
-All interactive web assets (`index.html`, `prototype/index.html`, `deck/index.html`, `docs/case-study-writeup.html`) are **100% self-contained with zero build steps or external CDN dependencies**:
-- Open `index.html` directly in Chrome/Safari/Edge, **or**
-- Enable **GitHub Pages** (`Settings → Pages → Deploy from branch: main / root`) for a shareable live demo URL during your panel presentation!
+Zero external dependencies (requires Node.js 18+):
+```bash
+node evals/run_all_evals.mjs
+```
+This runs all three eval suites (`policy-graph-golden.eval.mjs`, `alfie-layer1-ai.eval.mjs`, and `shadow-mode-replay.eval.mjs`), validates every pre-GA launch gate, writes `evals/latest-eval-report.json`, and exits non-zero if any compliance, hallucination, or privacy gate fails (enforced automatically via [`.github/workflows/evals.yml`](./.github/workflows/evals.yml)).

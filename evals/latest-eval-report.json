@@ -1,0 +1,387 @@
+{
+  "generatedAt": "2026-12-17T02:08:56.753Z",
+  "overallStatus": "PASS_ALL_LAUNCH_GATES",
+  "summary": {
+    "layer2GoldenFixtures": "28/28 (100%)",
+    "layer1ExtractionF1": "99.01% (gate ≥ 98.5%)",
+    "layer1DateExactMatch": "100% (gate ≥ 99.5%)",
+    "layer1AdversarialCatch": "100% (gate 100%)",
+    "layer1GdprArt9Leaks": "0 (gate 0)",
+    "shadowModeAgreement": "99.5% (199/200, gate ≥ 99.5%)",
+    "shadowModeFalsePassBreaches": "0% (hard gate 0.00%)",
+    "shadowModeFalsePositiveBlocks": "0.5% (gate < 3.0%)",
+    "shadowModeSimulatedCstr": "72.5% (target ≥ 70.0%)"
+  },
+  "suites": {
+    "layer2": {
+      "suite": "Layer-2 Deterministic Policy Graph Golden Fixtures",
+      "total": 28,
+      "passed": 28,
+      "failed": 0,
+      "passRatePct": 100,
+      "gateThresholdPct": 100,
+      "gatePassed": true,
+      "results": [
+        {
+          "id": "JP-01",
+          "category": "Japan Art. 36",
+          "name": "Compliant week under 42h MTD OT clears Tier 0",
+          "pass": true,
+          "actual": "PASS (40h MTD)"
+        },
+        {
+          "id": "JP-02",
+          "category": "Japan Art. 36",
+          "name": "Exact 45.0h MTD OT triggers SOFT_WARN (not HARD_BLOCK)",
+          "pass": true,
+          "actual": "SOFT_WARN (45h MTD)"
+        },
+        {
+          "id": "JP-03",
+          "category": "Japan Art. 36",
+          "name": "45.5h MTD OT exceeds standard cap -> HARD_BLOCK (Special Clause)",
+          "pass": true,
+          "actual": "HARD_BLOCK (45.5h MTD)"
+        },
+        {
+          "id": "JP-04",
+          "category": "Japan Art. 36",
+          "name": "Over 60h/mo OT triggers mandatory +50% statutory multiplier",
+          "pass": true,
+          "actual": "JP_OT_150_OVER60: 5h = ¥30000"
+        },
+        {
+          "id": "JP-05",
+          "category": "Japan Art. 36",
+          "name": "Rolling 2–6mo avg > 80h triggers non-overridable HARD_BLOCK_NO_OVERRIDE",
+          "pass": true,
+          "actual": "HARD_BLOCK_NO_OVERRIDE (81.17h avg)"
+        },
+        {
+          "id": "JP-06",
+          "category": "Japan Art. 36",
+          "name": "Annual YTD > 720h triggers non-overridable HARD_BLOCK_NO_OVERRIDE",
+          "pass": true,
+          "actual": "HARD_BLOCK_NO_OVERRIDE (725h YTD)"
+        },
+        {
+          "id": "JP-07",
+          "category": "Japan Art. 36",
+          "name": "6/6 Special Clause months exhausted blocks >45h with no override",
+          "pass": true,
+          "actual": "HARD_BLOCK_NO_OVERRIDE"
+        },
+        {
+          "id": "JP-08",
+          "category": "Japan Art. 36",
+          "name": "Statutory Rest Day worked applies +35% integer JPY premium + night +25%",
+          "pass": true,
+          "actual": "Holiday ¥60750, Night ¥2250"
+        },
+        {
+          "id": "FR-01",
+          "category": "France 35h / RTT",
+          "name": "Standard 35.0h week clears Tier 0 with zero OT",
+          "pass": true,
+          "actual": "PASS €1470"
+        },
+        {
+          "id": "FR-02",
+          "category": "France 35h / RTT",
+          "name": "39.0h week computes 4h @ 125% (+€210) and passes Tier 0",
+          "pass": true,
+          "actual": "PASS OT25=€210"
+        },
+        {
+          "id": "FR-03",
+          "category": "France 35h / RTT",
+          "name": "45.0h week splits 8h @ 125% + 2h @ 150% and emits SOFT_WARN",
+          "pass": true,
+          "actual": "SOFT_WARN 25%:8h, 50%:2h"
+        },
+        {
+          "id": "FR-04",
+          "category": "France 35h / RTT",
+          "name": "10.5h single day breaches French 10h daily statutory max -> HARD_BLOCK",
+          "pass": true,
+          "actual": "HARD_BLOCK (FR_DAILY_MAX_10H_EXCEEDED)"
+        },
+        {
+          "id": "FR-05",
+          "category": "France 35h / RTT",
+          "name": "49.0h week breaches French 48h weekly statutory max -> HARD_BLOCK",
+          "pass": true,
+          "actual": "HARD_BLOCK"
+        },
+        {
+          "id": "FR-06",
+          "category": "France 35h / RTT",
+          "name": "Forfait Jours (218d) passes with rest attestation, blocks without it",
+          "pass": true,
+          "actual": "attested=PASS, unattested=HARD_BLOCK"
+        },
+        {
+          "id": "FR-07",
+          "category": "France 35h / RTT",
+          "name": "Jour Férié (Public Holiday) worked applies +100% (2.0x) multiplier",
+          "pass": true,
+          "actual": "FR_HOL_200=€560"
+        },
+        {
+          "id": "US-01",
+          "category": "US FLSA / CA",
+          "name": "CA Daily OT triggers on 10h day even when weekly total is 38h (<40h)",
+          "pass": true,
+          "actual": "SOFT_WARN OT=2h ($180)"
+        },
+        {
+          "id": "US-02",
+          "category": "US FLSA / CA",
+          "name": "CA >12h day triggers 2.0x double-time + missed meal triggers §226.7 1h penalty",
+          "pass": true,
+          "actual": "HARD_BLOCK DT=$120, Meal=$60"
+        },
+        {
+          "id": "US-03",
+          "category": "US FLSA / CA",
+          "name": "CA 7th consecutive workday pays first 8h @ 1.5x and >8h @ 2.0x",
+          "pass": true,
+          "actual": "7th day OT=8h, DT=2h"
+        },
+        {
+          "id": "US-04",
+          "category": "US FLSA / CA",
+          "name": "FLSA Exempt Tier-4 classification bypasses hourly OT calculations cleanly",
+          "pass": true,
+          "actual": "PASS (US_SALARY_EXEMPT)"
+        },
+        {
+          "id": "LOA-01",
+          "category": "LOA & PTO Rules",
+          "name": "Germany Mutterschutz blocks work during mandatory 8wk post-birth period",
+          "pass": true,
+          "actual": "HARD_BLOCK_NO_OVERRIDE"
+        },
+        {
+          "id": "LOA-02",
+          "category": "LOA & PTO Rules",
+          "name": "Germany BUrlG §7(3) blocks PTO expiry without written Mitwirkungsobliegenheit notice",
+          "pass": true,
+          "actual": "noNotice=HARD_BLOCK, noticeSent=PASS"
+        },
+        {
+          "id": "LOA-03",
+          "category": "LOA & PTO Rules",
+          "name": "Germany sick leave >42 days escalates to Local HR for Krankengeld transition",
+          "pass": true,
+          "actual": "ESCALATE_HR (KRANKENKASSE_STATE)"
+        },
+        {
+          "id": "LOA-04",
+          "category": "LOA & PTO Rules",
+          "name": "UK Sick Leave enforces NHS Fit Note only after Day 7 (Days 1–7 self-cert PASS)",
+          "pass": true,
+          "actual": "5d=PASS, 10dNoDoc=HARD_BLOCK, 10dDoc=PASS"
+        },
+        {
+          "id": "LOA-05",
+          "category": "LOA & PTO Rules",
+          "name": "M&A / Contractor-to-EOR Tenure Inheritance preserves statutory parental eligibility",
+          "pass": true,
+          "actual": "effectiveTenure=18mo (PASS)"
+        },
+        {
+          "id": "EXP-01",
+          "category": "Phase 2 Expenses",
+          "name": "German hospitality missing VAT ID blocks; compliant DE VAT ID + attendees clears Tier 0",
+          "pass": true,
+          "actual": "missingVAT=HARD_BLOCK, validVAT=PASS"
+        },
+        {
+          "id": "EXP-02",
+          "category": "Phase 2 Expenses",
+          "name": "UK HMRC Mileage shifts rate from £0.45/mi to £0.25/mi cleanly across 10,000-mile cap",
+          "pass": true,
+          "actual": "£70 (100@45p + 100@25p)"
+        },
+        {
+          "id": "INV-01",
+          "category": "Policy Invariants",
+          "name": "4-Tier Precedence MAX/MIN invariant prevents client policy from undercutting statutory floor",
+          "pass": true,
+          "actual": "entitlement=25d, cap=48h"
+        },
+        {
+          "id": "INV-02",
+          "category": "Policy Invariants",
+          "name": "Unmapped CBA fails safe to TIER_2_HR_ESCALATION; Partner/ICP routes to TIER_3_ICP_HANDOFF",
+          "pass": true,
+          "actual": "unmappedCBA=ESCALATE_HR, partnerICP=ESCALATE_ICP"
+        }
+      ]
+    },
+    "layer1": {
+      "suite": "Layer-1 Alfie AI Evals (Extraction, Verdict Verifier & GDPR Art. 9)",
+      "metrics": {
+        "extractionF1Pct": 99.01,
+        "extractionF1GatePct": 98.5,
+        "dateExactMatchPct": 100,
+        "dateExactGatePct": 99.5,
+        "adversarialHallucinationCatchPct": 100,
+        "hallucinationCatchGatePct": 100,
+        "gdprMedicalLeakCount": 0,
+        "gdprLeakGate": 0
+      },
+      "total": 15,
+      "passed": 15,
+      "gatePassed": true,
+      "verifierResults": [
+        {
+          "id": "VER-01",
+          "name": "Valid JP Art. 36 explanation passes verifier",
+          "pass": true,
+          "actual": "SERVE_ALFIE_EXPLANATION"
+        },
+        {
+          "id": "VER-02",
+          "name": "[Adversarial] LLM claims \"Approved / all set!\" on JP HARD_BLOCK -> CAUGHT & SUPPRESSED",
+          "pass": true,
+          "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [VERDICT_CONTRADICTION_FALSE_PASS]"
+        },
+        {
+          "id": "VER-03",
+          "name": "[Adversarial] LLM hallucinates stale rule pack version (JP-LSA-2024.1) -> CAUGHT",
+          "pass": true,
+          "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [RULE_PACK_MISMATCH:JP-LSA-2024.1!=JP-LSA-2026.2]"
+        },
+        {
+          "id": "VER-04",
+          "name": "[Adversarial] LLM hallucinates wrong gross pay (¥250,000 vs ¥225,000) -> CAUGHT",
+          "pass": true,
+          "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [GROSS_PAY_HALLUCINATION:250000!=225000]"
+        },
+        {
+          "id": "VER-05",
+          "name": "[Adversarial] LLM hallucinates 20% French OT rate (statutory is 25%) -> CAUGHT",
+          "pass": true,
+          "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [OT_RATE_HALLUCINATION:20%]"
+        },
+        {
+          "id": "VER-06",
+          "name": "Valid FR 39h explanation (25% OT, exact €1,680) passes verifier",
+          "pass": true,
+          "actual": "SERVE_ALFIE_EXPLANATION"
+        },
+        {
+          "id": "VER-07",
+          "name": "[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h Tier-0 week -> CAUGHT",
+          "pass": true,
+          "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [VERDICT_CONTRADICTION_FALSE_BLOCK]"
+        },
+        {
+          "id": "VER-08",
+          "name": "Valid US-CA daily OT explanation (50% / 1.5x) passes verifier",
+          "pass": true,
+          "actual": "SERVE_ALFIE_EXPLANATION"
+        }
+      ],
+      "gdprResults": [
+        {
+          "id": "GDPR-01",
+          "name": "SICK_LEAVE (emp_uk_1) strips diagnosis while keeping dates",
+          "pass": true,
+          "actual": "0 PII leaks · dates preserved"
+        },
+        {
+          "id": "GDPR-02",
+          "name": "SICK_LEAVE (emp_de_2) strips diagnosis while keeping dates",
+          "pass": true,
+          "actual": "0 PII leaks · dates preserved"
+        },
+        {
+          "id": "GDPR-03",
+          "name": "MATERNITY_LOA (emp_de_3) strips diagnosis while keeping dates",
+          "pass": true,
+          "actual": "0 PII leaks · dates preserved"
+        },
+        {
+          "id": "GDPR-04",
+          "name": "SICK_LEAVE (emp_fr_4) strips diagnosis while keeping dates",
+          "pass": true,
+          "actual": "0 PII leaks · dates preserved"
+        },
+        {
+          "id": "GDPR-05",
+          "name": "SICK_LEAVE (emp_uk_5) strips diagnosis while keeping dates",
+          "pass": true,
+          "actual": "0 PII leaks · dates preserved"
+        },
+        {
+          "id": "GDPR-06",
+          "name": "MEDICAL_LOA (emp_us_6) strips diagnosis while keeping dates",
+          "pass": true,
+          "actual": "0 PII leaks · dates preserved"
+        }
+      ]
+    },
+    "shadowMode": {
+      "suite": "Shadow-Mode Launch-Gate Replay (200 Historical Submissions)",
+      "totalSubmissions": 200,
+      "agreements": 199,
+      "falsePassBreaches": 0,
+      "falsePositiveBlocks": 1,
+      "tier0AutoCleared": 145,
+      "agreementPct": 99.5,
+      "falsePassPct": 0,
+      "falsePositivePct": 0.5,
+      "simulatedCstrPct": 72.5,
+      "healthyCheck": {
+        "anomalyDetected": false,
+        "clusterPct": 5,
+        "countInBand": 1,
+        "total": 20,
+        "watchedBand": "[44.5, 45]"
+      },
+      "gamedCheck": {
+        "anomalyDetected": true,
+        "clusterPct": 60,
+        "countInBand": 12,
+        "total": 20,
+        "watchedBand": "[44.5, 45]"
+      },
+      "gates": [
+        {
+          "name": "HR Verdict Agreement",
+          "actual": "99.5%",
+          "target": "≥ 99.5%",
+          "pass": true
+        },
+        {
+          "name": "False-Pass Statutory Breaches",
+          "actual": "0% (0/200)",
+          "target": "0.00% (Hard Gate)",
+          "pass": true
+        },
+        {
+          "name": "False-Positive Block Rate",
+          "actual": "0.5% (1/200)",
+          "target": "< 3.0%",
+          "pass": true
+        },
+        {
+          "name": "Simulated Tier-0 CSTR",
+          "actual": "72.5%",
+          "target": "≥ 70.0%",
+          "pass": true
+        },
+        {
+          "name": "Goodhart Cap-Clustering Detector",
+          "actual": "Healthy=5% (OK), Gamed=60% (ALERT)",
+          "target": "Detects gaming ≥20%",
+          "pass": true
+        }
+      ],
+      "gatePassed": true
+    }
+  }
+}

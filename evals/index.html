@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pebl Alfie Lifecycle Guard — Live Compliance & AI Evals Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23059669'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>✓</text></svg>" />
+  <style>
+    :root {
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
+      --border: #E2E8F0;
+      --brand: #2563EB;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 13.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; }
+    .pill-dark {
+      background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6EE7B7; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nbtn {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      color: #E2E8F0; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .nbtn:hover { background: rgba(255,255,255,0.16); }
+    .nbtn.primary { background: #10B981; border-color: #10B981; color: #FFF; }
+    .nbtn.danger { background: rgba(220, 38, 38, 0.25); border-color: rgba(248, 113, 113, 0.5); color: #FECACA; }
+    .nbtn.danger.active { background: #DC2626; color: #FFF; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 24px 20px 56px; display: flex; flex-direction: column; gap: 18px; }
+
+    .hero-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-card.pass { border-color: #A7F3D0; background: linear-gradient(90deg, #ECFDF5 0%, #FFFFFF 60%); }
+    .hero-card.fail { border-color: #FECACA; background: linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 60%); }
+    .status-badge {
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .status-badge.pass { background: #059669; color: #FFF; }
+    .status-badge.fail { background: #DC2626; color: #FFF; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-title { font-size: 15.5px; font-weight: 800; }
+    .chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .chip.pass { background: var(--emerald-soft); color: #047857; border: 1px solid #A7F3D0; }
+    .chip.fail { background: var(--red-soft); color: #B91C1C; border: 1px solid #FECACA; }
+    .chip.blue { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--brand); border-color: var(--brand); color: #FFF; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); background: var(--surface-2); padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+    td strong { color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+    code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--ink); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pill-dark">LIVE CI EVAL HARNESS</span>
+      <span>Pebl Alfie Lifecycle Guard — Compliance &amp; AI Evals</span>
+    </div>
+    <div class="nav-links">
+      <button class="nbtn primary" id="btnRun">▶ Re-Run All Evals Live</button>
+      <button class="nbtn danger" id="btnChaos">⚡ Simulate LLM Hallucination / Breach</button>
+      <a class="nbtn" href="../prototype/index.html">Prototype ↗</a>
+      <a class="nbtn" href="../deck/index.html">Slide Deck ↗</a>
+      <a class="nbtn" href="../index.html">← Hub</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card pass" id="heroCard">
+      <div>
+        <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--subtle);">Live Browser Execution of Exact CI Modules (<code>evals/*.eval.mjs</code>)</div>
+        <h1 style="font-size:21px; font-weight:800; margin-top:4px;" id="heroHeadline">Running evaluation suites...</h1>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:4px;" id="heroSub">Executes the identical zero-dependency ES modules tested by GitHub Actions CI on every commit.</p>
+      </div>
+      <div style="text-align:right;">
+        <span class="status-badge pass" id="heroBadge">PASS ALL GATES</span>
+        <div style="font-size:11.5px; color:var(--subtle); margin-top:6px;" id="runMeta"></div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Suite 3: Shadow-Mode Launch Gates -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Suite 3 · Pre-GA Shadow-Mode Replay (200 Historical Submissions across 6 Tier-1 Markets)</div>
+          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Weeks 6–8 dark-launch exit gates required before enabling Tier-0 Straight-Through Payroll Processing.</p>
+        </div>
+        <span class="chip pass" id="shadowChip">PASS</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Launch Gate</th><th>Measured Result</th><th>Hard Exit Requirement</th><th>Status</th></tr></thead>
+          <tbody id="shadowTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Suite 2: Layer-1 Alfie AI Evals -->
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Suite 2A · Runtime Explanation-to-Verdict Verifier</div>
+            <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Blocks adversarial LLM hallucinations contradicting Layer-2 Policy Graph JSON.</p>
+          </div>
+          <span class="chip pass" id="verifierChip">100% Caught</span>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Adversarial / Valid Test Case</th><th>Verifier Action</th><th>Status</th></tr></thead>
+          <tbody id="verifierTable"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Suite 2B · GDPR Art. 9 Medical Privacy Redaction</div>
+            <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Strips clinical diagnoses &amp; ICD-10 codes before Client Admin views LOA records.</p>
+          </div>
+          <span class="chip pass" id="gdprChip">0 PII Leaks</span>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Medical / Fit-Note Fixture</th><th>Redaction Output</th><th>Status</th></tr></thead>
+          <tbody id="gdprTable"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Suite 1: Layer-2 Golden Fixtures -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Suite 1 · Layer-2 Deterministic Policy Graph Golden Fixtures (28 Statutory Boundary Cases)</div>
+          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Every country rule pack PR in our Phase 2 Legal-Ops Rule Studio must pass 100% of golden fixtures before promotion.</p>
+        </div>
+        <span class="chip pass" id="l2Chip">28 / 28 PASS</span>
+      </div>
+      <div class="tabs" id="catTabs"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ID</th><th>Category</th><th>Statutory Boundary Assertion</th><th>Engine Output</th><th>Status</th></tr></thead>
+          <tbody id="l2Table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { runPolicyGraphGoldenEvals } from './policy-graph-golden.eval.mjs';
+    import { runAlfieLayer1Evals } from './alfie-layer1-ai.eval.mjs';
+    import { runShadowModeReplayEval } from './shadow-mode-replay.eval.mjs';
+
+    let activeCat = 'All';
+    let chaosMode = false;
+
+    function executeAndRender() {
+      const t0 = performance.now();
+      const l2 = runPolicyGraphGoldenEvals();
+      const l1 = runAlfieLayer1Evals();
+      const shadow = runShadowModeReplayEval();
+
+      // Chaos toggle lets presenter demonstrate how CI & Launch Gate immediately BLOCK GA on a single compliance breach or verifier bypass!
+      if (chaosMode) {
+        shadow.falsePassBreaches = 1;
+        shadow.falsePassPct = 0.5;
+        shadow.gates[1] = { name: 'False-Pass Statutory Breaches', actual: '0.50% (1/200 — SIMULATED JP ART. 36 MISS)', target: '0.00% (Hard Gate)', pass: false };
+        shadow.gatePassed = false;
+        l1.verifierResults[1] = { id: 'VER-02', name: l1.verifierResults[1].name, pass: false, actual: 'SIMULATED BYPASS: Served hallucinated "Approved!" on HARD_BLOCK' };
+        l1.metrics.adversarialHallucinationCatchPct = 80.0;
+        l1.gatePassed = false;
+      }
+
+      const ms = (performance.now() - t0).toFixed(1);
+      const allPassed = l2.gatePassed && l1.gatePassed && shadow.gatePassed;
+
+      const heroCard = document.getElementById('heroCard');
+      heroCard.className = `hero-card ${allPassed ? 'pass' : 'fail'}`;
+      document.getElementById('heroHeadline').textContent = allPassed
+        ? 'All Launch Gates Passed — Cleared for Tier-0 GA Promotion'
+        : 'LAUNCH BLOCKED — Hard Compliance / Anti-Hallucination Gate Failed!';
+      document.getElementById('heroSub').textContent = allPassed
+        ? 'Ran 28 deterministic statutory fixtures, 12 multilingual extraction fixtures, 8 adversarial verifier tests, 6 GDPR Art. 9 redaction tests, and 200 Shadow-Mode replay submissions live in your browser.'
+        : 'Chaos Simulation Active: Even 1 false-pass statutory breach (0.5%) or 1 uncaught LLM hallucination immediately halts GitHub CI & blocks GA rollout.';
+
+      const badge = document.getElementById('heroBadge');
+      badge.className = `status-badge ${allPassed ? 'pass' : 'fail'}`;
+      badge.textContent = allPassed ? '✓ PASS ALL LAUNCH GATES' : '⛔ FAIL — BLOCKED FROM GA';
+      document.getElementById('runMeta').textContent = `Executed in ${ms}ms · Same ES modules as .github/workflows/evals.yml`;
+
+      document.getElementById('kpiGrid').innerHTML = [
+        { lbl: 'Layer-2 Golden Fixtures', val: `${l2.passed}/${l2.total}`, sub: `${l2.passRatePct}% (Hard Gate: 100%)`, col: l2.gatePassed ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'Layer-1 Extraction F1', val: `${l1.metrics.extractionF1Pct}%`, sub: `Date Exact: ${l1.metrics.dateExactMatchPct}% (Gate ≥98.5%)`, col: l1.metrics.extractionF1Pct >= 98.5 ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'Hallucination Catch Rate', val: `${l1.metrics.adversarialHallucinationCatchPct}%`, sub: 'Runtime Verdict Verifier (Gate 100%)', col: l1.metrics.adversarialHallucinationCatchPct === 100 ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'GDPR Art. 9 PII Leaks', val: `${l1.metrics.gdprMedicalLeakCount}`, sub: 'Medical diagnosis redaction (Gate 0)', col: l1.metrics.gdprMedicalLeakCount === 0 ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'Shadow-Mode Breaches', val: `${shadow.falsePassPct}%`, sub: `HR Agreement: ${shadow.agreementPct}% · CSTR: ${shadow.simulatedCstrPct}%`, col: shadow.falsePassBreaches === 0 ? 'var(--emerald)' : 'var(--red)' }
+      ].map(k => `
+        <div class="kpi">
+          <div class="kpi-lbl">${k.lbl}</div>
+          <div class="kpi-val" style="color:${k.col};">${k.val}</div>
+          <div class="kpi-sub">${k.sub}</div>
+        </div>
+      `).join('');
+
+      // Shadow Table
+      document.getElementById('shadowChip').className = `chip ${shadow.gatePassed ? 'pass' : 'fail'}`;
+      document.getElementById('shadowChip').textContent = shadow.gatePassed ? '✓ ALL 5 GATES PASSED' : '⛔ GATE FAILED';
+      document.getElementById('shadowTable').innerHTML = shadow.gates.map(g => `
+        <tr>
+          <td><strong>${g.name}</strong></td>
+          <td><code>${g.actual}</code></td>
+          <td>${g.target}</td>
+          <td><span class="chip ${g.pass ? 'pass' : 'fail'}">${g.pass ? '✓ PASS' : '✗ FAIL'}</span></td>
+        </tr>
+      `).join('');
+
+      // Verifier Table
+      document.getElementById('verifierChip').className = `chip ${l1.metrics.adversarialHallucinationCatchPct === 100 ? 'pass' : 'fail'}`;
+      document.getElementById('verifierChip').textContent = `${l1.metrics.adversarialHallucinationCatchPct}% Caught`;
+      document.getElementById('verifierTable').innerHTML = l1.verifierResults.map(r => `
+        <tr>
+          <td><code>${r.id}</code></td>
+          <td><strong>${r.name}</strong></td>
+          <td style="font-size:11.5px;">${r.actual}</td>
+          <td><span class="chip ${r.pass ? 'pass' : 'fail'}">${r.pass ? '✓ PASS' : '✗ FAIL'}</span></td>
+        </tr>
+      `).join('');
+
+      // GDPR Table
+      document.getElementById('gdprChip').className = `chip ${l1.metrics.gdprMedicalLeakCount === 0 ? 'pass' : 'fail'}`;
+      document.getElementById('gdprChip').textContent = `${l1.metrics.gdprMedicalLeakCount} PII Leaks`;
+      document.getElementById('gdprTable').innerHTML = l1.gdprResults.map(r => `
+        <tr>
+          <td><code>${r.id}</code></td>
+          <td><strong>${r.name}</strong></td>
+          <td><code>${r.actual}</code></td>
+          <td><span class="chip ${r.pass ? 'pass' : 'fail'}">${r.pass ? '✓ PASS' : '✗ FAIL'}</span></td>
+        </tr>
+      `).join('');
+
+      // Layer-2 Golden Fixtures with Category Filter
+      const cats = ['All', ...new Set(l2.results.map(r => r.category))];
+      document.getElementById('l2Chip').textContent = `${l2.passed} / ${l2.total} PASS (${l2.passRatePct}%)`;
+      document.getElementById('catTabs').innerHTML = cats.map(c => `
+        <button class="tab-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
+      `).join('');
+      document.querySelectorAll('#catTabs .tab-btn').forEach(b => {
+        b.addEventListener('click', () => { activeCat = b.dataset.cat; executeAndRender(); });
+      });
+
+      const filtered = activeCat === 'All' ? l2.results : l2.results.filter(r => r.category === activeCat);
+      document.getElementById('l2Table').innerHTML = filtered.map(r => `
+        <tr>
+          <td><code>${r.id}</code></td>
+          <td><span class="chip blue">${r.category}</span></td>
+          <td><strong>${r.name}</strong></td>
+          <td><code>${r.actual}</code></td>
+          <td><span class="chip ${r.pass ? 'pass' : 'fail'}">${r.pass ? '✓ PASS' : '✗ FAIL'}</span></td>
+        </tr>
+      `).join('');
+
+      const chaosBtn = document.getElementById('btnChaos');
+      chaosBtn.classList.toggle('active', chaosMode);
+      chaosBtn.textContent = chaosMode ? '↺ Clear Chaos Simulation' : '⚡ Simulate LLM Hallucination / Breach';
+    }
+
+    document.getElementById('btnRun').addEventListener('click', executeAndRender);
+    document.getElementById('btnChaos').addEventListener('click', () => { chaosMode = !chaosMode; executeAndRender(); });
+
+    executeAndRender();
+  </script>
+</body>
+</html>

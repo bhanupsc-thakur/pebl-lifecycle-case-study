@@ -117,7 +117,7 @@ Embedded natively inside Pebl's **Global Work Platform™** and **Ask Alfie** si
 ### Critical Engineering & AI Reliability Requirements
 - **System-of-Record Boundaries:** `HRIS/Contracts` (classification, jurisdiction, inherited M&A `recognized_service_start_date`) + `Leave Ledger` (accruals) → stateless `PolicyGraphService` + append-only `compliance_audit_receipts` → idempotent `Payroll Engine`.
 - **Immutable Payroll Lock & Edge Cases:** Post-lock edits emit signed `payroll_retro_delta` evaluated at original `effective_date`; cross-midnight shifts & regional holidays split by employment jurisdiction timezone; unmapped CBAs or service degradation **fail safe to `TIER_2_HR_ESCALATION`** (never silent `PASS`).
-- **Layer 1 AI Evaluation Guardrails:** Golden extraction test set (`F1 ≥ 98.5%`) + deterministic **Explanation-to-Verdict Verifier** ensuring Alfie's multilingual text never contradicts `verdict`, `rule_pack_version`, or currency amounts (falls back to localized deterministic template on mismatch).
+- **Layer 1 AI Evaluation Guardrails (Executable CI Suite in [`evals/`](../evals/) & [`.github/workflows/evals.yml`](../.github/workflows/evals.yml)):** Multilingual golden extraction suite (`99.01% F1` vs. `≥98.5%` gate; `100%` date exact match), deterministic **Explanation-to-Verdict Verifier** (`100%` adversarial hallucination catch rate), **GDPR Art. 9 redaction eval** (`0` PII leaks), and **200-submission Shadow-Mode replay** (`99.5%` HR agreement, `0.00%` false-pass breaches)—runnable via `node evals/run_all_evals.mjs` or live at [`evals/index.html`](../evals/index.html).
 
 ---
 

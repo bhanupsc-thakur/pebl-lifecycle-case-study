@@ -1,0 +1,30 @@
+name: Alfie Lifecycle Guard — Compliance & AI Evals
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  run-evals:
+    name: Policy Graph, Layer-1 AI & Shadow-Mode Evals
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run all deterministic compliance, AI verifier, GDPR & Shadow-Mode evals
+        run: node evals/run_all_evals.mjs
+
+      - name: Upload eval scorecard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-scorecard-report
+          path: evals/latest-eval-report.json
