@@ -25,20 +25,20 @@
 
 Follow this exact click path in [`prototype/index.html`](../prototype/index.html) so the panel experiences a live, end-to-end "aha!" moment:
 
-1. **Orient the Room (30s):** Point to the top Persona Switcher (*Employee → Client Admin → Local HR Specialist*) and Module Tabs (*Time Guard [MVP]*, *Statutory LOA [MVP]*, *Expenses [Phase 2 Preview]*). Emphasize: *"Everything you're about to see is live state—actions in one persona update the others."*
-2. **Scenario 1 — Prevent Before Submit (2.5 min):**
+1. **Orient the Room (30s):** Point to the top Persona Switcher (*Employee → Client Admin → Local HR Specialist*), Module Tabs (*Time Guard [MVP]*, *LOA & PTO Rules [MVP]*, *Expense Tax Guard [Phase 2]*), and the 60-Sec Walkthrough bar. Emphasize: *"Everything is live state across personas—and this extends Pebl's Nov '26 Leave Forecasting & Dec '26 Ask Alfie sidebar."*
+2. **Scenario 1 — Prevent Before Submit + Adaptive Tier-4 UI (2.5 min):**
    - Start as **Kenji Sato (Tokyo, Japan — Article 36)** in **Time & Overtime Guard**.
-   - Click `+1h` on Thursday/Friday overtime so monthly OT climbs past **42h (Amber Soft Warning)** → **47h (Red Hard Block: Japan Art. 36 45h/mo standard cap)**.
-   - Point out for **Design**: calm protective framing, plain-language legal citation, exact JPY payroll preview, and two clear paths (*Adjust Hours* vs. *Request Special Clause*).
-   - Click **"Request Special Clause Exception"** → routes live to Tier-2 Local HR!
-   - Quick switch to **Camille Laurent (Paris, France — 35h)** → click **"39h Week (+4h OT)"** preset → show automatic **25% tier math**, green **Compliance Verified (Tier 0)** verdict, and click **Submit** → flows with **0 HR touches** directly into Manager Queue!
-3. **Scenario 2 — Cross-Persona Handoff + Eng Transparency (2 min):**
-   - Toggle **"Under the Hood: Rule Engine Inspector"** ON → show **Engineering leaders** the live deterministic JSON verdict, 4-tier inheritance trace (`Statutory → Entity → Client → Contract`), LLM boundary tag, and SHA-256 audit receipt hash!
-   - Switch persona to **Client Admin (Sarah Chen)** → show Camille's clean Tier-0 timesheet ready for **1-Click Batch Approve** (0 HR touches) alongside Kenji's flagged Art. 36 exception.
-   - Switch persona to **Pebl Local HR Specialist** → open Kenji's live **Pre-Assembled Evidence Dossier** (showing 2/6 special-clause months used YTD, statutory citation, payroll delta) → click **Approve & Sync to Payroll**!
-4. **Scenario 3 — Statutory LOA + Phase 2 Expense Reuse (2 min):**
-   - Click **Statutory LOA Concierge** → show **Germany Mutterschutz + Parental Leave** timeline, Employer vs. State split-payer bar, interactive document upload verification, and GDPR privacy note (redacting diagnosis from Client Admin).
-   - Click **Expense Tax Guard (Phase 2 Preview)** → show the Berlin €185 dinner missing German VAT ID → click **"Upload Corrected VAT Invoice"** → watch it flip instantaneously from `HARD_BLOCK` to `PASS (Tier 0)` on the **exact same Compliance Gate**!
+   - Click **"Trigger Art. 36 Breach (47h MTD OT)"** + toggle **"Simulate Regional Public Holiday on Fri"** to show statutory holiday (+35%) & multi-window Art. 36 limits (`45h/mo`, `80h 2–6mo avg`, `720h/yr`, `2/6 special months`).
+   - Point out for **Design**: visual separation of `⚙ Deterministic Rule` vs. `✦ Alfie Explanation`, clickable *"Why? View Legal & Policy Chain"*, and exact JPY payroll preview.
+   - Click **"Request Special Exception"** → routes live to Tier-2 Local HR!
+   - Quick switch to **Camille Laurent (Paris, France)** → toggle **"Switch Tier-4 Contract to France Forfait Jours (218d/yr)"** to show Design & Eng leaders how Tier-4 contract state dynamically transforms the UI into day-count + mandatory 11h/35h rest attestation! Then uncheck and submit Camille's 39h Tier-0 week (**0 HR touches**).
+3. **Scenario 2 — Cross-Persona Handoff, Cutoff SLA & Eng Transparency (2 min):**
+   - Toggle **"{ } Rule Engine Inspector"** ON → show **Engineering leaders** the live deterministic JSON verdict, multi-window Japan caps, `explanation_verifier: PASSED_EXACT_MATCH`, and SHA-256 audit hash!
+   - Switch persona to **Client Admin (Sarah Chen)** → point out the **Payroll Cutoff SLA Banner** (`T-72h` → `T-24h` Backup Admin → Base Pay Protected), then click **"Batch Approve All Verified"** (0 HR touches).
+   - Switch persona to **Pebl Local HR Specialist** → open Kenji's live **Pre-Assembled Evidence Dossier** → click **"Sign Legal Employer Approval & Sync to Payroll"**!
+4. **Scenario 3 — Statutory LOA, BUrlG PTO Rollover & Phase 2 Expense Reuse (2 min):**
+   - Click **LOA & PTO Rules** → highlight the **Germany *BUrlG* §7(3) PTO Rollover Guard** (connecting directly to Pebl's Nov 2026 Leave Forecasting!) and click **"Send Compliant Rollover Notice via Alfie"**. Show **Germany Mutterschutz** split-payer bar + GDPR Art. 9 certificate verification.
+   - Click **Expense Tax Guard (Phase 2)** → click **"Upload Compliant VAT Invoice"** on the €185 Berlin dinner → watch it flip live from `HARD_BLOCK` to `PASS (Tier 0)` on the **exact same Compliance Gate**!
 
 ---
 

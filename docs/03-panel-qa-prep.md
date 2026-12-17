@@ -128,3 +128,35 @@
 - Health/medical documents are **Special Category Data under GDPR Art. 9**—huge EOR compliance priority:
   1. Zero-retention / no-model-training enterprise AI endpoints hosted in compliant regions (matching Pebl's existing Alfie privacy architecture).
   2. **Minimum-Necessary Extraction:** For sick notes (e.g., German *AU* or UK Fit Note), Alfie extracts *only* statutory payroll fields (`start_date`, `end_date`, `issuer_present`, `fit_for_work_status`)—**redacting/stripping diagnostic medical details** before Client Admins ever see the record! Only authorized Local HR Specialists view raw medical certificates with RBAC + access audit logging.
+
+---
+
+## E. Pebl-Specific Insider Questions (Hiring Manager Deep Probes)
+
+### Q19. *"Our team just shipped Leave Forecasting (Nov 2026) and basic Alfie time-off actions—why didn't that already solve this?"*
+**Answer:**
+- Those launches were the exact right foundation—they solved *visibility* ("how many PTO days do I have left and when do they expire?") and *simple PTO submission*, which explains why time-off tickets dropped 18%.
+- **The remaining 82% of lifecycle tickets & manual HR effort live in statutory enforcement and payroll handoff:** overtime caps & tiers (France 35h/*forfait jours*, Japan Art. 36, CA daily OT), statutory LOA medical verification + Employer/State pay splits, statutory PTO forfeiture rules (like Germany *BUrlG* §7(3) requiring formal written employer notice before expiry), and VAT-compliant expenses.
+- **Alfie Lifecycle Guard extends—never rebuilds—Leave Forecasting and the Dec 2026 Ask Alfie sidebar**, connecting them to a deterministic Policy Graph and Payroll Delta rail.
+
+### Q20. *"What happens when a US Client Admin goes on vacation and ignores a Tokyo or Paris timesheet right before monthly payroll cutoff?"*
+**Answer:**
+- Never punish the employee by withholding base pay because a manager didn't click Approve!
+- We enforce a **3-Stage Payroll Cutoff Escalation Ladder**:
+  1. **`T-72h`:** Alfie sends a Slack/Teams/Email digest with 1-click **"Approve Verified Batch"**.
+  2. **`T-24h`:** Unacted items automatically escalate to the client's designated **Backup Approver**.
+  3. **At Cutoff Lock:** Pebl automatically **pays verified standard base hours on time**, while unapproved OT premiums or exception adjustments defer cleanly into the next payroll cycle as signed **`retro_adjustment_deltas`** once approved.
+
+### Q21. *"Pebl has 65 owned entities and 120+ in-country partner (ICP) markets. Doesn't your automation only work for owned entities?"*
+**Answer:**
+- Yes—and naming that distinction upfront is critical!
+  - **65 Owned Entities (Tier 1 & Tier 2):** Pebl controls the legal entity and payroll engine → full deterministic Policy Graph + **Tier-0 Straight-Through Processing** straight into Pebl Payroll.
+  - **120+ Partner / ICP Markets (Tier 3):** In-country partners control local payroll cutoffs and statutory filings, so pretending we have deterministic API write-access everywhere would be naive. Instead, Alfie runs localized guided intake & document completeness checks and outputs a standardized **ICP Handoff Packet**—cutting email back-and-forth with local partners by ~50% while preserving local legal sign-off.
+
+### Q22. *"How do you evaluate Alfie's LLM outputs so it never tells a French or Japanese employee something that contradicts the deterministic rules?"*
+**Answer:**
+- Three concrete AI eval layers (not just "prompt engineering"):
+  1. **Offline Golden Extraction Evals:** 500+ multilingual test cases for leave intent, date extraction, and receipt VAT OCR (`F1 ≥ 98.5%`, date exact match `≥ 99.5%`).
+  2. **Runtime Deterministic Explanation-to-Verdict Verifier:** Every Alfie response is checked programmatically against the `PolicyGraphService` JSON output (`verdict`, `rule_pack_version`, numbers/currency). If the LLM ever contradicts the engine or hallucinates a figure, the free-form text is suppressed and swapped for a vetted localized deterministic template.
+  3. **Production Ops Telemetry:** Monitor `hr_dossier_summary_edit_rate` and locale-segmented CSAT across EN, FR, DE, and JA to catch silent drift early.
+

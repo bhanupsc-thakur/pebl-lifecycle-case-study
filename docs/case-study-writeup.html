@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pebl Case Study Write-Up (5-Page Brief) — Alfie Lifecycle Guard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>P</text></svg>" />
   <style>
     :root {
       --ink: #0F172A;
@@ -18,12 +19,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
       background: #E2E8F0;
       color: var(--ink);
-      line-height: 1.5;
-      font-size: 13.5px;
+      line-height: 1.48;
+      font-size: 13px;
       padding: 24px 16px 48px;
     }
     .toolbar {
-      max-width: 860px; margin: 0 auto 16px;
+      max-width: 880px; margin: 0 auto 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .tbtn {
@@ -32,40 +33,48 @@
     }
     .tbtn.green { background: #059669; }
     .doc {
-      max-width: 860px; margin: 0 auto; background: #FFF;
-      padding: 40px 48px; border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(15,23,42,0.18);
+      max-width: 880px; margin: 0 auto; background: #FFF;
+      padding: 36px 44px; border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(15,23,42,0.18);
     }
-    .doc-header { border-bottom: 2px solid var(--brand); padding-bottom: 14px; margin-bottom: 20px; }
+    .doc-header { border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 16px; }
     .eyebrow { font-size: 11px; font-weight: 800; color: var(--brand); text-transform: uppercase; letter-spacing: 0.08em; }
-    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
-    .meta { font-size: 12px; color: var(--subtle); margin-top: 6px; }
-    h2 { font-size: 16px; font-weight: 800; color: #1E3A8A; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
-    h3 { font-size: 13.5px; font-weight: 700; color: var(--ink); margin: 12px 0 5px; }
-    p { margin-bottom: 8px; color: var(--muted); }
-    ul { padding-left: 18px; margin-bottom: 10px; color: var(--muted); }
-    li { margin-bottom: 4px; }
+    h1 { font-size: 23px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+    .meta { font-size: 11.5px; color: var(--subtle); margin-top: 5px; }
+    h2 { font-size: 15px; font-weight: 800; color: #1E3A8A; margin: 18px 0 7px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 13px; font-weight: 700; color: var(--ink); margin: 10px 0 4px; }
+    p { margin-bottom: 7px; color: var(--muted); }
+    ul { padding-left: 18px; margin-bottom: 9px; color: var(--muted); }
+    li { margin-bottom: 3.5px; }
     strong { color: var(--ink); }
-    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12px; }
-    th { text-align: left; background: #F1F5F9; padding: 7px 9px; border: 1px solid var(--border); font-size: 11px; text-transform: uppercase; color: #334155; }
-    td { padding: 7px 9px; border: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 11.5px; }
+    th { text-align: left; background: #F1F5F9; padding: 6px 8px; border: 1px solid var(--border); font-size: 10.5px; text-transform: uppercase; color: #334155; }
+    td { padding: 6px 8px; border: 1px solid var(--border); vertical-align: top; color: var(--muted); }
     .callout {
       background: #EFF6FF; border-left: 4px solid var(--brand);
-      padding: 10px 14px; border-radius: 6px; margin: 10px 0 14px; font-size: 12.5px; color: #1E3A8A;
+      padding: 9px 13px; border-radius: 6px; margin: 8px 0 12px; font-size: 12px; color: #1E3A8A;
     }
+    .econ-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px;
+    }
+    .econ-card {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    }
+    .econ-v { font-size: 16px; font-weight: 800; color: #0F172A; }
+    .econ-l { font-size: 10.5px; color: var(--subtle); margin-top: 2px; line-height: 1.3; }
     .arch-box {
       background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px;
-      padding: 12px 14px; margin: 10px 0 14px; font-size: 12px;
+      padding: 10px 12px; margin: 8px 0 12px; font-size: 11.8px;
     }
-    .arch-tier { padding: 7px 10px; border-radius: 6px; margin-bottom: 6px; border: 1px solid var(--border); background: #FFF; }
+    .arch-tier { padding: 6px 9px; border-radius: 6px; margin-bottom: 5px; border: 1px solid var(--border); background: #FFF; }
     .arch-tier:last-child { margin-bottom: 0; }
-    code { background: #F1F5F9; padding: 1px 4px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 11.5px; color: #0F172A; }
+    code { background: #F1F5F9; padding: 1px 4px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 11px; color: #0F172A; }
 
     @media print {
-      body { background: #FFF; padding: 0; font-size: 11pt; }
+      body { background: #FFF; padding: 0; font-size: 10.2pt; }
       .toolbar { display: none; }
       .doc { box-shadow: none; padding: 0; max-width: 100%; }
       h2 { page-break-after: avoid; }
-      table, .arch-box, .callout { page-break-inside: avoid; }
+      table, .arch-box, .callout, .econ-grid { page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -80,86 +89,81 @@
 
   <article class="doc">
     <div class="doc-header">
-      <div class="eyebrow">Pebl · Core Employee Experience & Workforce Management · Case Study Brief</div>
-      <h1>Alfie Lifecycle Guard: Automating Global Time, Leave & Expenses with Zero Compliance Breaches</h1>
-      <div class="meta"><strong>Role:</strong> Senior Product Manager, Time · <strong>Scope:</strong> Strategy & Execution Brief, MVP Plan, Experience-Level PRD Excerpt · <strong>Audience:</strong> Product, Engineering, Design & Ops Leadership</div>
+      <div class="eyebrow">Pebl · Core Employee Experience &amp; Workforce Management · Case Study Brief</div>
+      <h1>Alfie Lifecycle Guard: Automating Global Time, Leave &amp; Expenses with Zero Compliance Breaches</h1>
+      <div class="meta"><strong>Role:</strong> Senior Product Manager, Time · <strong>Scope:</strong> Strategy &amp; Execution Brief, Unit Economics, MVP Plan, Experience-Level PRD Excerpt · <strong>Audience:</strong> Product, Engineering, Design &amp; HR Ops Leadership</div>
     </div>
 
-    <h2>1. Executive Summary: The Problem & The "So-What"</h2>
-    <p>Pebl operates as legal Employer of Record (EOR) across <strong>185+ countries</strong> (65+ owned entities, 200+ local legal/HR specialists). Since evolving <strong>Alfie</strong> into a Workforce Agent (June 2026), Pebl achieved <strong>98.2%</strong> pre-hire compliance deflection and <strong>83.5%</strong> overall HR ticket deflection—<strong>yet time-off tickets dropped only 18%</strong>, and post-onboarding <strong>Time Tracking, Leave of Absence (LOA), and Expense Management</strong> remain heavily manual.</p>
+    <h2>1. Executive Summary: The Problem &amp; The "So-What"</h2>
+    <p>Pebl operates as legal Employer of Record (EOR) across <strong>185+ countries</strong> (<strong>65 owned entities</strong> + <strong>120+ in-country partners</strong>), backed by 200+ local specialists. In H2 2026, Pebl shipped major building blocks—<strong>Alfie Workforce Agent</strong> (Jun 2026), <strong>Leave Forecasting</strong> (Nov 2026), <strong>Alfie pay slips</strong> (Nov 2026), and the refreshed <strong>Ask Alfie sidebar</strong> (Dec 2026)—driving <strong>98.2%</strong> pre-hire compliance deflection and <strong>83.5%</strong> overall HR ticket deflection. <strong>Yet time-off tickets dropped only 18%</strong>, and post-onboarding <strong>Time &amp; Attendance, Statutory LOA (incl. PTO rollover &amp; holidays), and Expenses</strong> remain bottlenecked by manual HR verification.</p>
     <div class="callout">
-      <strong>Root Cause ("The Chatbot Wall"):</strong> Pre-hire Q&amp;A is stateless RAG (read-only advice). Post-onboarding Time, LOA, and Expenses are <strong>stateful, financially binding, legally liable workflows</strong> tied directly to payroll cutoff. Because there is no deterministic compliance gate between Alfie and Payroll, Local HR specialists act as human middleware—compressing EOR gross margin ($399+/mo) and creating slow 4–11 day approval bottlenecks.
+      <strong>Root Cause ("The Chatbot Wall"):</strong> Pre-hire Q&amp;A and Leave Forecasting are read-only intelligence. Post-onboarding lifecycle tasks are <strong>stateful, financially binding, and legally enforceable</strong>—tied directly to monthly payroll cutoffs. Because there is no deterministic compliance gate between Alfie and Payroll, local HR specialists act as human middleware—compressing EOR gross margin ($399+/mo) and exposing Pebl to statutory liability.
     </div>
-    <table>
-      <thead><tr><th>Stakeholder</th><th>Today's Friction</th><th>Target State (Alfie Lifecycle Guard)</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Supported Employees</strong></td><td>Opaque country rules, surprise rejections, confusing LOA pay splits, slow payouts.</td><td>Real-time inline guardrails, payroll preview before submit, &lt;6h timesheet approval.</td></tr>
-        <tr><td><strong>Client Admins</strong></td><td>Fear of approving illegal OT/leave abroad; fragmented multi-country queues.</td><td>1-click batch approval on verified Tier-0 items; plain-English exception risk cards.</td></tr>
-        <tr><td><strong>Pebl Local HR Ops</strong></td><td>Manual touches scale linearly with headcount; payroll cutoff fire drills.</td><td><strong>≥60% reduction</strong> in manual HR touches; pre-assembled Tier-2 Evidence Dossiers.</td></tr>
-        <tr><td><strong>Pebl Business</strong></td><td>High cost-to-serve + legal liability risk across 185+ labor &amp; tax regimes.</td><td><strong>0.00% statutory compliance breaches</strong> + compounding Compliance OS margin moat.</td></tr>
-      </tbody>
-    </table>
+    <div class="econ-grid">
+      <div class="econ-card"><div class="econ-v">~2,200 hrs/mo</div><div class="econ-l">Est. manual HR Ops load per 10k EOR staff (~15k events, 65% touched)*</div></div>
+      <div class="econ-card"><div class="econ-v">$12–$18 / seat</div><div class="econ-l">Est. monthly Ops COGS (3–4.5% of $399/mo EOR gross revenue)*</div></div>
+      <div class="econ-card"><div class="econ-v">~800 hrs/mo</div><div class="econ-l">Ops hours recovered at -60% Tier-1 touches (~2.5x scale capacity)</div></div>
+      <div class="econ-card"><div class="econ-v">$15k–$100k+</div><div class="econ-l">Avoided penalty per statutory breach (CA PAGA, FR URSSAF, JP Art. 36)</div></div>
+    </div>
+    <p style="font-size:11px; color:var(--subtle);"><em>*Fermi sizing assumptions explicitly scheduled for Week-1 SQL validation against 90-day Zendesk &amp; payroll ops logs.</em></p>
 
     <h2>2. Strategic Architecture: AI Orchestrates, Deterministic Rules Gate</h2>
-    <p>Even a 99% accurate LLM produces 1,000 illegal paychecks per 100,000 submissions. <strong>Alfie Lifecycle Guard</strong> enforces a hard separation between probabilistic UX and deterministic compliance:</p>
+    <p>Even 99% LLM accuracy produces 1,000 illegal paychecks per 100k submissions. <strong>Alfie Lifecycle Guard</strong> extends Pebl's existing HRIS/Contracts, Leave Ledger, and Ask Alfie sidebar with a strict architectural boundary:</p>
     <div class="arch-box">
-      <div class="arch-tier" style="border-left:4px solid #2563EB;"><strong>Layer 1 — Alfie Agentic UX (Intake &amp; Explanation):</strong> Embedded in Timesheets, LOA, Expenses &amp; Ask Alfie Sidebar. Parses natural language/receipts and explains rule verdicts in 50+ languages. <strong>Strict Boundary: LLM NEVER computes statutory rates, caps, or tax math.</strong></div>
-      <div class="arch-tier" style="border-left:4px solid #059669;"><strong>Layer 2 — Versioned Jurisdiction Policy Graph (Deterministic Compliance OS):</strong> Evaluates 4 tiers at exact <code>effective_date</code>: <code>Statutory Law → CBA/Pebl Entity → Client Policy → Contract/Tenure</code>. Entitlements resolve via <code>MAX(...)</code>; hour caps via <code>MIN(...)</code>. Emits signed verdict (<code>PASS / SOFT_WARN / HARD_BLOCK / ESCALATE_HR</code>) + exact payroll delta + SHA-256 audit receipt.</div>
-      <div class="arch-tier" style="border-left:4px solid #D97706;"><strong>Layer 3 — Risk-Tiered Routing:</strong> <strong>Tier 0 (70–80%)</strong> Straight-Through to Manager/Payroll (0 HR touches) · <strong>Tier 1 (15–20%)</strong> Inline self-correction <em>before</em> submit · <strong>Tier 2 (5–10%)</strong> Local HR Cockpit with Pre-Assembled Evidence Dossier.</div>
+      <div class="arch-tier" style="border-left:4px solid #2563EB;"><strong>Layer 1 — Alfie Agentic UX (Intake, OCR &amp; Explanation):</strong> Embedded inline + Ask Alfie Sidebar. Parses intent/dates/receipts and explains verdicts in 50+ languages. <strong>Strict Boundary: LLM NEVER computes statutory rates, caps, or tax math.</strong> Protected by a deterministic <strong>Explanation-to-Verdict Verifier</strong> (falls back to localized template on any mismatch).</div>
+      <div class="arch-tier" style="border-left:4px solid #059669;"><strong>Layer 2 — Versioned Jurisdiction Policy Graph (Deterministic Compliance OS):</strong> Reads HRIS/Contracts + Leave Ledger (no duplicate DB). Evaluates 4 tiers at exact <code>effective_date</code>: <code>Statutory Law → CBA/Entity → Client Policy → Contract/Tenure</code> (<code>MAX</code> entitlements / <code>MIN</code> caps). Emits signed verdict + exact payroll delta + SHA-256 audit receipt.</div>
+      <div class="arch-tier" style="border-left:4px solid #D97706;"><strong>Layer 3 — Risk-Tiered &amp; Entity-Aware Routing:</strong> <strong>Tier 0 (70–80%)</strong> Straight-Through to Payroll (owned entities) · <strong>Tier 1 (15–20%)</strong> Inline self-fix <em>before</em> submit · <strong>Tier 2 (5–10%)</strong> Local HR Evidence Dossier · <strong>Partner Entities (120+ ICP countries):</strong> Alfie guided intake → structured <strong>ICP Handoff Packet</strong>.</div>
     </div>
 
-    <h2>3. Showing Our Work: Assumptions, First Tests & What We Cut</h2>
-    <h3>Key Falsifiable Assumptions &amp; Week 1–8 De-Risking Plan</h3>
+    <h2>3. Showing Our Work: Assumptions, First Tests &amp; What We Cut</h2>
     <ul>
-      <li><strong>A1 (Pareto Markets):</strong> Top 6 owned-entity markets (US, UK, Germany, France, Japan, Canada) represent 55–65% of manual Time/LOA HR hours. <em>Validate Week 1 via SQL ticket &amp; handle-time audit.</em></li>
+      <li><strong>A1 (Pareto Markets):</strong> Top 6 owned-entity markets (US, UK, DE, FR, JP, CA) drive 55–65% of manual Time/LOA HR hours. <em>Validate Week 1 via SQL ticket &amp; handle-time audit.</em></li>
       <li><strong>A2 (Tier-0 Volume):</strong> 70–80% of timesheets/routine leave are clean once codified. <em>Validate Weeks 6–8 via 2-cycle Shadow Mode.</em></li>
-      <li><strong>A3 (LOA Handle Time):</strong> 40%+ of LOA HR time is doc chasing &amp; pay-split math. <em>Validate Week 2 via 8 HR specialist shadows.</em></li>
+      <li><strong>A3 (LOA Handle Time):</strong> 40%+ of LOA HR time is doc chasing &amp; Employer/State pay-split math. <em>Validate Week 2 via 8 HR specialist shadows.</em></li>
       <li><strong>A4 (Self-Correction):</strong> Glass-Box alerts drive &gt;75% Tier-1 self-fix without hurting CSAT. <em>Validate Week 2 via n=12 prototype study.</em></li>
-      <li><strong>A5 (Payroll API):</strong> Existing Pebl Payroll ingests idempotent earning/deduction deltas. <em>Validate Week 1 via Payroll Eng spike.</em></li>
+      <li><strong>A5 (Payroll API):</strong> Pebl Payroll ingests idempotent earning/deduction deltas. <em>Validate Week 1 via Payroll Eng spike.</em></li>
     </ul>
-    <p><strong>Mandatory Shadow-Mode Exit Gate (Weeks 6–8):</strong> Run the deterministic Policy Graph silently alongside live payroll for 2 cycles in France, US (CA), and Japan. Require <strong>≥99.5% HR agreement</strong> and <strong>0.00% false-pass statutory breaches</strong> before turning on Tier-0 auto-clear.</p>
+    <p><strong>Hard Launch Gate (Weeks 6–8 — 2-Cycle Shadow Mode):</strong> Run Policy Graph silently on live FR, US (CA), and JP payrolls. Require <strong>≥99.5% HR agreement</strong>, <strong>0.00% false-pass statutory breaches</strong>, and Layer-1 extraction <strong>F1 ≥ 98.5%</strong> before turning on Tier-0 auto-clear.</p>
 
-    <h3>What We Explicitly Did NOT Prioritize in MVP (and Why)</h3>
     <table>
-      <thead><tr><th>Cut from MVP</th><th>Rationale</th><th>Revisit Path</th></tr></thead>
+      <thead><tr><th style="width:24%;">Deprioritized in MVP</th><th style="width:45%;">Why We Cut It</th><th style="width:31%;">Revisit Path</th></tr></thead>
       <tbody>
-        <tr><td><strong>185-Country Day-1 Rules</strong></td><td>Delays launch 12+ mos; long-tail partner entities have tiny volume.</td><td>6 owned-entity archetypes (MVP) → 20+ via Legal-Ops Rule DSL (Phase 2).</td></tr>
-        <tr><td><strong>Full Expense Suite in Phase 1</strong></td><td>Expense tax errors are financially recoverable next cycle; OT/LOA carry acute legal/criminal liability &amp; match Sr. PM, Time charter.</td><td><strong>Phase 2 (Wks 13–22):</strong> Plugs directly into shared Compliance Gate &amp; Audit Rail.</td></tr>
-        <tr><td><strong>LLM Math / Auto Gov Filing</strong></td><td>LLMs hallucinate date math; statutory gov portals break silently.</td><td>Deterministic engine computes; Local HR signs statutory filings via Dossier.</td></tr>
-        <tr><td><strong>Biometric / Shift Kiosks</strong></td><td>Pebl ICP is distributed knowledge/hybrid staff, not retail kiosks.</td><td>Ingest external trackers via headless Verdict API / Partner Ecosystem.</td></tr>
-        <tr><td><strong>Auto-Scraping Handbooks</strong></td><td>Client handbooks often violate local floors; risks illegal defaults.</td><td>Guided Client Policy Builder enforcing statutory floors automatically.</td></tr>
+        <tr><td><strong>185-Country Day-1 Rules</strong></td><td>Stalls launch 12+ mos; long-tail ICP countries have tiny volume &amp; unowned payroll rails.</td><td>6 owned-entity archetypes (MVP) → 20+ via Legal-Ops DSL (Ph 2); ICP Handoff Packets for 120+.</td></tr>
+        <tr><td><strong>Full Expense Suite in Phase 1</strong></td><td>Expense tax errors are financially recoverable next cycle; OT/LOA carry acute legal/criminal liability &amp; match Sr. PM, Time scope.</td><td><strong>Phase 2 (Wks 13–22):</strong> Plugs directly into shared Compliance Gate &amp; Audit Rail.</td></tr>
+        <tr><td><strong>LLM Math / Auto Gov Filing</strong></td><td>LLMs hallucinate boundary math; gov filing portals break silently.</td><td>Deterministic engine computes; Local HR signs statutory filings via Evidence Dossier.</td></tr>
+        <tr><td><strong>Frontline Shift Kiosks</strong></td><td>Pebl ICP is distributed knowledge/hybrid staff, not retail kiosks.</td><td>Ingest external trackers via headless Verdict API / Partner Ecosystem.</td></tr>
+        <tr><td><strong>Auto-Scraping Handbooks</strong></td><td>Client policies often breach local statutory floors; risks illegal defaults.</td><td>Guided Policy Builder enforcing statutory floors automatically with Admin sign-off.</td></tr>
       </tbody>
     </table>
 
-    <h2>4. Phased MVP Plan &amp; Execution Roadmap</h2>
+    <h2>4. Phased MVP Plan &amp; Experience-Level PRD Excerpt</h2>
     <ul>
-      <li><strong>Phase 1 — MVP (Weeks 1–12): Time &amp; Statutory LOA Core in 6 Owned-Entity Markets (US [Fed/CA/NY], FR, JP, DE, UK, CA).</strong> Chosen deliberately to validate 4 regulatory archetypes: daily/exempt OT (US), 35h tiered OT + RTT (FR), monthly cap agreement (JP Art. 36), and split-payer statutory leave (DE/UK). Deliverables: Policy Graph v1, Pre-Flight Timesheet Guard, Alfie LOA Concierge, Local HR Cockpit, and 2-cycle Shadow Mode.</li>
-      <li><strong>Phase 2 — Scale (Weeks 13–22): Expense Tax Compliance + 20+ Markets.</strong> Reuse exact Compliance Gate for multi-currency receipt OCR, VAT/GST invoice validation, per-diem/mileage caps &amp; taxable-benefit payroll split. Launch Legal-Ops YAML Rule Studio (gated by ≥25 golden fixtures + 30-day replay) so Legal Ops scales from 6 → 20+ markets (~85% volume) without engineering sprints.</li>
-      <li><strong>Phase 3 — Months 6–12: Proactive Workforce Intelligence.</strong> Cross-module conflict detection (work logged during statutory LOA / travel tax residency) + 10-day pre-cutoff Predictive Payroll Risk Radar.</li>
+      <li><strong>Phase 1 — MVP (Weeks 1–12): Time &amp; Statutory LOA Core in 6 Owned-Entity Markets (US [Fed/CA/NY], FR, JP, DE, UK, CA)</strong> stress-testing 4 regulatory archetypes: daily/exempt OT (US), 35h tiered OT + <em>forfait jours</em> (FR), multi-window Art. 36 caps (JP: 45h/mo, &gt;60h 50%, 80h 2–6mo avg, 720h/yr), and split-payer LOA + PTO rollover notices (DE/UK/CA).</li>
+      <li><strong>Phase 2 (Weeks 13–22): Expense Tax Compliance + 20+ Markets (~85% Vol)</strong> via shared Compliance Gate + <strong>Legal-Ops YAML Rule Studio</strong> (≥25 golden fixtures + 30-day replay) + headless Verdict API for Jira/Harvest/Workday.</li>
+      <li><strong>Phase 3 (Months 6–12): Cross-Module Intelligence</strong> (LOA vs. worked-hours conflict guard, travel tax-residency alerts, 10-day pre-cutoff Predictive Payroll Risk Radar).</li>
     </ul>
 
-    <h2>5. Experience-Level PRD Excerpt: Pre-Flight Guard &amp; LOA Concierge</h2>
     <table>
-      <thead><tr><th>ID</th><th>Persona</th><th>Core Acceptance Criteria</th></tr></thead>
+      <thead><tr><th>ID</th><th>Persona</th><th>Experience-Level Acceptance Criteria</th></tr></thead>
       <tbody>
-        <tr><td><strong>FR-1</strong></td><td>Employee</td><td>Inline <strong>Statutory Cap Bar</strong> updates in &lt;200ms on timesheet edit (FR 35h/48h, JP Art. 36 45h/mo, US CA 8h/day); shows exact OT tier math &amp; local-currency gross preview; clickable <em>"Why?"</em> displays 4-tier legal citation.</td></tr>
-        <tr><td><strong>FR-2</strong></td><td>Employee</td><td><code>SOFT_WARN</code> requires inline ack or adjustment; <code>HARD_BLOCK</code> prevents non-compliant submit and offers 2-click compliant adjustment OR Special Exception request with pre-populated justification + human specialist escape hatch.</td></tr>
-        <tr><td><strong>FR-3</strong></td><td>Employee</td><td>Conversational LOA intake → deterministic job-protected timeline, Employer vs. State split-payer bar, PTO accrual rule, and doc completeness check with <strong>GDPR Art. 9 diagnosis redaction</strong> from Client Admin view.</td></tr>
-        <tr><td><strong>FR-4</strong></td><td>Client Admin</td><td>Tier-0 items show green <strong>"Compliance Verified"</strong> badge &amp; support 1-click Batch Approve; exceptions expand with plain-English risk &amp; cost delta.</td></tr>
-        <tr><td><strong>FR-5</strong></td><td>Local HR</td><td>Tier-0 volume hidden; Tier-2 queue delivers pre-assembled Evidence Dossier (verified docs, rule diff, statutory deadlines) + 1-click Payroll Sync.</td></tr>
+        <tr><td><strong>FR-1</strong></td><td>Employee</td><td>Inline <strong>Statutory Cap Bar (&lt;200ms)</strong> shows live OT tiers, auto-detected regional <strong>Public Holiday</strong> premiums, and local-currency gross pay preview; adapts automatically by contract (e.g., FR <code>35h Hourly</code> vs. <code>Forfait Jours</code> 218d/yr rest attestation). Clickable <em>"Why?"</em> displays 4-tier legal citation.</td></tr>
+        <tr><td><strong>FR-2</strong></td><td>Employee</td><td><code>SOFT_WARN</code> prompts inline ack/fix; <code>HARD_BLOCK</code> prevents illegal submit with 2-click compliant adjust OR Special Exception workflow + calm <em>"Ask a Local Specialist"</em> escape hatch.</td></tr>
+        <tr><td><strong>FR-3</strong></td><td>Employee</td><td>Conversational LOA &amp; PTO Rollover Concierge (extending Nov 2026 Leave Forecasting): deterministic timeline, Employer vs. State split-payer bar, <strong>GDPR Art. 9 diagnosis redaction</strong>, and Germany <em>BUrlG</em> §7(3) mandatory expiry-notice guard.</td></tr>
+        <tr><td><strong>FR-4</strong></td><td>Client Admin</td><td>Tier-0 1-click Batch Approve + <strong>Payroll Cutoff Escalation Ladder</strong> (<code>T-72h</code> nudge → <code>T-24h</code> backup admin → <code>Cutoff Lock</code> pays verified base salary on time &amp; carries unapproved OT as next-cycle retro-delta so employees never miss rent).</td></tr>
+        <tr><td><strong>FR-5</strong></td><td>Local HR</td><td>Tier-0 hidden; Tier-2 queue delivers pre-assembled Evidence Dossier (verified docs, rule diff, filing deadlines, payroll delta) + 1-click Payroll Sync.</td></tr>
       </tbody>
     </table>
-    <p><strong>Key Engineering Edge Cases:</strong> (1) <em>Post-lock retro edits</em> never mutate closed periods—emit signed <code>payroll_retro_delta</code> evaluated at original <code>effective_date</code>; (2) <em>Mid-period transitions &amp; M&amp;A tenure inheritance</em> evaluated per day using <code>recognized_service_start_date</code>; (3) <em>Cross-midnight shifts &amp; sub-national holidays</em> split by employment jurisdiction timezone; (4) <em>Fail-safe degradation</em> routes any unmapped CBA or service outage to <code>TIER_2_HR_ESCALATION</code>.</p>
+    <p><strong>Engineering Edge Cases:</strong> Immutable closed payroll periods (post-lock edits emit signed <code>retro_delta</code> at original <code>effective_date</code>); M&amp;A tenure inheritance via <code>recognized_service_start_date</code>; cross-midnight &amp; regional holiday splits; fail-safe routing to <code>TIER_2_HR_ESCALATION</code> on unmapped CBAs or timeouts.</p>
 
-    <h2>6. Success Metrics &amp; Hard Guardrails ("How We'd Know It Worked")</h2>
+    <h2>5. Success Metrics &amp; Hard Guardrails ("How We'd Know It Worked")</h2>
     <table>
       <thead><tr><th>Dimension</th><th>Metric</th><th>6-Mo Tier-1 Target</th></tr></thead>
       <tbody>
         <tr><td><strong>North Star</strong></td><td><strong>Compliant Straight-Through Rate (CSTR):</strong> % finalized with 0 HR touches AND 0 compliance/retro errors</td><td><strong>18% → ≥70%</strong></td></tr>
-        <tr><td><strong>Ops Efficiency</strong></td><td>Manual Local HR Touches per 1,000 Supported Employees / Mo (Time/LOA deflection 18% → ≥65%)</td><td><strong>-60%</strong></td></tr>
+        <tr><td><strong>Ops Efficiency</strong></td><td>Manual Local HR Touches / 1k Supported Employees / Mo (Time/LOA deflection 18% → ≥65%)</td><td><strong>-60% (~800 hrs/10k)</strong></td></tr>
         <tr><td><strong>Speed</strong></td><td>Median Time-to-Approval (Timesheets / Statutory LOA Plan Determination)</td><td><strong>&lt;6h / &lt;24h</strong></td></tr>
-        <tr><td><strong>Hard Guardrail</strong></td><td>Statutory Compliance Breach Rate (OT tiers, Art. 36 caps, statutory LOA denials)</td><td><strong>0.00%</strong></td></tr>
-        <tr><td><strong>Quality / Trust</strong></td><td>False-Positive Block Rate / Retro Payroll Corrections / Employee &amp; Admin CSAT (+ Cap-Clustering Check)</td><td><strong>&lt;3% / &lt;0.5% / ≥4.6★</strong></td></tr>
+        <tr><td><strong>Hard Guardrail</strong></td><td>Statutory Compliance Breach Rate (OT tiers, Art. 36 caps, statutory LOA, <em>BUrlG</em> rollover notices)</td><td><strong>0.00%</strong></td></tr>
+        <tr><td><strong>Quality / Anti-Gaming</strong></td><td>False-Positive Blocks / Retro Payroll Edits / CSAT + <strong>Cap-Clustering Telemetry</strong> (44.5–45h JP / 7.9h CA)</td><td><strong>&lt;3% / &lt;0.5% / ≥4.6★</strong></td></tr>
       </tbody>
     </table>
   </article>

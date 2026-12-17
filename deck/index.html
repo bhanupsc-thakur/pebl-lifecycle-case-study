@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pebl Case Study — 30-Min Cross-Functional Panel Deck</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>P</text></svg>" />
   <style>
     :root {
       --bg: #F6F7FB;
@@ -285,30 +286,30 @@
     </section>
 
     <!-- SLIDE 2: THE PROBLEM & THE SO-WHAT -->
-    <section class="slide" data-title="The Problem: The 18% Deflection Wall" data-time="0:01–0:03 · Problem & So-What" data-notes="Start with Pebl's own published data from Alfie's 2026 evolution: Alfie achieves a phenomenal 98.2% deflection on pre-hire compliance queries and 83.5% overall HR ticket deflection. Yet time-off tickets dropped only 18%—and complex overtime, statutory LOA, and cross-border expenses remain deeply manual. Why? Because pre-hire Q&A is stateless read-only RAG, whereas post-onboarding Time, LOA, and Expenses are stateful, financially binding, legally liable workflows tied directly to payroll cutoff.">
+    <section class="slide" data-title="The Problem: The 18% Deflection Wall" data-time="0:01–0:03 · Problem & So-What" data-notes="Start by acknowledging what Pebl's team already shipped in H2 2026—Alfie Workforce Agent, Leave Forecasting (Nov '26), pay slips via Alfie, and the refreshed Ask Alfie sidebar (Dec '26). That momentum drove 98.2% pre-hire deflection and 83.5% general HR deflection—yet time-off tickets only dropped 18%. Here is the Fermi sizing (explicit assumptions to validate Week 1): per 10,000 Supported Employees at $399/mo, ~15,000 monthly lifecycle events at 65% manual HR touch rate = ~2,200 specialist hours/mo (~$12–$18/seat Ops COGS, or 3–4.5% of EOR gross revenue). Breaking that 18% wall recovers ~800 hrs/mo per 10k staff (~2.5x scale capacity) and prevents $15k–$100k+ statutory breaches.">
       <div class="s-header">
-        <div class="eyebrow">01 · Lead with the Problem & The "So-What"</div>
-        <h2 class="s-title">Alfie Crushed Pre-Hire Q&A (98.2%)—Yet Hit the "Chatbot Wall" in Lifecycle Ops (18%)</h2>
-        <p class="s-sub">Pebl's 2026 Alfie deflection benchmarks reveal a structural divide between <em>advising</em> on HR rules and <em>executing</em> legally binding payroll workflows.</p>
+        <div class="eyebrow">01 · Lead with the Problem &amp; The "So-What" (Building on H2 2026 Launches)</div>
+        <h2 class="s-title">Alfie Crushed Pre-Hire Q&amp;A (98.2%)—Yet Hit the "Chatbot Wall" in Lifecycle Ops (18%)</h2>
+        <p class="s-sub">Leave Forecasting (Nov '26) &amp; Ask Alfie Sidebar (Dec '26) proved guidance value—but stateful, payroll-binding workflows still rely on manual HR verification.</p>
       </div>
-      <div class="s-body">
+      <div class="s-body" style="gap:12px;">
         <div class="grid-12">
           <div class="card white">
-            <h3 style="margin-bottom: 16px;">Alfie Ticket / Inquiry Reduction by Domain (Pebl 2026)</h3>
+            <h3 style="margin-bottom: 12px;">Alfie Ticket / Inquiry Reduction by Domain (Pebl 2026)</h3>
             <div class="bar-row">
-              <div class="bar-label">Global Hiring & Pre-Hire Q&A</div>
+              <div class="bar-label">Global Hiring &amp; Pre-Hire Q&amp;A</div>
               <div class="bar-track"><div class="bar-fill" style="width:98.2%; background:#2563EB;">Stateless RAG</div></div>
               <div class="bar-val" style="color:#2563EB;">98.2%</div>
             </div>
             <div class="bar-row">
               <div class="bar-label">Overall HR Support Deflection</div>
-              <div class="bar-track"><div class="bar-fill" style="width:83.5%; background:#3B82F6;">Knowledge & Guidance</div></div>
+              <div class="bar-track"><div class="bar-fill" style="width:83.5%; background:#3B82F6;">Knowledge &amp; Guidance</div></div>
               <div class="bar-val" style="color:#2563EB;">83.5%</div>
             </div>
             <div class="bar-row">
               <div class="bar-label">Workforce Reporting Requests</div>
               <div class="bar-track"><div class="bar-fill" style="width:62%; background:#6366F1;">Read-Only SQL/BI</div></div>
-              <div class="bar-val" style="color:#4F46E5;">>60%</div>
+              <div class="bar-val" style="color:#4F46E5;">&gt;60%</div>
             </div>
             <div class="bar-row">
               <div class="bar-label">Compensation Inquiries</div>
@@ -316,7 +317,7 @@
               <div class="bar-val" style="color:#6D28D9;">42%</div>
             </div>
             <div class="bar-row" style="margin-bottom:0;">
-              <div class="bar-label" style="color:#B91C1C;">Time-Off & Lifecycle Tickets</div>
+              <div class="bar-label" style="color:#B91C1C;">Time-Off &amp; Lifecycle Tickets</div>
               <div class="bar-track"><div class="bar-fill" style="width:18%; background:#DC2626;"></div></div>
               <div class="bar-val" style="color:#DC2626;">18% ⚠</div>
             </div>
@@ -324,22 +325,22 @@
 
           <div class="card red" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div>
-              <span class="pill red" style="margin-bottom:10px;">THE "SO-WHAT" FOR PEBL</span>
-              <h3>Why 18% Is a Strategic Margin & Risk Ceiling</h3>
-              <ul style="margin-top:10px;">
-                <li><strong>Linear Ops Headcount:</strong> Local HR specialists act as human middleware before every monthly payroll cutoff—compressing EOR gross margin ($399+/mo).</li>
-                <li><strong>Existential Employer Liability:</strong> As Legal Employer across 185+ countries, a 1% AI hallucination on France 35h OT, Japan Art. 36 caps, or statutory LOA isn't a bug—it's a labor law breach.</li>
-                <li><strong>Customer Friction:</strong> Employees & Client Admins wait days for routine approvals while fearing hidden local compliance traps.</li>
+              <span class="pill red" style="margin-bottom:8px;">FERMI SIZING &amp; "SO-WHAT" (PER 10K EOR STAFF*)</span>
+              <h3 style="margin-bottom:6px;">Margin Drag &amp; Legal Liability Ceiling</h3>
+              <ul>
+                <li><strong>~2,200 HR Hrs/Mo (~14 FTEs):</strong> ~15k lifecycle events × 65% manual touches = <strong>$12–$18/seat Ops COGS</strong> (3–4.5% of $399/mo EOR revenue).</li>
+                <li><strong>~800 Hrs/Mo Recovered:</strong> -60% Tier-1 touches lets Ops scale <strong>~2.5x without linear hiring</strong>.</li>
+                <li><strong>Existential Employer Risk:</strong> 1% AI math error = $15k–$100k+ penalties (CA PAGA, FR URSSAF, JP Art. 36).</li>
               </ul>
             </div>
-            <div style="margin-top:14px; padding-top:12px; border-top:1px solid #FECACA; font-size:13px; font-weight:700; color:#991B1B;">
-              Core Diagnosis: We don't need a smarter HR chatbot. We need a Deterministic Compliance Gate between Alfie and Payroll.
+            <div style="margin-top:10px; padding-top:9px; border-top:1px solid #FECACA; font-size:12.5px; font-weight:700; color:#991B1B;">
+              Diagnosis: Extend Leave Forecasting &amp; Ask Alfie with a Deterministic Compliance Gate—not a smarter chatbot.
             </div>
           </div>
         </div>
       </div>
       <div class="s-footer">
-        <span>Source: Pebl June 2026 Alfie Workforce Agent release benchmarks + Case Study brief</span>
+        <span>*Fermi baseline assumptions explicitly scheduled for Week-1 SQL Ops Audit · Source: Pebl June–Dec 2026 Releases</span>
         <span>Slide 2 / 14</span>
       </div>
     </section>
@@ -355,30 +356,30 @@
         <div class="grid-3">
           <div class="card white" style="border-top: 4px solid #2563EB;">
             <span class="pill blue">MVP PHASE 1</span>
-            <h3 style="margin-top:10px;">Time & Attendance</h3>
-            <p style="margin-bottom:10px;"><strong>Highest acute legal & payroll-cutoff risk.</strong></p>
+            <h3 style="margin-top:10px;">Time &amp; Attendance</h3>
+            <p style="margin-bottom:10px;"><strong>Highest acute legal &amp; payroll-cutoff risk.</strong></p>
             <ul>
-              <li><strong>France:</strong> 35h statutory week, +25% (hrs 36–43) & +50% (44+), 10h daily / 48h weekly max, <em>forfait jours</em> exemptions.</li>
-              <li><strong>Japan:</strong> Article 36 (<em>Saburoku</em>) 45h/mo & 360h/yr statutory caps; Special Clause max 6 mo/yr (criminal liability for breaches).</li>
-              <li><strong>US:</strong> FLSA exempt/non-exempt + California daily OT (>8h = 1.5x, >12h = 2x) & meal-break penalties.</li>
+              <li><strong>France:</strong> 35h statutory week, +25% (hrs 36–43) &amp; +50% (44+), 10h daily / 48h weekly max, <em>forfait jours</em> 218d/yr exemptions.</li>
+              <li><strong>Japan:</strong> Article 36 (<em>Saburoku</em>) 45h/mo, &gt;60h 50% rate, 80h 2–6mo avg &amp; 720h/yr caps; Special Clause max 6 mo/yr.</li>
+              <li><strong>US:</strong> FLSA exempt/non-exempt + California daily OT (&gt;8h = 1.5x, &gt;12h = 2x), meal-break penalties &amp; regional holidays.</li>
             </ul>
           </div>
           <div class="card white" style="border-top: 4px solid #4F46E5;">
             <span class="pill blue">MVP PHASE 1</span>
-            <h3 style="margin-top:10px;">Leave of Absence (LOA)</h3>
+            <h3 style="margin-top:10px;">Leave of Absence &amp; PTO Rules</h3>
             <p style="margin-bottom:10px;"><strong>Highest Local HR specialist handle time.</strong></p>
             <ul>
-              <li><strong>Statutory Parental:</strong> Mandatory job-protected windows (e.g., Germany <em>Mutterschutz</em> 6wk pre / 8wk post + <em>Elternzeit</em>).</li>
-              <li><strong>Split Payers:</strong> Employer top-up vs. Social Security/State pay transitions (e.g., German sick pay >6 wks → <em>Krankengeld</em>).</li>
-              <li><strong>Verification Overhead:</strong> Medical certificates (UK Fit Note >7d), public holidays, accrued PTO rollover & tenure inheritance.</li>
+              <li><strong>Statutory Parental:</strong> Mandatory job-protected windows (Germany <em>Mutterschutz</em> 6wk pre / 8wk post + <em>Elternzeit</em>).</li>
+              <li><strong>Split Payers:</strong> Employer top-up vs. Social Security transitions (German sick pay &gt;6 wks → <em>Krankengeld</em>).</li>
+              <li><strong>Rollover &amp; Docs:</strong> Medical certs (UK Fit Note &gt;7d), Germany <em>BUrlG</em> §7 expiry notices, public holidays &amp; M&amp;A tenure inheritance.</li>
             </ul>
           </div>
           <div class="card white" style="border-top: 4px solid #059669;">
             <span class="pill green">PHASE 2 ON SAME RAIL</span>
             <h3 style="margin-top:10px;">Expense Management</h3>
-            <p style="margin-bottom:10px;"><strong>Multi-currency tax deductibility & slow payouts.</strong></p>
+            <p style="margin-bottom:10px;"><strong>Multi-currency tax deductibility &amp; slow payouts.</strong></p>
             <ul>
-              <li><strong>VAT / GST Compliance:</strong> Mandatory supplier tax ID & itemized receipts above local thresholds (e.g., EU/Germany €250).</li>
+              <li><strong>VAT / GST Compliance:</strong> Mandatory supplier tax ID &amp; itemized receipts above local thresholds (e.g., EU/Germany €250).</li>
               <li><strong>Statutory Caps:</strong> Country-specific meal / per-diem tax-free ceilings; excess must route as taxable payroll benefit.</li>
               <li><strong>Mileage Rates:</strong> Jurisdiction statutory rates (HMRC £0.45/mi, IRS $0.70/mi, German €0.30/km) with YTD tier shifts.</li>
             </ul>
@@ -389,7 +390,7 @@
         </div>
       </div>
       <div class="s-footer">
-        <span>Pause Point 1 Opportunity: Confirm problem framing resonates across Product, Eng & Design</span>
+        <span>Pause Point 1 Opportunity: Confirm problem framing resonates across Product, Eng &amp; Design</span>
         <span>Slide 3 / 14</span>
       </div>
     </section>
@@ -397,7 +398,7 @@
     <!-- SLIDE 4: CUSTOMER & BUSINESS VALUE -->
     <section class="slide" data-title="Stakeholder Value & Target Outcomes" data-time="0:04–0:05 · Customer Value" data-notes="Make customer value unmistakable to anyone outside HR ops. Today, all three personas lose: employees face anxiety and slow payouts, client admins fear accidental legal breaches in foreign countries, and Pebl HR specialists drown in manual tier-0 checks before payroll cutoff.">
       <div class="s-header">
-        <div class="eyebrow">03 · Customer & Operational Value</div>
+        <div class="eyebrow">03 · Customer &amp; Operational Value</div>
         <h2 class="s-title">What Winning Looks Like for Every Persona</h2>
         <p class="s-sub">Shifting compliance from <em>reactive post-submission policing</em> to <em>proactive pre-flight prevention</em> transforms the experience for all three users.</p>
       </div>
@@ -405,13 +406,13 @@
         <div class="grid-3">
           <div class="card white">
             <span class="pill slate">SUPPORTED EMPLOYEE</span>
-            <h3 style="margin-top:10px;">Clarity & Zero Pay Surprises</h3>
+            <h3 style="margin-top:10px;">Clarity &amp; Zero Pay Surprises</h3>
             <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: Blind submission → rejected 5 days later → confusing pay stub.</p>
             <ul>
-              <li>Live statutory cap progress bar as they enter hours.</li>
-              <li>Exact pay & overtime impact previewed <strong>before</strong> submit.</li>
-              <li>Natural-language LOA concierge showing dates, split pay & exact docs needed.</li>
-              <li>Timesheet approvals drop from ~4.5 days to <strong>&lt;6 hours</strong>.</li>
+              <li>Live statutory cap bar &amp; public-holiday premiums as they enter hours.</li>
+              <li>Exact pay &amp; overtime impact previewed <strong>before</strong> submit.</li>
+              <li>Guided LOA &amp; PTO rollover concierge showing dates, split pay &amp; exact docs needed.</li>
+              <li>Timesheet approvals drop from ~4.5 days to <strong>&lt;6 hours</strong> (base pay protected at cutoff).</li>
             </ul>
           </div>
           <div class="card white">
@@ -420,18 +421,18 @@
             <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: US manager unsure if approving 46h in Tokyo breaks Japanese law.</p>
             <ul>
               <li>Green <strong>"Compliance Verified"</strong> badge on clean Tier-0 submissions → 1-click batch approve.</li>
-              <li>Plain-English risk & cost delta cards only for genuine exceptions.</li>
-              <li>Proactive alerts <em>before</em> employees breach monthly caps or PTO expiry.</li>
+              <li>Plain-English risk &amp; cost delta cards only for genuine exceptions.</li>
+              <li>Automated Payroll Cutoff SLA ladder (T-72h nudge → T-24h backup admin).</li>
             </ul>
           </div>
           <div class="card white">
             <span class="pill slate">PEBL LOCAL HR SPECIALIST</span>
             <h3 style="margin-top:10px;">Focus Only on True Exceptions</h3>
-            <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: Manually auditing 100% of routine timesheets & chasing missing certs.</p>
+            <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: Manually auditing 100% of routine timesheets &amp; chasing missing certs.</p>
             <ul>
               <li><strong>70–80% Tier-0 volume</strong> clears automatically with zero HR touches.</li>
               <li>Tier-2 escalations arrive as a <strong>Pre-Assembled Evidence Dossier</strong> (verified docs, rule diff, statutory deadlines).</li>
-              <li><strong>≥60% reduction</strong> in manual HR touches per 1,000 employees.</li>
+              <li><strong>≥60% reduction</strong> in manual HR touches (~800 hrs/mo saved per 10k EOR staff).</li>
             </ul>
           </div>
         </div>
@@ -443,45 +444,45 @@
     </section>
 
     <!-- SLIDE 5: ARCHITECTURE OVERVIEW -->
-    <section class="slide" data-title="Solution Architecture: Alfie Lifecycle Guard" data-time="0:05–0:07 · Architecture" data-notes="This is the single most important technical & product decision in the case study: DO NOT let an LLM do statutory math or approve legal gates. Even 99% LLM accuracy means 1,000 illegal paychecks per 100,000 submissions. Instead, we combine three layers: Alfie handles intake & plain-language explanation, a Deterministic Versioned Policy Graph computes every rule and audit hash, and Risk-Tiered Routing clears 70-80% automatically while handing true exceptions to Local HR with a complete dossier.">
+    <section class="slide" data-title="Solution Architecture: Alfie Lifecycle Guard" data-time="0:05–0:07 · Architecture" data-notes="This is the core architectural decision: DO NOT let an LLM do statutory math or gate legal compliance. We enforce 3 layers: (1) Alfie handles intake/OCR/explanation AND passes through a deterministic Explanation-to-Verdict Verifier so it can never contradict rules across 50+ languages; (2) A stateless Deterministic Versioned Policy Graph reads HRIS/Contracts + Leave Ledger (no duplicate DB); (3) Entity-aware risk routing clears 70-80% cleanly across Pebl's 65 Owned Entities while generating structured ICP Handoff Packets for our 120+ local partner markets.">
       <div class="s-header">
-        <div class="eyebrow">04 · Solution Architecture</div>
+        <div class="eyebrow">04 · Solution Architecture (Owned Entities + Partner Entities)</div>
         <h2 class="s-title">Alfie Lifecycle Guard: AI Orchestrates, Deterministic Rules Gate</h2>
-        <p class="s-sub">A 3-layer "Trust-by-Design" system embedded natively in Pebl's Global Work Platform™ and Ask Alfie sidebar.</p>
+        <p class="s-sub">Extends Pebl's HRIS/Contracts, Leave Forecasting &amp; Ask Alfie sidebar with a strict trust boundary.</p>
       </div>
-      <div class="s-body" style="gap:10px;">
+      <div class="s-body" style="gap:9px;">
         <div class="layer-box" style="background:#EFF6FF; border-color:#93C5FD;">
           <div>
-            <span class="pill blue">LAYER 1 · AGENTIC UX</span>
-            <div style="font-size:15px; font-weight:800; color:#1E3A8A; margin-top:6px;">Alfie Intake & Explanation</div>
+            <span class="pill blue">LAYER 1 · AGENTIC UX + EVALS</span>
+            <div style="font-size:15px; font-weight:800; color:#1E3A8A; margin-top:5px;">Alfie Intake &amp; Explanation</div>
           </div>
-          <div style="font-size:13px; color:#1E40AF; line-height:1.45;">
-            Embedded in Timesheets, LOA, Expenses + <strong>Ask Alfie Sidebar</strong>. Extracts intent, dates & receipt line items; translates deterministic verdicts into localized plain-language <strong>Glass-Box citations</strong>. <strong style="color:#B91C1C;">Strict Boundary: LLM NEVER computes statutory rates, caps, or tax math.</strong>
+          <div style="font-size:12.8px; color:#1E40AF; line-height:1.42;">
+            Embedded inline + <strong>Ask Alfie Sidebar</strong>. Extracts intent/dates/receipt VAT (<code>F1 ≥ 98.5%</code> eval gate) &amp; translates verdicts in 50+ languages. <strong style="color:#B91C1C;">Strict Boundary: LLM NEVER computes statutory math</strong>—a runtime <strong>Explanation-to-Verdict Verifier</strong> blocks any drift from Layer 2.
           </div>
         </div>
-        <div class="layer-arrow">▼ Typed Tool Calls (evaluate_timesheet / plan_loa / evaluate_expense)</div>
+        <div class="layer-arrow">▼ Typed Tool Calls · Reads HRIS/Contracts &amp; Leave Ledger (Zero Duplicate Master DB)</div>
         <div class="layer-box" style="background:#ECFDF5; border-color:#6EE7B7;">
           <div>
             <span class="pill green">LAYER 2 · COMPLIANCE OS</span>
-            <div style="font-size:15px; font-weight:800; color:#065F46; margin-top:6px;">Versioned Policy Graph</div>
+            <div style="font-size:15px; font-weight:800; color:#065F46; margin-top:5px;">Versioned Policy Graph</div>
           </div>
-          <div style="font-size:13px; color:#065F46; line-height:1.45;">
-            Pure deterministic engine evaluating 4 precedence tiers at exact <code>effective_date</code>: <strong>Statutory Law → CBA/Entity → Client Policy → Contract/Tenure</strong>. Returns signed verdict (<code>PASS / SOFT_WARN / HARD_BLOCK / ESCALATE_HR</code>), exact payroll preview & <strong>SHA-256 immutable audit receipt</strong>.
+          <div style="font-size:12.8px; color:#065F46; line-height:1.42;">
+            Stateless deterministic engine evaluating 4 tiers at exact <code>effective_date</code>: <strong>Statutory Law → CBA/Entity → Client Policy → Contract/Tenure</strong>. Emits signed verdict (<code>PASS / SOFT_WARN / HARD_BLOCK / ESCALATE_HR</code>), payroll delta &amp; <strong>SHA-256 immutable audit receipt</strong>.
           </div>
         </div>
-        <div class="layer-arrow">▼ Deterministic Risk-Tiered Routing (Fail-Safe to Tier 2 on any unmapped rule)</div>
+        <div class="layer-arrow">▼ Entity-Aware Risk Routing (65 Owned Entities Direct Payroll · 120+ Partner Countries ICP Handoff)</div>
         <div class="grid-3">
-          <div class="card emerald" style="padding:12px 16px;">
-            <div style="font-size:12px; font-weight:800; color:#047857;">TIER 0 · AUTO-CLEAR (~70–80%)</div>
-            <p style="font-size:12.5px; margin-top:4px; color:#065F46;">Clean timesheets, routine PTO, compliant receipts → 1-click Manager batch approve → <strong>0 HR touches</strong>.</p>
+          <div class="card emerald" style="padding:11px 14px;">
+            <div style="font-size:11.5px; font-weight:800; color:#047857;">TIER 0 · AUTO-CLEAR (~70–80%)</div>
+            <p style="font-size:12px; margin-top:3px; color:#065F46;">Owned-entity clean timesheets &amp; routine PTO → 1-click Manager approve → <strong>0 HR touches</strong>.</p>
           </div>
-          <div class="card amber" style="padding:12px 16px;">
-            <div style="font-size:12px; font-weight:800; color:#B45309;">TIER 1 · INLINE SELF-FIX (~15–20%)</div>
-            <p style="font-size:12.5px; margin-top:4px; color:#92400E;">Caught <em>before</em> submission (approaching Art. 36 cap, missing VAT ID) → Employee/Manager fixes at source.</p>
+          <div class="card amber" style="padding:11px 14px;">
+            <div style="font-size:11.5px; font-weight:800; color:#B45309;">TIER 1 · INLINE SELF-FIX (~15–20%)</div>
+            <p style="font-size:12px; margin-top:3px; color:#92400E;">Caught <em>before</em> submit (Art. 36 warn, missing VAT ID, <em>BUrlG</em> notice) → fixed at source.</p>
           </div>
-          <div class="card red" style="padding:12px 16px;">
-            <div style="font-size:12px; font-weight:800; color:#B91C1C;">TIER 2 · HR DOSSIER (~5–10%)</div>
-            <p style="font-size:12.5px; margin-top:4px; color:#991B1B;">Statutory LOA, Special Clause OT, edge CBAs → Local HR Cockpit with pre-assembled Evidence Dossier.</p>
+          <div class="card red" style="padding:11px 14px;">
+            <div style="font-size:11.5px; font-weight:800; color:#B91C1C;">TIER 2 / ICP · DOSSIER (~5–10%)</div>
+            <p style="font-size:12px; margin-top:3px; color:#991B1B;">Complex LOA &amp; Special OT → Local HR Dossier; 120+ ICP markets → structured <strong>ICP Handoff Pack</strong>.</p>
           </div>
         </div>
       </div>
@@ -492,75 +493,73 @@
     </section>
 
     <!-- SLIDE 6: ENG & DESIGN DEEP DIVE -->
-    <section class="slide" data-title="Engineering & Design Pillars" data-time="0:07–0:08 · Eng & Design Depth" data-notes="Before we open the live prototype, here's how Engineering and Design decisions interlock. For Engineering: clean mathematical conflict resolution (MAX for entitlements, MIN for caps), immutable closed payroll periods with signed retro-deltas, and a Legal-Ops Rule DSL so engineers aren't updating labor statutes every January. For Design: Prevent don't police, Glass-Box citations with human escape hatch, and matching modality to the user's job.">
+    <section class="slide" data-title="Engineering & Design Pillars" data-time="0:07–0:08 · Eng & Design Depth" data-notes="Before the live prototype, here's how Engineering and Design decisions reinforce each other. For Engineering: clean System-of-Record boundaries (zero duplicate DB), MAX/MIN precedence math, immutable retro-deltas + Payroll Cutoff SLA (base pay never missed if a manager is OOO), Layer-1 AI Eval Verifier, and Legal-Ops Rule DSL. For Design: Prevent don't police, visual trust badges distinguishing Alfie AI vs. Deterministic Rules, adaptive Tier-4 UI (e.g., France 35h vs Forfait Jours), and GDPR Art. 9 redaction.">
       <div class="s-header">
-        <div class="eyebrow">05 · Built for Engineering Scale & Design Trust</div>
-        <h2 class="s-title">How Engineering Rigor & Design Craft Reinforce Each Other</h2>
+        <div class="eyebrow">05 · Built for Engineering Scale &amp; Design Trust</div>
+        <h2 class="s-title">How Engineering Rigor &amp; Design Craft Reinforce Each Other</h2>
       </div>
       <div class="s-body">
         <div class="grid-2">
           <div class="card dark">
-            <span class="pill blue">ENGINEERING ARCHITECTURE</span>
-            <h3 style="color:#FFF; margin-top:10px;">Zero-Ambiguity Rule Engine & Payroll Integrity</h3>
-            <ul style="margin-top:8px;">
-              <li><strong>Precedence Math:</strong> Entitlements resolve via <code>MAX(Statutory, CBA, Client)</code>; working-hour caps via <code>MIN(Statutory, CBA, Client)</code>. Client policies can <em>never</em> underpay statutory floors.</li>
-              <li><strong>Immutable Payroll Lock:</strong> Post-lock edits never mutate closed periods—they evaluate at original <code>effective_date</code> and emit idempotent <code>retro_adjustment_deltas</code>.</li>
-              <li><strong>Tenure Inheritance:</strong> Uses <code>recognized_service_start_date</code> so M&A / contractor conversions keep statutory leave eligibility.</li>
-              <li><strong>No 185-Country Eng Bottleneck:</strong> Phase 2 Legal-Ops YAML Rule Studio gated by ≥25 golden test fixtures + 30-day shadow replay.</li>
-              <li><strong>Fail-Safe Degradation:</strong> Unmapped CBA or service timeout always falls back to <code>TIER_2_HR_ESCALATION</code>—never silent <code>PASS</code>.</li>
+            <span class="pill blue">ENGINEERING &amp; AI RELIABILITY</span>
+            <h3 style="color:#FFF; margin-top:8px;">System-of-Record Integrity &amp; AI Eval Guardrails</h3>
+            <ul style="margin-top:6px;">
+              <li><strong>Zero Duplicate DB &amp; Precedence Math:</strong> Stateless Policy Graph reads HRIS/Contracts + Leave Ledger; resolves <code>MAX</code> entitlements &amp; <code>MIN</code> caps + M&amp;A <code>recognized_service_start_date</code>.</li>
+              <li><strong>Payroll Cutoff SLA &amp; Retro-Deltas:</strong> T-72h nudge → T-24h backup admin → Base pay locks on time; post-lock edits emit signed <code>retro_adjustment_deltas</code>.</li>
+              <li><strong>Layer-1 AI Evals:</strong> 500+ golden extraction fixtures (<code>F1 ≥ 98.5%</code>) + runtime Explanation-to-Verdict Verifier (falls back to localized template on drift).</li>
+              <li><strong>Legal-Ops Rule Studio (Ph 2):</strong> YAML rules gated by ≥25 golden fixtures + 30-day shadow replay; unmapped CBAs fail safe to Tier 2.</li>
             </ul>
           </div>
           <div class="card white">
-            <span class="pill amber">DESIGN & TRUST SYSTEM</span>
-            <h3 style="margin-top:10px;">Designing for High-Stakes Compliance Without Friction</h3>
-            <ul style="margin-top:8px;">
-              <li><strong>Prevent, Don't Police:</strong> Inline statutory progress bar updates in &lt;200ms as hours are entered—no surprise rejection emails 5 days later.</li>
-              <li><strong>Glass-Box Trust:</strong> Every calculation exposes a 1-click <em>"Why?"</em> citation (exact statute, contract clause, rule version) + calm human escape hatch (<em>"Ask a Local Specialist"</em>).</li>
-              <li><strong>Right Modality for the Job:</strong> Direct-manipulation grid for repetitive weekly timesheets & batch approvals; conversational Alfie for rare, ambiguous life events (LOA).</li>
-              <li><strong>Progressive Disclosure Across 3 Personas:</strong> Employees see calm pay preview; Managers see exception-only signal; Local HR sees dense Evidence Dossiers.</li>
-              <li><strong>GDPR Privacy by Design:</strong> Medical notes (Art. 9) redacted from Client Admins; only payroll dates & verification status exposed.</li>
+            <span class="pill amber">DESIGN &amp; TRUST SYSTEM</span>
+            <h3 style="margin-top:8px;">Designing High-Stakes Compliance Without Friction</h3>
+            <ul style="margin-top:6px;">
+              <li><strong>Prevent, Don't Police:</strong> Inline statutory progress bar &amp; holiday premiums update in &lt;200ms as hours are entered—zero surprise rejections.</li>
+              <li><strong>Glass-Box Trust Badges:</strong> UI visually separates <em>Deterministic Rule</em> vs. <em>Alfie Explanation</em>, with clickable <em>"Why?"</em> legal citations &amp; specialist escape hatch.</li>
+              <li><strong>Adaptive Modality &amp; Contract UI:</strong> Grid for hourly timesheets; day-count rest attestation for France <em>Forfait Jours</em>; conversational Alfie for rare LOA life events.</li>
+              <li><strong>Progressive Disclosure &amp; GDPR Art. 9:</strong> Employees see calm pay preview; Managers see 1-click batch signal (diagnosis redacted); Local HR sees dense Dossiers.</li>
             </ul>
           </div>
         </div>
       </div>
       <div class="s-footer">
-        <span>Next: Live Clickable Prototype Demo (7 Minutes) — Watch both Engineering & Design pillars in action</span>
+        <span>Next: Live Clickable Prototype Demo (7 Minutes) — Includes 60-Sec Walkthrough &amp; Rule Engine Inspector</span>
         <span>Slide 6 / 14</span>
       </div>
     </section>
 
     <!-- SLIDE 7: LIVE DEMO LAUNCHER -->
-    <section class="slide hero" data-title="Live Demo: Interactive Clickable Prototype" data-time="0:08–0:15 · Live Prototype (7 min)" data-notes="Switch to the live clickable prototype now! Walk through 4 crisp moments: (1) Kenji in Tokyo hitting Japan Art. 36 45h/mo cap -> Request Special Clause; (2) Camille in Paris logging 39h -> auto 25% OT tier -> Tier-0 zero-touch submit; (3) Toggle 'Rule Engine Inspector' for Engineering leaders, then switch personas to Client Admin (1-click batch approve) and Local HR Specialist (live Evidence Dossier -> Approve & Sync to Payroll); (4) Quick tour of Germany Mutterschutz LOA Concierge + Phase 2 Berlin VAT Expense Guard on the exact same compliance rail.">
+    <section class="slide hero" data-title="Live Demo: Interactive Clickable Prototype" data-time="0:08–0:15 · Live Prototype (7 min)" data-notes="Switch to the live clickable prototype now! Walk through 4 crisp moments: (1) Kenji in Tokyo hitting Japan Art. 36 45h/mo cap + simulate Public Holiday -> toggle Rule Engine Inspector to show multi-window 80h avg / 720h yr caps -> Request Special Clause; (2) Camille in Paris: show 39h Tier-0 submit AND toggle France Forfait Jours adaptive UI; (3) Switch to Client Admin (Cutoff SLA + 1-click batch approve) and Local HR Specialist (live Evidence Dossier -> Sign & Sync); (4) Quick tour of Germany Mutterschutz LOA + BUrlG PTO Rollover Notice + Phase 2 Berlin VAT Expense Guard.">
       <div>
         <div class="eyebrow">06 · Tangible Clickable Demo (Live State Across 3 Personas)</div>
         <h2 class="s-title">Live Walkthrough: Pebl + Alfie Lifecycle Guard</h2>
-        <p class="s-sub">Interactive prototype demonstrating real-time statutory guardrails, cross-persona handoffs, the Ask Alfie sidebar, and the live Deterministic Rule Engine Inspector.</p>
+        <p class="s-sub">Interactive prototype demonstrating real-time statutory guardrails, adaptive contract UI, cross-persona handoffs, Ask Alfie sidebar, and the live Rule Engine Inspector.</p>
       </div>
       <div class="grid-4" style="margin: 10px 0;">
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
           <div style="color:#FCD34D; font-weight:800; font-size:12px;">1 · PREVENT AT ENTRY</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">Japan Art. 36 & France 35h</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Adjust live hours to trigger Soft Warning → Hard Block + live EUR/JPY payroll preview.</p>
+          <div style="font-size:14px; font-weight:700; margin-top:6px;">JP Art. 36, FR 35h &amp; Holidays</div>
+          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Trigger Art. 36 cap, simulate a Public Holiday, or switch France to <em>Forfait Jours</em> adaptive mode.</p>
         </div>
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
           <div style="color:#6EE7B7; font-weight:800; font-size:12px;">2 · ENG INSPECTOR</div>
           <div style="font-size:14px; font-weight:700; margin-top:6px;">Deterministic JSON Trace</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Inspect 4-tier Policy Graph trace, LLM boundary & SHA-256 audit receipt in real time.</p>
+          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Inspect multi-window JP caps (80h avg / 720h yr), 4-tier trace, AI Verifier &amp; SHA-256 hash.</p>
         </div>
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
           <div style="color:#93C5FD; font-weight:800; font-size:12px;">3 · 3-PERSONA SYNC</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">Manager & HR Cockpit</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Batch approve Tier-0 items; resolve Kenji's Tier-2 Evidence Dossier in Local HR view.</p>
+          <div style="font-size:14px; font-weight:700; margin-top:6px;">Cutoff SLA &amp; HR Cockpit</div>
+          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Batch approve Tier-0 items in Client Admin; resolve Kenji's Tier-2 Dossier in Local HR.</p>
         </div>
         <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
-          <div style="color:#F9A8D4; font-weight:800; font-size:12px;">4 · LOA + PHASE 2 RAIL</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">Germany LOA & VAT Guard</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Split Employer/State LOA plan + Phase 2 Expense VAT fix on the exact same engine.</p>
+          <div style="color:#F9A8D4; font-weight:800; font-size:12px;">4 · LOA, PTO &amp; PHASE 2</div>
+          <div style="font-size:14px; font-weight:700; margin-top:6px;">Mutterschutz, BUrlG &amp; VAT</div>
+          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Send German <em>BUrlG</em> PTO rollover notice, plan split-pay LOA &amp; fix Berlin VAT receipt.</p>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:14px;">
         <a href="../prototype/index.html" target="_blank" style="background:#10B981; color:#FFF; padding:14px 26px; border-radius:12px; font-weight:800; font-size:15px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 25px -8px rgba(16,185,129,0.5);">Open Clickable Prototype ↗</a>
-        <span style="font-size:13px; color:#94A3B8;">Pause Point 2 after demo: Invite quick reactions from Design, Engineering & Product.</span>
+        <span style="font-size:13px; color:#94A3B8;">Includes built-in 60-Second Walkthrough bar for solo exploration after the panel.</span>
       </div>
       <div class="s-footer">
         <span>Self-contained interactive web prototype — zero backend required</span>

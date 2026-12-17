@@ -15,9 +15,25 @@ In global EOR, **probabilistic reasoning is ideal for unstructured language and 
 | **Gating & Enforcement** | Cannot mutate verdicts or bypass `HARD_BLOCK` / `ESCALATE_HR`. | Emits signed `PASS`, `SOFT_WARN`, `HARD_BLOCK`, or `ESCALATE_HR` + immutable audit receipt. | Holds legal override authority with mandatory reason code + audit signature. |
 | **Explanation** | Translates structured `rule_trace` + legal citations into plain, localized language (50+ languages). | Supplies exact statute IDs, clause URLs, and rule-version hashes cited by Alfie. | Handles bespoke escalations and statutory government filings. |
 
+### Layer 1 AI Evaluation & Hallucination Guardrail Framework
+Because Alfie operates in **50+ languages** on legally consequential workflows, Layer 1 requires continuous evaluation alongside Layer 2's deterministic test suite:
+- **Offline Golden Extraction Evals (Pre-Deploy Gate):** 500+ annotated fixtures covering natural-language LOA requests, multi-currency receipts (VAT ID, supplier, line items, hospitality attendees), and medical/birth certificates. Launch gate: **field-extraction F1 ≥ 98.5%**, **date-extraction exact match ≥ 99.5%**.
+- **Runtime Explanation-to-Verdict Verifier:** Before any Alfie response renders to a user, a lightweight deterministic verifier checks that every referenced `verdict`, `rule_pack_version`, statutory threshold, and currency figure matches the `PolicyGraphService` JSON payload verbatim. On any mismatch, free-form text is suppressed and replaced with a vetted localized deterministic template.
+- **Online Ops Feedback Loop:** Track `hr_dossier_summary_edit_rate` (when Local HR edits Alfie's pre-drafted rationale) and `user_thumbs_down_by_locale` across EN, FR, DE, and JA as continuous prompt/eval regression triggers.
+
 ---
 
-## 2. Four-Tier Policy Graph Inheritance & Conflict Resolution
+## 2. System-of-Record Boundaries & Four-Tier Policy Graph
+
+`PolicyGraphService` is **stateless** and never duplicates core employee or payroll master data:
+```
+[HRIS / Contracts SoR]  ──(classification, jurisdiction, recognized_service_start_date)──┐
+[Leave Ledger SoR]      ──(PTO balances, Nov 2026 Leave Forecast, carryover rules)───────┼─► [PolicyGraphService]
+[Versioned Rule Packs]  ──(Statutory, CBA/Entity, Client policies by effective_date)─────┘         │
+                                                                                                   ├─► [compliance_audit_receipts] (append-only)
+                                                                                                   ├─► [Owned Entities (65): Pebl Payroll Delta API]
+                                                                                                   └─► [Partner Entities (120+): ICP Handoff Packet]
+```
 
 Every jurisdiction rule is modeled as an **effective-dated, versioned graph** evaluated deterministically across 4 precedence tiers:
 
@@ -34,7 +50,7 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
   *(A client policy can NEVER reduce an entitlement below statutory law; invalid configurations are rejected at Policy Setup time.)*
 - **Protective Working-Hour & Tax-Free Caps** (e.g., max daily/weekly hours, Japan Art. 36 45h/mo cap, meal tax-free cap):
   `effective_cap = MIN(statutory_cap, cba_cap, client_cap)`
-  *(Unless an explicit statutory exemption applies at Tier 4, e.g., France `forfait_jours` executive agreement or US FLSA Exempt classification.)*
+  *(Unless an explicit statutory exemption applies at Tier 4, e.g., France `forfait_jours` 218-day executive agreement or US FLSA Exempt classification.)*
 - **Tenure Inheritance (M&A / Contractor-to-EOR Conversions):**
   Statutory eligibility queries evaluate `COALESCE(contract.recognized_service_start_date, contract.pebl_hire_date)` so employees converted onto Pebl don't wrongly lose statutory parental/sick leave tenure.
 
@@ -53,17 +69,19 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
   "contract_profile": {
     "classification": "NON_EXEMPT_STANDARD",
     "article_36_enrolled": true,
-    "special_clause_months_used_ytd": 2
+    "special_clause_months_used_ytd": 2,
+    "rolling_2_to_6mo_ot_avg_hours": 52.5,
+    "ytd_overtime_hours": 342.0
   },
   "entries": [
-    { "date": "2026-12-14", "regular_hours": 8.0, "overtime_hours": 3.0, "night_hours": 0.5 },
-    { "date": "2026-12-15", "regular_hours": 8.0, "overtime_hours": 4.0, "night_hours": 1.0 }
+    { "date": "2026-12-14", "regular_hours": 8.0, "overtime_hours": 3.0, "night_hours": 0.5, "is_public_holiday": false },
+    { "date": "2026-12-15", "regular_hours": 8.0, "overtime_hours": 4.0, "night_hours": 1.0, "is_public_holiday": false }
   ],
   "mtd_prior_overtime_hours": 40.0
 }
 ```
 
-**Response (Deterministic Engine Output):**
+**Response (Deterministic Engine Output — Including Multi-Window Japan Art. 36 Caps):**
 ```json
 {
   "verdict": "HARD_BLOCK",
@@ -74,7 +92,12 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
   "accumulators": {
     "mtd_overtime_hours": 47.0,
     "monthly_standard_cap": 45.0,
-    "monthly_special_clause_cap": 100.0,
+    "over_60h_50pct_premium_active": false,
+    "monthly_special_clause_hard_cap": 99.9,
+    "rolling_2_to_6mo_avg_hours": 53.8,
+    "rolling_2_to_6mo_avg_cap": 80.0,
+    "annual_overtime_ytd": 349.0,
+    "annual_special_clause_cap": 720.0,
     "special_clause_months_used_ytd": 2,
     "special_clause_months_max_ytd": 6
   },
@@ -83,7 +106,7 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
       "code": "JP_ART36_MONTHLY_STD_EXCEEDED",
       "severity": "HARD_BLOCK",
       "statute": "Japan Labor Standards Act, Article 36 (Saburoku Agreement)",
-      "detail": "Monthly overtime (47.0h) exceeds the 45.0h standard cap by 2.0h. Invoking the Special Clause consumes 1 of 6 allowed months/year and requires Client Admin + Pebl Local HR authorization.",
+      "detail": "Monthly overtime (47.0h) exceeds the 45.0h standard cap by 2.0h. Invoking the Special Clause consumes 1 of 6 allowed months/year (still safely within <100h/mo, ≤80h 2–6mo avg, and ≤720h/yr statutory hard ceilings) and requires Client Admin + Pebl Local HR authorization.",
       "remediation_options": ["ADJUST_HOURS_BELOW_45", "REQUEST_SPECIAL_CLAUSE_INVOCATION"]
     }
   ],
@@ -108,25 +131,31 @@ Every compliance evaluation writes an immutable, append-only record to `complian
 
 ---
 
-## 4. Payroll Handoff State Machine & Critical Edge Cases
+## 4. Payroll Handoff State Machine, Cutoff SLA & Critical Edge Cases
 
 ```
 [DRAFT] ──(live edit)──► [PREFLIGHT_EVAL]
                              ├── HARD_BLOCK ────────────► [INLINE_SELF_FIX] ──► (re-eval)
                              │                        └─► [EXCEPTION_REQUEST] ─► [TIER2_HR_COCKPIT]
                              ├── PASS / SOFT_WARN_ACK ──► [MANAGER_QUEUE]
-                             │                                └─(approve)──► [PAYROLL_READY]
+                             │                                ├─(approve)─────────► [PAYROLL_READY]
+                             │                                └─(no response SLA)─► [T-72h Nudge → T-24h Backup Admin → Cutoff Base-Only Lock]
                              └── ESCALATE_HR (e.g., LOA) ─► [TIER2_HR_COCKPIT]
-                                                                └─(sign-off)─► [PAYROLL_READY]
-                                                                                     │
-                                                                         (payroll cutoff lock)
-                                                                                     ▼
-                                                                              [PAYROLL_LOCKED]
-                                                                                     │
-                                                                   (approved post-lock edit ONLY)
-                                                                                     ▼
-                                                                      [RETRO_DELTA_EMITTED → Next Cycle]
+                                                                └─(sign-off)──────► [PAYROLL_READY]
+                                                                                         │
+                                                                             (payroll cutoff lock)
+                                                                                         ▼
+                                                                                  [PAYROLL_LOCKED]
+                                                                                         │
+                                                                       (approved post-lock edit ONLY)
+                                                                                         ▼
+                                                                          [RETRO_DELTA_EMITTED → Next Cycle]
 ```
+
+### Payroll Cutoff SLA & Manager Non-Response Protection
+- **`T-72h` Before Cutoff:** Alfie sends a contextual Slack/Teams/Email digest to Client Admin with 1-click **"Approve Verified Batch"** action.
+- **`T-24h` Before Cutoff:** Unacted items automatically escalate to the designated **Backup Client Admin** (configured per client entity).
+- **At Cutoff Lock (Zero Missed Base Pay):** If a manager still hasn't approved an overtime/exception item, Pebl **pays verified standard base salary on time** (so the employee never misses rent) while deferring the unapproved OT/exception delta into the next open payroll cycle as a tracked `retro_adjustment_delta` once approved.
 
 ### Five High-Risk Edge Cases Engineered Upfront
 1. **Retroactive Edits After Payroll Lock:** Closed payroll records are strictly immutable. Any post-lock timesheet or LOA revision evaluates both `old_snapshot` and `new_snapshot` under the *original* `effective_date` rule pack, emitting a signed `retro_adjustment_delta` into the next open payroll cycle.

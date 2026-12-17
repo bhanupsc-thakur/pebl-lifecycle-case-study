@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pebl + Alfie Lifecycle Guard — Interactive Prototype</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>P</text></svg>" />
   <style>
     :root {
       --bg: #F6F7FB;
@@ -44,24 +45,25 @@
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
       font-size: 14px;
+      overflow-x: hidden;
     }
 
     /* Demo Controller Ribbon */
     .demo-ribbon {
       background: #0F172A;
       color: #E2E8F0;
-      padding: 8px 18px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       border-bottom: 1px solid rgba(255,255,255,0.1);
       position: sticky;
       top: 0;
       z-index: 30;
     }
-    .demo-left, .demo-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .demo-left, .demo-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .demo-tag {
       background: rgba(37, 99, 235, 0.25);
       border: 1px solid rgba(96, 165, 250, 0.4);
@@ -85,7 +87,7 @@
       background: transparent;
       border: none;
       color: #CBD5E1;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 7px;
       font-size: 12px;
       font-weight: 600;
@@ -113,71 +115,67 @@
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.16);
       color: #E2E8F0;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s;
       text-decoration: none;
     }
     .ctrl-btn:hover { background: rgba(255,255,255,0.15); }
     .ctrl-btn.active { background: #10B981; border-color: #34D399; color: #FFF; }
 
-    /* App Layout */
+    /* App Layout — Strict minmax(0, 1fr) prevents clipping at 1280px */
     .app-shell {
       flex: 1;
       display: grid;
-      grid-template-columns: 232px 1fr 330px;
+      grid-template-columns: 210px minmax(0, 1fr) 300px;
       min-height: calc(100vh - 46px);
+      width: 100%;
     }
-    .app-shell.alfie-collapsed { grid-template-columns: 232px 1fr; }
+    .app-shell.alfie-collapsed { grid-template-columns: 210px minmax(0, 1fr); }
 
     /* Left Pebl Sidebar */
     .sidebar {
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 18px 14px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+      min-width: 0;
     }
-    .pebl-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0 6px;
-    }
+    .pebl-logo { display: flex; align-items: center; gap: 9px; padding: 0 4px; }
     .pebl-mark {
-      width: 32px; height: 32px; border-radius: 9px;
+      width: 30px; height: 30px; border-radius: 8px;
       background: linear-gradient(135deg, #2563EB, #4F46E5);
-      color: #FFF; font-weight: 900; font-size: 16px;
+      color: #FFF; font-weight: 900; font-size: 15px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
     }
-    .pebl-name { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
-    .pebl-sub { font-size: 11px; color: var(--subtle); font-weight: 500; }
+    .pebl-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .pebl-sub { font-size: 10.5px; color: var(--subtle); font-weight: 500; }
 
     .nav-section-label {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--subtle); padding: 0 10px; margin-bottom: 6px;
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--subtle); padding: 0 8px; margin-bottom: 6px;
     }
     .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-item {
       border: none; background: transparent; width: 100%; text-align: left;
-      padding: 9px 11px; border-radius: 9px; cursor: pointer;
+      padding: 8px 10px; border-radius: 9px; cursor: pointer;
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 13.5px; font-weight: 600; color: var(--muted);
+      font-size: 13px; font-weight: 600; color: var(--muted);
       transition: all 0.15s;
     }
     .nav-item:hover { background: var(--surface-3); color: var(--ink); }
     .nav-item.active { background: var(--brand-soft); color: var(--brand); }
-    .phase-tag {
-      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
-    }
+    .phase-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
     .phase-tag.mvp { background: #DBEAFE; color: #1D4ED8; }
     .phase-tag.p2 { background: #E2E8F0; color: #475569; }
 
@@ -186,62 +184,88 @@
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px;
+      padding: 10px;
     }
     .user-role-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--brand); letter-spacing: 0.05em; }
-    .user-name { font-size: 13.5px; font-weight: 700; margin-top: 2px; }
-    .user-meta { font-size: 12px; color: var(--subtle); margin-top: 2px; line-height: 1.35; }
+    .user-name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .user-meta { font-size: 11.5px; color: var(--subtle); margin-top: 2px; line-height: 1.35; }
 
     /* Main Workspace */
     .main-area {
-      padding: 22px 26px;
+      padding: 18px 20px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       min-width: 0;
     }
+    .main-area > * { min-width: 0; }
+
+    /* Guided 60s Tour Banner */
+    .tour-bar {
+      background: linear-gradient(90deg, #EFF6FF 0%, #EEF2FF 100%);
+      border: 1px solid #BFDBFE;
+      border-radius: 11px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .tour-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tour-btn {
+      background: #FFF; border: 1px solid #93C5FD; color: #1D4ED8;
+      padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .tour-btn:hover { background: #2563EB; color: #FFF; border-color: #2563EB; }
+
     .page-header {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .page-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .page-sub { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
+    .page-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
     /* Cards & Components */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
+      min-width: 0;
     }
     .card-header {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
     }
-    .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .card-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
     .pill {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      max-width: 100%; word-break: break-word;
     }
     .pill.pass { background: var(--emerald-soft); color: #047857; border: 1px solid var(--emerald-border); }
     .pill.warn { background: var(--amber-soft); color: #B45309; border: 1px solid var(--amber-border); }
     .pill.block { background: var(--red-soft); color: #B91C1C; border: 1px solid var(--red-border); }
     .pill.blue { background: var(--brand-soft); color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .pill.indigo { background: var(--indigo-soft); color: #4338CA; border: 1px solid #C7D2FE; }
     .pill.slate { background: var(--surface-3); color: #334155; border: 1px solid var(--border); }
 
     .btn {
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 9px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
@@ -255,17 +279,16 @@
     .btn.success:hover:not(:disabled) { background: #047857; }
     .btn.danger { background: var(--red); border-color: var(--red); color: #FFF; }
     .btn.danger:hover:not(:disabled) { background: #B91C1C; }
-    .btn.sm { padding: 5px 10px; font-size: 12px; }
+    .btn.sm { padding: 5px 9px; font-size: 11.5px; }
 
-    /* Employee selector chips */
-    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
     .chip {
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--muted);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
@@ -276,38 +299,40 @@
     /* Timesheet Grid */
     .ts-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
     }
     .day-cell {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px;
+      padding: 10px 6px;
       text-align: center;
       transition: border-color 0.15s;
+      min-width: 0;
     }
     .day-cell.over { border-color: #F59E0B; background: #FFFBEB; }
     .day-cell.breach { border-color: #EF4444; background: #FEF2F2; }
-    .day-name { font-size: 11.5px; font-weight: 700; color: var(--subtle); text-transform: uppercase; }
-    .day-hours { font-size: 22px; font-weight: 800; margin: 6px 0; font-variant-numeric: tabular-nums; }
-    .stepper { display: flex; justify-content: center; gap: 6px; }
+    .day-cell.holiday { border-color: #6366F1; background: #EEF2FF; }
+    .day-name { font-size: 11px; font-weight: 700; color: var(--subtle); text-transform: uppercase; }
+    .day-hours { font-size: 20px; font-weight: 800; margin: 5px 0; font-variant-numeric: tabular-nums; }
+    .stepper { display: flex; justify-content: center; gap: 5px; }
     .step-btn {
-      width: 28px; height: 26px; border-radius: 7px; border: 1px solid var(--border-strong);
-      background: #FFF; font-weight: 800; font-size: 14px; cursor: pointer; color: var(--ink);
+      width: 26px; height: 24px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: #FFF; font-weight: 800; font-size: 13px; cursor: pointer; color: var(--ink);
     }
     .step-btn:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
-    .day-note { font-size: 11px; color: var(--subtle); margin-top: 5px; min-height: 15px; }
+    .day-note { font-size: 10.5px; color: var(--subtle); margin-top: 4px; min-height: 14px; font-weight: 600; }
 
     /* Gauge */
     .gauge-wrap { margin-top: 4px; }
-    .gauge-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px; }
+    .gauge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 12.5px; }
     .gauge-track {
-      height: 14px; background: var(--surface-3); border-radius: 999px;
+      height: 13px; background: var(--surface-3); border-radius: 999px;
       overflow: hidden; position: relative; border: 1px solid var(--border);
     }
     .gauge-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease, background 0.25s ease; }
-    .gauge-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--subtle); margin-top: 5px; }
+    .gauge-ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--subtle); margin-top: 4px; }
 
     /* Compliance Banner */
     .guard-banner {
@@ -316,57 +341,71 @@
       border: 1.5px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
     .guard-banner.pass { background: var(--emerald-soft); border-color: var(--emerald-border); }
     .guard-banner.warn { background: var(--amber-soft); border-color: var(--amber-border); }
     .guard-banner.block { background: var(--red-soft); border-color: var(--red-border); }
-    .guard-title { font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .guard-desc { font-size: 13px; line-height: 1.5; color: var(--ink); }
+    .guard-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .guard-desc { font-size: 12.8px; line-height: 1.5; color: var(--ink); }
 
     /* Glass Box Drawer */
     .glass-box {
-      background: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.85);
       border: 1px solid rgba(15, 23, 42, 0.1);
       border-radius: 9px;
-      padding: 12px;
-      font-size: 12.5px;
+      padding: 11px;
+      font-size: 12px;
       display: none;
     }
     .glass-box.open { display: block; }
-    .tier-chain { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-    .tier-node {
-      background: #FFF; border: 1px solid var(--border); border-radius: 8px; padding: 8px;
-    }
+    .tier-chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; margin-top: 8px; }
+    .tier-node { background: #FFF; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
     .tier-node-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--subtle); }
-    .tier-node-val { font-size: 12px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .tier-node-val { font-size: 11.5px; font-weight: 700; color: var(--ink); margin-top: 2px; line-height: 1.35; }
 
-    /* Two-column utility */
-    .split-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .kpi-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    /* Responsive Split Layout — ZERO clipping at 1280px when Alfie is open! */
+    .split-2 { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 14px; align-items: start; }
+    .split-2 > * { min-width: 0; }
+    .side-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    /* At <= 1440px when Ask Alfie is open, stack side cards cleanly into a 2-col row below main card */
+    @media (max-width: 1440px) {
+      .app-shell:not(.alfie-collapsed) .split-2 { grid-template-columns: 1fr; }
+      .app-shell:not(.alfie-collapsed) .side-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     }
-    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--subtle); }
-    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    @media (max-width: 1160px) {
+      .split-2 { grid-template-columns: 1fr; }
+      .app-shell { grid-template-columns: 195px minmax(0, 1fr); }
+      .alfie-panel { display: none; }
+    }
+    @media (max-width: 780px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .ts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .app-shell:not(.alfie-collapsed) .side-stack { grid-template-columns: 1fr; }
+    }
 
-    /* Pay preview list */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi-lbl { font-size: 11px; font-weight: 600; color: var(--subtle); }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
     .pay-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px;
     }
-    .pay-row:last-child { border-bottom: none; font-weight: 800; padding-top: 10px; font-size: 14px; }
+    .pay-row:last-child { border-bottom: none; font-weight: 800; padding-top: 9px; font-size: 13.5px; }
 
-    /* Queue cards */
     .queue-item {
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 14px 16px;
+      padding: 13px 15px;
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 10px;
     }
     .queue-item.highlight { border-color: #93C5FD; box-shadow: 0 0 0 3px rgba(37,99,235,0.08); }
@@ -381,59 +420,55 @@
       height: calc(100vh - 46px);
       position: sticky;
       top: 46px;
+      min-width: 0;
     }
     .app-shell.alfie-collapsed .alfie-panel { display: none; }
     .alfie-head {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
       background: linear-gradient(135deg, #EFF6FF 0%, #EEF2FF 100%);
     }
     .alfie-avatar {
-      width: 28px; height: 28px; border-radius: 50%;
+      width: 26px; height: 26px; border-radius: 50%;
       background: linear-gradient(135deg, #2563EB, #7C3AED);
-      color: #FFF; font-weight: 800; font-size: 13px;
+      color: #FFF; font-weight: 800; font-size: 12px;
       display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
     }
     .alfie-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       background: var(--surface-2);
     }
-    .msg {
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      line-height: 1.5;
-      max-width: 95%;
-    }
+    .msg { padding: 9px 11px; border-radius: 10px; font-size: 12px; line-height: 1.48; max-width: 96%; }
     .msg.alfie { background: #FFF; border: 1px solid var(--border); align-self: flex-start; }
     .msg.user { background: var(--brand); color: #FFF; align-self: flex-end; }
     .msg-cite {
-      margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border);
-      font-size: 11px; color: var(--subtle); font-family: ui-monospace, SFMono-Regular, monospace;
+      margin-top: 6px; padding-top: 5px; border-top: 1px solid var(--border);
+      font-size: 10.5px; color: var(--subtle); font-family: ui-monospace, SFMono-Regular, monospace;
     }
     .alfie-prompts {
-      padding: 10px 12px; border-top: 1px solid var(--border); background: #FFF;
-      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 9px 11px; border-top: 1px solid var(--border); background: #FFF;
+      display: flex; flex-wrap: wrap; gap: 5px;
     }
     .prompt-chip {
-      font-size: 11.5px; padding: 5px 9px; border-radius: 999px;
+      font-size: 11px; padding: 4px 8px; border-radius: 999px;
       border: 1px solid #BFDBFE; background: var(--brand-soft); color: #1D4ED8;
       cursor: pointer; font-weight: 600; text-align: left;
     }
     .prompt-chip:hover { background: #DBEAFE; }
     .alfie-input-row {
-      padding: 10px 12px; border-top: 1px solid var(--border); background: #FFF;
+      padding: 9px 11px; border-top: 1px solid var(--border); background: #FFF;
       display: flex; gap: 6px;
     }
     .alfie-input {
-      flex: 1; border: 1px solid var(--border-strong); border-radius: 8px;
-      padding: 8px 10px; font-size: 12.5px; outline: none;
+      flex: 1; min-width: 0; border: 1px solid var(--border-strong); border-radius: 8px;
+      padding: 7px 9px; font-size: 12px; outline: none;
     }
     .alfie-input:focus { border-color: var(--brand); }
 
@@ -442,7 +477,7 @@
       background: #0F172A;
       color: #E2E8F0;
       border-radius: 12px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       border: 1px solid #334155;
       display: none;
     }
@@ -453,8 +488,8 @@
       padding: 12px 14px;
       border-radius: 9px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: 11.5px;
+      line-height: 1.48;
       overflow-x: auto;
       margin-top: 10px;
       border: 1px solid #1E293B;
@@ -463,30 +498,20 @@
     /* Toast */
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
-      background: #0F172A; color: #FFF; padding: 11px 18px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md);
-      transition: transform 0.25s ease; z-index: 60; display: flex; align-items: center; gap: 10px;
+      background: #0F172A; color: #FFF; padding: 10px 16px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-md);
+      transition: transform 0.25s ease; z-index: 60; max-width: 92vw;
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    /* Split bar for LOA */
-    .split-bar { height: 22px; border-radius: 999px; overflow: hidden; display: flex; margin: 8px 0; }
-    .split-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #FFF; }
+    /* Split bar + clean legend (never cramped!) */
+    .split-bar { height: 22px; border-radius: 999px; overflow: hidden; display: flex; margin: 8px 0 6px; }
+    .split-seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #FFF; white-space: nowrap; }
+    .split-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
-    /* LOA Timeline */
-    .timeline-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; }
-    .tl-box { border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; background: var(--surface-2); }
-
-    @media (max-width: 1120px) {
-      .app-shell { grid-template-columns: 210px 1fr; }
-      .alfie-panel { display: none; }
-      .split-2, .kpi-grid, .tier-chain { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
-      .ts-grid, .timeline-row { grid-template-columns: repeat(2, 1fr); }
-    }
+    .timeline-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 9px; margin-top: 8px; }
+    .tl-box { border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; background: var(--surface-2); }
   </style>
 </head>
 <body>
@@ -494,7 +519,7 @@
   <div class="demo-ribbon">
     <div class="demo-left">
       <span class="demo-tag">Live Prototype</span>
-      <span style="font-size:12px; color:#94A3B8; font-weight:600;">Switch Persona:</span>
+      <span style="font-size:11.5px; color:#94A3B8; font-weight:600;">Persona:</span>
       <div class="persona-group" id="personaSwitcher">
         <button class="persona-btn active" data-persona="employee">Supported Employee</button>
         <button class="persona-btn" data-persona="admin">Client Admin <span class="badge-cnt" id="adminBadge">2</span></button>
@@ -504,7 +529,7 @@
     <div class="demo-right">
       <button class="ctrl-btn" id="toggleEngBtn">{ } Rule Engine Inspector</button>
       <button class="ctrl-btn" id="toggleAlfieBtn">Ask Alfie Sidebar</button>
-      <button class="ctrl-btn" id="resetDemoBtn">↺ Reset Demo</button>
+      <button class="ctrl-btn" id="resetDemoBtn">↺ Reset</button>
       <a class="ctrl-btn" href="../deck/index.html">← Slide Deck</a>
     </div>
   </div>
@@ -522,14 +547,14 @@
       </div>
 
       <div>
-        <div class="nav-section-label">Lifecycle Management</div>
+        <div class="nav-section-label">Lifecycle Modules</div>
         <div class="nav-list" id="moduleNav">
           <button class="nav-item active" data-mod="time">
-            <span>⏱ Time & Overtime</span>
+            <span>⏱ Time &amp; Overtime</span>
             <span class="phase-tag mvp">MVP</span>
           </button>
           <button class="nav-item" data-mod="loa">
-            <span>🌿 Statutory LOA</span>
+            <span>🌿 LOA &amp; PTO Rules</span>
             <span class="phase-tag mvp">MVP</span>
           </button>
           <button class="nav-item" data-mod="expense">
@@ -539,9 +564,9 @@
         </div>
       </div>
 
-      <div style="background:var(--brand-soft); border:1px solid #BFDBFE; border-radius:10px; padding:11px; font-size:12px; line-height:1.45; color:#1E3A8A;">
-        <strong>Unified Compliance Gate</strong><br/>
-        All 3 workflows share 1 versioned Policy Graph, deterministic audit receipts & payroll delta handoff.
+      <div style="background:var(--brand-soft); border:1px solid #BFDBFE; border-radius:10px; padding:10px; font-size:11.5px; line-height:1.45; color:#1E3A8A;">
+        <strong>Extends Pebl 2026 Base</strong><br/>
+        Connects Leave Forecasting (Nov '26) &amp; Ask Alfie Sidebar (Dec '26) to 1 deterministic Compliance Gate.
       </div>
 
       <div class="user-card" id="activeUserCard"></div>
@@ -549,6 +574,17 @@
 
     <!-- Main Dynamic Workspace -->
     <main class="main-area">
+      <!-- First-Time Viewer 60-Second Guided Tour -->
+      <div class="tour-bar" id="tourBar">
+        <div class="tour-steps">
+          <strong style="color:#1E3A8A;">60-Sec Walkthrough:</strong>
+          <button class="tour-btn" id="tourStep1">1. Trigger Japan Art. 36 Cap</button>
+          <button class="tour-btn" id="tourStep2">2. Batch Approve (Manager)</button>
+          <button class="tour-btn" id="tourStep3">3. Resolve Dossier (Local HR)</button>
+        </div>
+        <button class="btn sm" id="dismissTourBtn" style="padding:2px 8px;">Dismiss ×</button>
+      </div>
+
       <div id="mainContent"></div>
 
       <!-- Engineering Mode: Live Deterministic Rule Engine Inspector -->
@@ -556,8 +592,8 @@
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <div>
             <span class="pill blue" style="background:rgba(37,99,235,0.25); color:#93C5FD; border-color:rgba(96,165,250,0.4);">ENGINEERING INSPECTOR · LIVE DETERMINISTIC ENGINE OUTPUT</span>
-            <div style="font-size:12.5px; color:#CBD5E1; margin-top:5px;">
-              <strong>Hard AI Boundary:</strong> Alfie LLM only extracts/explains. All caps, tiers, verdicts & payroll deltas below are computed deterministically by <code>PolicyGraphService</code>.
+            <div style="font-size:12px; color:#CBD5E1; margin-top:5px;">
+              <strong>Hard AI Boundary:</strong> Alfie LLM only extracts/explains (protected by Explanation-to-Verdict Verifier). All caps, tiers, verdicts &amp; SHA-256 audit hashes compute deterministically inside <code>PolicyGraphService</code>.
             </div>
           </div>
           <button class="ctrl-btn" id="closeEngBtn">Hide Inspector</button>
@@ -569,19 +605,19 @@
     <!-- Embedded Ask Alfie Sidebar -->
     <aside class="alfie-panel">
       <div class="alfie-head">
-        <div style="display:flex; align-items:center; gap:9px;">
+        <div style="display:flex; align-items:center; gap:8px;">
           <span class="alfie-avatar">A</span>
           <div>
-            <div style="font-size:13.5px; font-weight:800; color:#1E3A8A;">Ask Alfie</div>
-            <div style="font-size:11px; color:#475569;">Workforce Compliance Agent · 50+ languages</div>
+            <div style="font-size:13px; font-weight:800; color:#1E3A8A;">Ask Alfie</div>
+            <div style="font-size:10.5px; color:#475569;">Workforce Agent · 50+ languages</div>
           </div>
         </div>
-        <span class="pill pass" style="font-size:10px;">Policy Graph Live</span>
+        <span class="pill pass" style="font-size:10px;">Verified Mode</span>
       </div>
       <div class="alfie-messages" id="alfieMessages"></div>
       <div class="alfie-prompts" id="alfiePrompts"></div>
       <form class="alfie-input-row" id="alfieForm">
-        <input class="alfie-input" id="alfieInput" placeholder="Ask Alfie about rules, pay, or exceptions..." />
+        <input class="alfie-input" id="alfieInput" placeholder="Ask Alfie about rules, pay, or SLA..." />
         <button class="btn primary sm" type="submit">Send</button>
       </form>
     </aside>
@@ -590,81 +626,56 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // INITIAL DEMO DATA & LIVE SHARED STATE (ACROSS EMPLOYEE, ADMIN & LOCAL HR)
-    // =========================================================================
     const EMPLOYEES = {
       jp: {
-        id: 'emp_jp_4409',
-        name: 'Kenji Sato',
-        flag: '🇯🇵',
-        country: 'Japan',
-        city: 'Tokyo (JP-13)',
-        role: 'Senior Systems Engineer',
-        client: 'Acme Robotics',
+        id: 'emp_jp_4409', name: 'Kenji Sato', flag: '🇯🇵', country: 'Japan', city: 'Tokyo (JP-13)',
+        role: 'Senior Systems Engineer', client: 'Acme Robotics',
         contract: 'Non-Exempt Standard · Art. 36 Enrolled',
         rulePack: 'JP-LSA-2026.2',
-        statute: 'Japan Labor Standards Act, Article 36 (Saburoku Agreement)',
-        currency: 'JPY',
-        symbol: '¥',
-        hourlyRate: 4500,
-        priorMtdOt: 39.0,
-        specialMonthsUsed: 2,
-        specialMonthsMax: 6,
-        entityPolicy: 'Pebl Japan KK Owned Entity (45h/mo std, 100h special)',
-        clientPolicy: 'Acme Robotics Standard (mirrors statutory floor)',
-        defaultHours: [8, 8, 9, 9.5, 11.5], // 46h wk -> 6h OT + 39h prior = 45h (or adjust to breach)
+        statute: 'Japan Labor Standards Act Art. 36 (45h/mo std · >60h 50% · 80h 2–6m avg · 720h/yr)',
+        currency: 'JPY', symbol: '¥', hourlyRate: 4500, priorMtdOt: 39.0,
+        rolling2to6Avg: 52.5, annualOtYtd: 342.0, specialMonthsUsed: 2, specialMonthsMax: 6,
+        holidayName: 'Statutory Rest Day (+35%)',
+        entityPolicy: 'Pebl Japan KK Owned Entity (45h/mo std, Special Clause enabled)',
+        clientPolicy: 'Acme Robotics Standard (enforces statutory floor)',
+        defaultHours: [8, 8, 9, 9.5, 11.5],
         presets: [
-          { label: 'Compliant Week (42h MTD OT)', hours: [8, 8, 8.5, 9, 9.5] },
-          { label: 'Soft Warn (44h MTD OT)', hours: [8, 9, 9, 9, 10] },
-          { label: 'Trigger Art. 36 Breach (47h MTD OT)', hours: [9, 9.5, 9.5, 10, 10] }
+          { label: 'Compliant (42h MTD)', hours: [8, 8, 8.5, 9, 9.5] },
+          { label: 'Soft Warn (44h MTD)', hours: [8, 9, 9, 9, 10] },
+          { label: 'Trigger Art. 36 Breach (47h MTD)', hours: [9, 9.5, 9.5, 10, 10] }
         ]
       },
       fr: {
-        id: 'emp_fr_2188',
-        name: 'Camille Laurent',
-        flag: '🇫🇷',
-        country: 'France',
-        city: 'Paris (FR-IDF)',
-        role: 'Product Designer',
-        client: 'Acme Robotics',
+        id: 'emp_fr_2188', name: 'Camille Laurent', flag: '🇫🇷', country: 'France', city: 'Paris (FR-IDF)',
+        role: 'Product Designer', client: 'Acme Robotics',
         contract: '35h Statutory Hourly · Syntec CBA',
         rulePack: 'FR-CDT-2026.4',
         statute: 'France Code du Travail (Art. L3121-27 to L3121-36 — 35h Week)',
-        currency: 'EUR',
-        symbol: '€',
-        hourlyRate: 42,
-        priorMtdOt: 0,
+        currency: 'EUR', symbol: '€', hourlyRate: 42, priorMtdOt: 0,
+        holidayName: 'Jour Férié / May 1 (+100%)',
         entityPolicy: 'Pebl France SAS Owned Entity (Syntec CBA)',
         clientPolicy: 'Acme Robotics EU Policy (+25% / +50% statutory OT)',
-        defaultHours: [7, 8, 8, 8, 8], // 39h -> +4h @ 125% -> PASS Tier 0!
+        defaultHours: [7, 8, 8, 8, 8],
         presets: [
-          { label: 'Standard 35h Week (0 OT)', hours: [7, 7, 7, 7, 7] },
+          { label: 'Standard 35h Week', hours: [7, 7, 7, 7, 7] },
           { label: '39h Week (+4h @ 125% Tier 0)', hours: [7, 8, 8, 8, 8] },
           { label: 'Trigger 10h Daily Max Breach (46h)', hours: [8, 9, 9, 9, 11] }
         ]
       },
       us: {
-        id: 'emp_us_7731',
-        name: 'Marcus Vance',
-        flag: '🇺🇸',
-        country: 'United States',
-        city: 'San Francisco, CA (US-CA)',
-        role: 'Field Solutions Specialist',
-        client: 'Acme Robotics',
+        id: 'emp_us_7731', name: 'Marcus Vance', flag: '🇺🇸', country: 'United States', city: 'San Francisco, CA',
+        role: 'Field Solutions Specialist', client: 'Acme Robotics',
         contract: 'FLSA Non-Exempt · California Labor Code',
         rulePack: 'US-CA-LC510-2026.1',
-        statute: 'CA Labor Code §510 & §512 (Daily >8h 1.5x, >12h 2.0x, Meal Break)',
-        currency: 'USD',
-        symbol: '$',
-        hourlyRate: 60,
-        priorMtdOt: 0,
+        statute: 'CA Labor Code §510 & §226.7 (Daily >8h 1.5x, >12h 2.0x, Meal Break)',
+        currency: 'USD', symbol: '$', hourlyRate: 60, priorMtdOt: 0,
+        holidayName: 'Company Holiday Worked (1.5x)',
         entityPolicy: 'Pebl US LLC Owned Entity (CA Non-Exempt)',
         clientPolicy: 'Acme Robotics US Handbook (CA statutory floor enforced)',
-        defaultHours: [8, 10, 8, 6, 6], // 38h total, but 2h CA daily OT!
+        defaultHours: [8, 10, 8, 6, 6],
         presets: [
           { label: 'Standard 40h (8h/day)', hours: [8, 8, 8, 8, 8] },
-          { label: 'CA Daily OT (10h Tue, 38h total)', hours: [8, 10, 8, 6, 6] },
+          { label: 'CA Daily OT (10h Tue, 38h wk)', hours: [8, 10, 8, 6, 6] },
           { label: 'Double-Time + Missed Meal (13h Wed)', hours: [8, 8, 13, 8, 7], missedMeal: true }
         ]
       }
@@ -673,7 +684,7 @@
     const LOA_SCENARIOS = {
       de_maternity: {
         id: 'de_maternity',
-        label: '🇩🇪 Germany Maternity & Parental (Mutterschutz)',
+        label: '🇩🇪 Germany Maternity (Mutterschutz)',
         employee: 'Hannah Weber (Berlin, DE)',
         country: 'Germany',
         rulePack: 'DE-MUSCHG-2026.1',
@@ -684,10 +695,9 @@
           { title: 'Mandatory Post-Birth (8 wks)', dates: 'Aug 16 – Oct 10, 2026', note: 'Absolute legal work prohibition (MuSchG)' },
           { title: 'Parental Leave (Elternzeit)', dates: 'Oct 11, 2026 – Aug 14, 2027', note: 'Job-protected up to 36 mos; notice due 7 wks prior' }
         ],
-        employerPct: 82,
-        statePct: 18,
+        employerPct: 82, statePct: 18,
         employerLabel: 'Employer Top-Up (82% · €4,920/mo)',
-        stateLabel: 'Krankenkasse (18% · €13/day)',
+        stateLabel: 'Krankenkasse State (18% · €13/day)',
         ptoRule: 'Statutory PTO continues accruing at 100% during Mutterschutz (MuSchG §24). Auto-preserved in Pebl Leave Ledger.',
         privacyNote: 'Expected delivery certificate processed under GDPR Art. 9; medical details redacted from Client Admin view.',
         docName: 'Ärztliche Bescheinigung (Expected Delivery Date Certificate)',
@@ -695,19 +705,18 @@
       },
       uk_sick: {
         id: 'uk_sick',
-        label: '🇬🇧 UK Statutory Sick Leave (14 Days · Fit Note)',
+        label: '🇬🇧 UK Statutory Sick (14d · Fit Note)',
         employee: 'Oliver Grant (London, UK)',
         country: 'United Kingdom',
         rulePack: 'GB-SSP-2026.2',
-        statute: 'UK Statutory Sick Pay (SSP) Regulations + Fit Note Requirement (>7d)',
+        statute: 'UK Statutory Sick Pay (SSP) Regulations + Fit Note (>7d)',
         prompt: '"I had surgery and need 14 days sick leave in London. What documents do I upload?"',
         timeline: [
           { title: 'Self-Certification Window', dates: 'Days 1–7 (Dec 1 – Dec 7)', note: 'No GP note required; statutory SSP applies' },
           { title: 'Medical Evidence Required', dates: 'Days 8–14 (Dec 8 – Dec 14)', note: 'NHS Fit Note mandatory under UK law' },
           { title: 'Return-to-Work Check', dates: 'Dec 15, 2026', note: 'Auto-clears timesheet block upon return' }
         ],
-        employerPct: 78,
-        statePct: 22,
+        employerPct: 78, statePct: 22,
         employerLabel: 'Client Sick Top-Up (78%)',
         stateLabel: 'Statutory SSP Floor (22% · £118.75/wk)',
         ptoRule: 'Statutory UK annual leave (28 days) continues accruing uninterrupted during medical leave.',
@@ -717,7 +726,7 @@
       },
       fr_paternity: {
         id: 'fr_paternity',
-        label: '🇫🇷 France Paternity Leave (25 Calendar Days)',
+        label: '🇫🇷 France Paternity (25 Days)',
         employee: 'Camille Laurent (Paris, FR)',
         country: 'France',
         rulePack: 'FR-PAT-2026.1',
@@ -728,8 +737,7 @@
           { title: 'Remaining Paternity Period', dates: '21 calendar days (split up to 2x)', note: 'Must be taken within 6 months of birth' },
           { title: 'Employer Notice Cutoff', dates: '1 month prior to start', note: 'Automated notice sent to Client Admin & Pebl France' }
         ],
-        employerPct: 35,
-        statePct: 65,
+        employerPct: 35, statePct: 65,
         employerLabel: 'Syntec CBA Top-Up (35%)',
         stateLabel: 'CPAM Social Security IJSS (65%)',
         ptoRule: 'CP (Congés Payés) accrual maintained in full under French law during statutory paternity leave.',
@@ -741,113 +749,72 @@
 
     function createInitialState() {
       return {
-        persona: 'employee',      // employee | admin | hr
-        module: 'time',           // time | loa | expense
-        empKey: 'jp',             // jp | fr | us
+        persona: 'employee',
+        module: 'time',
+        empKey: 'jp',
         hoursByEmp: {
           jp: [...EMPLOYEES.jp.defaultHours],
           fr: [...EMPLOYEES.fr.defaultHours],
           us: [...EMPLOYEES.us.defaultHours]
         },
+        friHoliday: false,
+        frForfaitJours: false,
+        frRestAttested: true,
         usMealMissed: false,
         softAck: false,
         glassBoxOpen: false,
         engInspectorOpen: false,
         alfieOpen: true,
+        tourVisible: true,
         loaKey: 'de_maternity',
         loaDocUploaded: false,
         loaSubmitted: false,
+        ptoNoticeSent: false,
         expenses: [
           {
-            id: 'exp_de_104',
-            employee: 'Hannah Weber',
-            country: 'Germany 🇩🇪',
-            title: 'Client Dinner — Munich Enterprise Pitch',
-            amount: '€185.00',
-            category: 'Meals & Hospitality',
-            rulePack: 'DE-ESTG-2026.1',
-            statute: 'German Income Tax Act (§4 Abs. 5 EStG) & UStG §14 VAT Invoice Rule',
-            fixed: false,
-            verdict: 'HARD_BLOCK',
+            id: 'exp_de_104', employee: 'Hannah Weber', country: 'Germany 🇩🇪',
+            title: 'Client Dinner — Munich Enterprise Pitch', amount: '€185.00', category: 'Meals & Hospitality',
+            rulePack: 'DE-ESTG-2026.1', statute: 'German Income Tax Act (§4 Abs. 5 EStG) & UStG §14 VAT Invoice Rule',
+            fixed: false, verdict: 'HARD_BLOCK',
             issue: 'Missing supplier German VAT ID (USt-IdNr) & hospitality attendee list (Bewirtungsbeleg). Without compliant tax invoice, 100% (€185) must be taxed as employee wage income.',
             fixedNote: 'VAT ID DE298441092 & 4 attendees verified via Alfie OCR → 70% deductible business expense, 0% taxable employee benefit. Auto-cleared Tier 0!'
           },
           {
-            id: 'exp_jp_209',
-            employee: 'Kenji Sato',
-            country: 'Japan 🇯🇵',
-            title: 'Shinkansen Nozomi Rail (Tokyo ↔ Osaka)',
-            amount: '¥14,170',
-            category: 'Business Transit',
-            rulePack: 'JP-INV-2026.2',
-            statute: 'Japan Qualified Invoice System (Tekikaku Seikyusho)',
-            fixed: true,
-            verdict: 'PASS',
-            issue: '',
+            id: 'exp_jp_209', employee: 'Kenji Sato', country: 'Japan 🇯🇵',
+            title: 'Shinkansen Nozomi Rail (Tokyo ↔ Osaka)', amount: '¥14,170', category: 'Business Transit',
+            rulePack: 'JP-INV-2026.2', statute: 'Japan Qualified Invoice System (Tekikaku Seikyusho)',
+            fixed: true, verdict: 'PASS', issue: '',
             fixedNote: 'Qualified Invoice T1010401089281 verified. 100% tax-free transit reimbursement → Tier-0 Auto-Cleared (0 HR touches).'
           },
           {
-            id: 'exp_uk_315',
-            employee: 'Oliver Grant',
-            country: 'United Kingdom 🇬🇧',
-            title: 'Client Site Visit Mileage — 140 miles',
-            amount: '£63.00',
-            category: 'Statutory Mileage',
-            rulePack: 'GB-HMRC-AMAP-2026',
-            statute: 'HMRC Approved Mileage Allowance Payments (£0.45/mi first 10k mi)',
-            fixed: true,
-            verdict: 'PASS',
-            issue: '',
+            id: 'exp_uk_315', employee: 'Oliver Grant', country: 'United Kingdom 🇬🇧',
+            title: 'Client Site Visit Mileage — 140 miles', amount: '£63.00', category: 'Statutory Mileage',
+            rulePack: 'GB-HMRC-AMAP-2026', statute: 'HMRC Approved Mileage Allowance Payments (£0.45/mi first 10k mi)',
+            fixed: true, verdict: 'PASS', issue: '',
             fixedNote: '140 mi × £0.45/mi = £63.00 (YTD: 1,420 / 10,000 mi). 100% tax-exempt → Tier-0 Auto-Cleared (0 HR touches).'
           }
         ],
         queue: [
           {
-            id: 'sub_fr_001',
-            module: 'TIME',
-            employee: 'Camille Laurent',
-            flag: '🇫🇷',
-            country: 'France',
-            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 39.0h',
-            tier: 'TIER_0',
-            verdict: 'PASS',
-            status: 'PENDING_ADMIN',
+            id: 'sub_fr_001', module: 'TIME', employee: 'Camille Laurent', flag: '🇫🇷', country: 'France',
+            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 39.0h', tier: 'TIER_0', verdict: 'PASS', status: 'PENDING_ADMIN',
             rulePack: 'FR-CDT-2026.4',
             summary: '35.0h regular + 4.0h OT @ 125% (+€210.00). Within 10h daily & 48h weekly statutory limits.',
-            payrollDelta: '+€210.00 (FR_OT_125)',
-            hrTouches: 0,
-            auditHash: 'sha256:4a91e8c02fb7d1'
+            payrollDelta: '+€210.00 (FR_OT_125)', hrTouches: 0, auditHash: 'sha256:4a91e8c02fb7d1'
           },
           {
-            id: 'sub_uk_002',
-            module: 'TIME',
-            employee: 'Oliver Grant',
-            flag: '🇬🇧',
-            country: 'United Kingdom',
-            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 40.0h',
-            tier: 'TIER_0',
-            verdict: 'PASS',
-            status: 'PENDING_ADMIN',
+            id: 'sub_uk_002', module: 'TIME', employee: 'Oliver Grant', flag: '🇬🇧', country: 'United Kingdom',
+            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 40.0h', tier: 'TIER_0', verdict: 'PASS', status: 'PENDING_ADMIN',
             rulePack: 'GB-WTR-2026.1',
             summary: '40.0h standard workweek. Within UK Working Time Regulations (48h avg cap). 0 OT premium.',
-            payrollDelta: '£0.00 (Standard)',
-            hrTouches: 0,
-            auditHash: 'sha256:88cd12f90e14a3'
+            payrollDelta: '£0.00 (Standard)', hrTouches: 0, auditHash: 'sha256:88cd12f90e14a3'
           },
           {
-            id: 'sub_de_003',
-            module: 'LOA',
-            employee: 'Lukas Meyer',
-            flag: '🇩🇪',
-            country: 'Germany',
-            title: 'Extended Sick Leave (>6 Weeks Krankengeld Transition)',
-            tier: 'TIER_2',
-            verdict: 'ESCALATE_HR',
-            status: 'PENDING_HR',
+            id: 'sub_de_003', module: 'LOA', employee: 'Lukas Meyer', flag: '🇩🇪', country: 'Germany',
+            title: 'Extended Sick Leave (>6 Weeks Krankengeld Transition)', tier: 'TIER_2', verdict: 'ESCALATE_HR', status: 'PENDING_HR',
             rulePack: 'DE-EFZG-2026.1',
             summary: 'Employer 100% Entgeltfortzahlung ends Day 42 (Dec 19). Statutory transition to Krankenkasse sick pay requires Pebl Germany HR payroll proration & eAU verification.',
-            payrollDelta: 'Prorate Dec Salary (-12 days) + State Transition',
-            hrTouches: 1,
+            payrollDelta: 'Prorate Dec Salary (-12 days) + State Transition', hrTouches: 1,
             filingTask: 'Verify electronic sick certificate (eAU) & trigger Krankenkasse Day-43 handoff in German payroll.',
             auditHash: 'sha256:c17b39f41208ee'
           }
@@ -856,8 +823,8 @@
         alfieMessages: [
           {
             role: 'alfie',
-            text: 'Hi! I\'m Alfie, embedded directly in your Lifecycle workflow. Adjust any hours on the left or switch countries—I\'ll explain the exact deterministic rules and statutory impact in plain language.',
-            cite: 'PolicyGraph v2.4 · 6 Tier-1 Owned Entities Active'
+            text: 'Hi! I\'m Alfie, embedded directly in your Lifecycle workflow. Adjust any hours, simulate a Public Holiday, or switch France to Forfait Jours—I\'ll translate deterministic Policy Graph verdicts into plain language.',
+            cite: 'PolicyGraph v2.4 · Explanation-to-Verdict Verifier Active'
           }
         ]
       };
@@ -865,186 +832,9 @@
 
     let state = createInitialState();
 
-    // =========================================================================
-    // DETERMINISTIC POLICY GRAPH ENGINE (PURE LOGIC — ZERO LLM MATH)
-    // =========================================================================
-    function evaluateTimesheet(empKey) {
-      const emp = EMPLOYEES[empKey];
-      const hrs = state.hoursByEmp[empKey];
-      const weeklyTotal = hrs.reduce((a, b) => a + b, 0);
-      const maxDaily = Math.max(...hrs);
-      let verdict = 'PASS';
-      let routingTier = 'TIER_0_AUTO_CLEAR';
-      let violations = [];
-      let payrollLines = [];
-      let gauge = { value: 0, max: 48, warnAt: 40, label: '', pct: 0, color: '#059669' };
-
-      if (empKey === 'jp') {
-        const weeklyOt = hrs.reduce((sum, h) => sum + Math.max(0, h - 8), 0);
-        const regularHrs = weeklyTotal - weeklyOt;
-        const mtdOt = +(emp.priorMtdOt + weeklyOt).toFixed(1);
-        const regPay = regularHrs * emp.hourlyRate;
-        const otPay = weeklyOt * emp.hourlyRate * 1.25;
-        payrollLines = [
-          { code: 'JP_REG_100', label: `Regular Hours (${regularHrs.toFixed(1)}h × 1.0x)`, amount: regPay },
-          { code: 'JP_OT_125', label: `Statutory OT (${weeklyOt.toFixed(1)}h × 1.25x)`, amount: otPay }
-        ];
-        gauge = {
-          value: mtdOt,
-          max: 50,
-          warnAt: 42,
-          capAt: 45,
-          label: `Month-to-Date Article 36 Overtime: ${mtdOt.toFixed(1)}h / 45.0h standard cap`,
-          pct: Math.min(100, (mtdOt / 50) * 100),
-          color: mtdOt > 45 ? '#DC2626' : mtdOt >= 42 ? '#D97706' : '#059669'
-        };
-        if (mtdOt > 45) {
-          verdict = 'HARD_BLOCK';
-          routingTier = 'TIER_2_HR_ESCALATION';
-          violations.push({
-            code: 'JP_ART36_MONTHLY_STD_EXCEEDED',
-            severity: 'HARD_BLOCK',
-            title: `Exceeds Japan Article 36 Monthly Limit (${mtdOt.toFixed(1)}h / 45.0h)`,
-            detail: `Japanese labor law caps standard monthly overtime at 45.0h. Exceeding by ${(mtdOt - 45).toFixed(1)}h requires invoking your Article 36 Special Clause (currently ${emp.specialMonthsUsed}/${emp.specialMonthsMax} months used this year) with Client Admin + Pebl Local HR authorization.`
-          });
-        } else if (mtdOt >= 42) {
-          verdict = 'SOFT_WARN';
-          routingTier = 'TIER_1_INLINE_SELF_FIX';
-          violations.push({
-            code: 'JP_ART36_APPROACHING_CAP',
-            severity: 'SOFT_WARN',
-            title: `Approaching Japan Article 36 Cap (${mtdOt.toFixed(1)}h / 45.0h)`,
-            detail: `You have only ${(45 - mtdOt).toFixed(1)}h of standard overtime remaining this month. Confirm hours or adjust schedule to avoid triggering a Special Clause filing.`
-          });
-        }
-      } else if (empKey === 'fr') {
-        const regularHrs = Math.min(35, weeklyTotal);
-        const ot25Hrs = Math.max(0, Math.min(43, weeklyTotal) - 35);
-        const ot50Hrs = Math.max(0, weeklyTotal - 43);
-        payrollLines = [
-          { code: 'FR_REG_100', label: `Base 35h Statutory (${regularHrs.toFixed(1)}h × 1.0x)`, amount: regularHrs * emp.hourlyRate },
-          { code: 'FR_OT_125', label: `Tier 1 OT Hrs 36–43 (${ot25Hrs.toFixed(1)}h × 1.25x)`, amount: ot25Hrs * emp.hourlyRate * 1.25 },
-          { code: 'FR_OT_150', label: `Tier 2 OT Hrs 44+ (${ot50Hrs.toFixed(1)}h × 1.50x)`, amount: ot50Hrs * emp.hourlyRate * 1.50 }
-        ];
-        gauge = {
-          value: weeklyTotal,
-          max: 48,
-          warnAt: 43,
-          capAt: 48,
-          label: `France Weekly Hours: ${weeklyTotal.toFixed(1)}h (35h standard · 48h statutory hard cap)`,
-          pct: Math.min(100, (weeklyTotal / 48) * 100),
-          color: (maxDaily > 10 || weeklyTotal > 48) ? '#DC2626' : weeklyTotal > 43 ? '#D97706' : '#059669'
-        };
-        if (maxDaily > 10 || weeklyTotal > 48) {
-          verdict = 'HARD_BLOCK';
-          routingTier = 'TIER_2_HR_ESCALATION';
-          violations.push({
-            code: maxDaily > 10 ? 'FR_DAILY_MAX_10H_EXCEEDED' : 'FR_WEEKLY_MAX_48H_EXCEEDED',
-            severity: 'HARD_BLOCK',
-            title: maxDaily > 10 ? `Exceeds French 10h Daily Legal Max (${maxDaily.toFixed(1)}h logged)` : `Exceeds French 48h Weekly Legal Max (${weeklyTotal.toFixed(1)}h)`,
-            detail: `Under France Code du Travail (Art. L3121-18 / L3121-20), hourly employees cannot exceed 10h/day or 48h/week without exceptional labor-inspector derogation. Adjust hours or escalate to Pebl France HR.`
-          });
-        } else if (weeklyTotal > 43) {
-          verdict = 'SOFT_WARN';
-          routingTier = 'TIER_1_INLINE_SELF_FIX';
-          violations.push({
-            code: 'FR_TIER2_50PCT_OT_ACTIVE',
-            severity: 'SOFT_WARN',
-            title: `50% Overtime Premium Tier Active (${ot50Hrs.toFixed(1)}h above 43h)`,
-            detail: `Hours 44–48 trigger France's +50% statutory overtime multiplier and count against your annual contingent (220h/yr). Confirm hours to route for Manager awareness.`
-          });
-        }
-      } else if (empKey === 'us') {
-        let regHrs = 0, ot15Hrs = 0, dt20Hrs = 0;
-        hrs.forEach(h => {
-          regHrs += Math.min(8, h);
-          ot15Hrs += Math.max(0, Math.min(12, h) - 8);
-          dt20Hrs += Math.max(0, h - 12);
-        });
-        if (regHrs > 40) {
-          ot15Hrs += (regHrs - 40);
-          regHrs = 40;
-        }
-        const mealPenalty = state.usMealMissed ? emp.hourlyRate : 0;
-        payrollLines = [
-          { code: 'US_REG_100', label: `Regular Hours (${regHrs.toFixed(1)}h × 1.0x)`, amount: regHrs * emp.hourlyRate },
-          { code: 'US_CA_OT_150', label: `CA Daily/Wkly OT >8h (${ot15Hrs.toFixed(1)}h × 1.5x)`, amount: ot15Hrs * emp.hourlyRate * 1.5 },
-          { code: 'US_CA_DT_200', label: `CA Double-Time >12h (${dt20Hrs.toFixed(1)}h × 2.0x)`, amount: dt20Hrs * emp.hourlyRate * 2.0 }
-        ];
-        if (mealPenalty > 0) {
-          payrollLines.push({ code: 'US_CA_MEAL_PENALTY', label: 'CA §226.7 Missed Meal Premium (1h)', amount: mealPenalty });
-        }
-        gauge = {
-          value: maxDaily,
-          max: 14,
-          warnAt: 8,
-          capAt: 12,
-          label: `Peak Single-Day Hours: ${maxDaily.toFixed(1)}h (CA Daily OT >8h · Double-Time >12h · Weekly: ${weeklyTotal.toFixed(1)}h)`,
-          pct: Math.min(100, (maxDaily / 14) * 100),
-          color: (dt20Hrs > 0 || state.usMealMissed) ? '#DC2626' : ot15Hrs > 0 ? '#D97706' : '#059669'
-        };
-        if (dt20Hrs > 0 || state.usMealMissed) {
-          verdict = 'HARD_BLOCK';
-          routingTier = 'TIER_2_HR_ESCALATION';
-          violations.push({
-            code: state.usMealMissed ? 'US_CA_MEAL_PENALTY_TRIGGERED' : 'US_CA_DOUBLE_TIME_TRIGGERED',
-            severity: 'HARD_BLOCK',
-            title: `California Compliance Alert: ${dt20Hrs > 0 ? `${dt20Hrs.toFixed(1)}h Double-Time` : ''}${dt20Hrs > 0 && state.usMealMissed ? ' + ' : ''}${state.usMealMissed ? 'Missed Meal Penalty' : ''}`,
-            detail: `Under CA Labor Code §510 & §226.7, hours >12h/day require 2.0x pay and a missed 30-min meal break requires a mandatory 1-hour statutory penalty payment. Requires Local HR compliance review & Client Admin ack.`
-          });
-        } else if (ot15Hrs > 0) {
-          verdict = 'SOFT_WARN';
-          routingTier = 'TIER_1_INLINE_SELF_FIX';
-          violations.push({
-            code: 'US_CA_DAILY_OT_ACTIVE',
-            severity: 'SOFT_WARN',
-            title: `California Daily Overtime Triggered (${ot15Hrs.toFixed(1)}h @ 1.5x — Even Under 40h/wk)`,
-            detail: `Unlike federal FLSA (40h/wk only), California requires 1.5x pay for any hours over 8h in a single workday. Pebl automatically computed +${formatMoney(ot15Hrs * emp.hourlyRate * 1.5, emp)} so payroll stays 100% compliant.`
-          });
-        }
-      }
-
-      const totalGross = payrollLines.reduce((s, l) => s + l.amount, 0);
-      const hashSeed = `${emp.rulePack}|${hrs.join(',')}|${state.usMealMissed}|${verdict}`;
-      const auditHash = 'sha256:' + simpleHash(hashSeed);
-
-      return {
-        request_id: `eval_${empKey}_${weeklyTotal.toFixed(1)}`,
-        employee_id: emp.id,
-        jurisdiction: emp.city,
-        rule_pack_version: emp.rulePack,
-        effective_date: '2026-12-16',
-        verdict,
-        routing_tier: routingTier,
-        llm_boundary: {
-          alfie_llm_actions: ['natural_language_explanation', 'remediation_suggestion'],
-          deterministic_engine_actions: ['overtime_tier_math', 'statutory_cap_gating', 'payroll_delta_generation', 'audit_receipt_signing']
-        },
-        inheritance_trace: [
-          { tier: '1. Statutory Floor', value: emp.statute },
-          { tier: '2. Pebl Entity / CBA', value: emp.entityPolicy },
-          { tier: '3. Client Policy', value: emp.clientPolicy },
-          { tier: '4. Contract Profile', value: emp.contract }
-        ],
-        weekly_total_hours: weeklyTotal,
-        max_daily_hours: maxDaily,
-        violations,
-        gauge,
-        payroll_preview: {
-          currency: emp.currency,
-          lines: payrollLines,
-          estimated_gross: totalGross
-        },
-        audit_receipt_hash: auditHash
-      };
-    }
-
     function simpleHash(str) {
       let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
       return (h >>> 0).toString(16).padStart(8, '0') + 'e94a71c2';
     }
 
@@ -1058,7 +848,218 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+    }
+
+    // =========================================================================
+    // DETERMINISTIC POLICY GRAPH ENGINE (PURE LOGIC — ZERO LLM MATH)
+    // =========================================================================
+    function evaluateTimesheet(empKey) {
+      const emp = EMPLOYEES[empKey];
+      const hrs = state.hoursByEmp[empKey];
+      const weeklyTotal = hrs.reduce((a, b) => a + b, 0);
+      const maxDaily = Math.max(...hrs);
+      let verdict = 'PASS';
+      let routingTier = 'TIER_0_AUTO_CLEAR';
+      let violations = [];
+      let payrollLines = [];
+      let accumulators = {};
+      let gauge = { value: 0, max: 48, warnAt: 40, capAt: 48, label: '', pct: 0, color: '#059669' };
+
+      // Special Tier-4 Contract Mode: France Forfait Jours (218 days/year executive agreement)
+      if (empKey === 'fr' && state.frForfaitJours) {
+        const daysWorked = hrs.filter(h => h > 0).length;
+        verdict = state.frRestAttested ? 'PASS' : 'HARD_BLOCK';
+        routingTier = state.frRestAttested ? 'TIER_0_AUTO_CLEAR' : 'TIER_2_HR_ESCALATION';
+        if (!state.frRestAttested) {
+          violations.push({
+            code: 'FR_FORFAIT_REST_ATTESTATION_MISSING',
+            severity: 'HARD_BLOCK',
+            title: 'Mandatory 11h Daily / 35h Weekly Rest Not Attested',
+            detail: 'Under France Code du Travail (Art. L3121-60), Forfait Jours executives are exempt from 35h weekly limits ONLY when mandatory daily (11h) and weekly (35h) rest periods are documented and attested.'
+          });
+        }
+        payrollLines = [
+          { code: 'FR_FORFAIT_DAY', label: `Forfait Jours Salaried (${daysWorked} days worked · 218d/yr)`, amount: daysWorked * 380 }
+        ];
+        gauge = {
+          value: 204 + daysWorked, max: 218, warnAt: 210, capAt: 218,
+          label: `Annual Forfait Jours Ledger: ${204 + daysWorked} / 218 statutory working days (10 RTT days accrued)`,
+          pct: Math.min(100, ((204 + daysWorked) / 218) * 100),
+          color: state.frRestAttested ? '#059669' : '#DC2626'
+        };
+        accumulators = { contract_regime: 'FORFAIT_JOURS_218', days_worked_ytd: 204 + daysWorked, annual_cap_days: 218, rest_period_attested: state.frRestAttested };
+      } else if (empKey === 'jp') {
+        const friHolHrs = state.friHoliday ? hrs[4] : 0;
+        const stdDays = state.friHoliday ? hrs.slice(0, 4) : hrs;
+        const weeklyOt = stdDays.reduce((sum, h) => sum + Math.max(0, h - 8), 0);
+        const regularHrs = stdDays.reduce((sum, h) => sum + Math.min(8, h), 0);
+        const mtdOt = +(emp.priorMtdOt + weeklyOt).toFixed(1);
+        const ot60Hrs = Math.max(0, mtdOt - 60);
+        const otStdHrs = Math.max(0, weeklyOt - ot60Hrs);
+
+        payrollLines = [
+          { code: 'JP_REG_100', label: `Regular Hours (${regularHrs.toFixed(1)}h × 1.0x)`, amount: regularHrs * emp.hourlyRate },
+          { code: 'JP_OT_125', label: `Statutory OT ≤60h/mo (${otStdHrs.toFixed(1)}h × 1.25x)`, amount: otStdHrs * emp.hourlyRate * 1.25 }
+        ];
+        if (ot60Hrs > 0) {
+          payrollLines.push({ code: 'JP_OT_150_OVER60', label: `Over-60h/mo Statutory OT (${ot60Hrs.toFixed(1)}h × 1.50x)`, amount: ot60Hrs * emp.hourlyRate * 1.5 });
+        }
+        if (friHolHrs > 0) {
+          payrollLines.push({ code: 'JP_HOL_135', label: `Statutory Holiday Worked (${friHolHrs.toFixed(1)}h × 1.35x)`, amount: friHolHrs * emp.hourlyRate * 1.35 });
+        }
+        accumulators = {
+          mtd_overtime_hours: mtdOt,
+          monthly_standard_cap: 45.0,
+          over_60h_50pct_rate_active: mtdOt > 60,
+          rolling_2_to_6mo_avg_hours: +(emp.rolling2to6Avg + (weeklyOt / 6)).toFixed(1),
+          rolling_2_to_6mo_avg_cap: 80.0,
+          annual_overtime_ytd: +(emp.annualOtYtd + weeklyOt).toFixed(1),
+          annual_special_clause_cap: 720.0,
+          special_clause_months_used_ytd: emp.specialMonthsUsed,
+          special_clause_months_max_ytd: emp.specialMonthsMax
+        };
+        gauge = {
+          value: mtdOt, max: 50, warnAt: 42, capAt: 45,
+          label: `MTD Article 36 OT: ${mtdOt.toFixed(1)}h / 45.0h std cap (2–6mo avg: ${accumulators.rolling_2_to_6mo_avg_hours}h/80h · YTD: ${accumulators.annual_overtime_ytd}h/720h)`,
+          pct: Math.min(100, (mtdOt / 50) * 100),
+          color: mtdOt > 45 ? '#DC2626' : mtdOt >= 42 ? '#D97706' : '#059669'
+        };
+        if (mtdOt > 45) {
+          verdict = 'HARD_BLOCK';
+          routingTier = 'TIER_2_HR_ESCALATION';
+          violations.push({
+            code: 'JP_ART36_MONTHLY_STD_EXCEEDED',
+            severity: 'HARD_BLOCK',
+            title: `Exceeds Japan Article 36 Monthly Limit (${mtdOt.toFixed(1)}h / 45.0h)`,
+            detail: `Japanese labor law caps standard monthly overtime at 45.0h. Exceeding by ${(mtdOt - 45).toFixed(1)}h consumes 1 of 6 allowed Special Clause months/year (currently ${emp.specialMonthsUsed}/6 used; still within <100h/mo, ≤80h 2–6mo avg, and ≤720h/yr statutory hard ceilings) and requires Client Admin + Pebl Local HR authorization.`
+          });
+        } else if (mtdOt >= 42) {
+          verdict = 'SOFT_WARN';
+          routingTier = 'TIER_1_INLINE_SELF_FIX';
+          violations.push({
+            code: 'JP_ART36_APPROACHING_CAP',
+            severity: 'SOFT_WARN',
+            title: `Approaching Japan Article 36 Cap (${mtdOt.toFixed(1)}h / 45.0h)`,
+            detail: `Only ${(45 - mtdOt).toFixed(1)}h of standard overtime remain this month. Confirm hours or adjust schedule to avoid consuming a Special Clause month.`
+          });
+        }
+      } else if (empKey === 'fr') {
+        const friHolHrs = state.friHoliday ? hrs[4] : 0;
+        const stdTotal = state.friHoliday ? hrs.slice(0, 4).reduce((a, b) => a + b, 0) : weeklyTotal;
+        const regularHrs = Math.min(35, stdTotal);
+        const ot25Hrs = Math.max(0, Math.min(43, stdTotal) - 35);
+        const ot50Hrs = Math.max(0, stdTotal - 43);
+        payrollLines = [
+          { code: 'FR_REG_100', label: `Base 35h Statutory (${regularHrs.toFixed(1)}h × 1.0x)`, amount: regularHrs * emp.hourlyRate },
+          { code: 'FR_OT_125', label: `Tier 1 OT Hrs 36–43 (${ot25Hrs.toFixed(1)}h × 1.25x)`, amount: ot25Hrs * emp.hourlyRate * 1.25 },
+          { code: 'FR_OT_150', label: `Tier 2 OT Hrs 44+ (${ot50Hrs.toFixed(1)}h × 1.50x)`, amount: ot50Hrs * emp.hourlyRate * 1.50 }
+        ];
+        if (friHolHrs > 0) {
+          payrollLines.push({ code: 'FR_HOL_200', label: `Public Holiday Worked (${friHolHrs.toFixed(1)}h × 2.0x)`, amount: friHolHrs * emp.hourlyRate * 2.0 });
+        }
+        accumulators = { weekly_hours: weeklyTotal, max_daily_hours: maxDaily, annual_ot_contingent_used: 48 + ot25Hrs + ot50Hrs, annual_ot_contingent_cap: 220 };
+        gauge = {
+          value: weeklyTotal, max: 48, warnAt: 43, capAt: 48,
+          label: `France Weekly Hours: ${weeklyTotal.toFixed(1)}h (35h standard · 48h statutory hard cap · 10h daily max)`,
+          pct: Math.min(100, (weeklyTotal / 48) * 100),
+          color: (maxDaily > 10 || weeklyTotal > 48) ? '#DC2626' : weeklyTotal > 43 ? '#D97706' : '#059669'
+        };
+        if (maxDaily > 10 || weeklyTotal > 48) {
+          verdict = 'HARD_BLOCK';
+          routingTier = 'TIER_2_HR_ESCALATION';
+          violations.push({
+            code: maxDaily > 10 ? 'FR_DAILY_MAX_10H_EXCEEDED' : 'FR_WEEKLY_MAX_48H_EXCEEDED',
+            severity: 'HARD_BLOCK',
+            title: maxDaily > 10 ? `Exceeds French 10h Daily Legal Max (${maxDaily.toFixed(1)}h logged)` : `Exceeds French 48h Weekly Legal Max (${weeklyTotal.toFixed(1)}h)`,
+            detail: `Under France Code du Travail (Art. L3121-18 / L3121-20), hourly employees cannot exceed 10h/day or 48h/week without labor-inspector derogation. Adjust hours or escalate to Pebl France HR.`
+          });
+        } else if (weeklyTotal > 43) {
+          verdict = 'SOFT_WARN';
+          routingTier = 'TIER_1_INLINE_SELF_FIX';
+          violations.push({
+            code: 'FR_TIER2_50PCT_OT_ACTIVE',
+            severity: 'SOFT_WARN',
+            title: `50% Overtime Premium Tier Active (${ot50Hrs.toFixed(1)}h above 43h)`,
+            detail: `Hours 44–48 trigger France's +50% statutory overtime multiplier and count against your 220h annual contingent. Confirm hours to notify Manager.`
+          });
+        }
+      } else {
+        let regHrs = 0, ot15Hrs = 0, dt20Hrs = 0;
+        const friHolHrs = state.friHoliday ? hrs[4] : 0;
+        const workDays = state.friHoliday ? hrs.slice(0, 4) : hrs;
+        workDays.forEach(h => {
+          regHrs += Math.min(8, h);
+          ot15Hrs += Math.max(0, Math.min(12, h) - 8);
+          dt20Hrs += Math.max(0, h - 12);
+        });
+        if (regHrs > 40) { ot15Hrs += (regHrs - 40); regHrs = 40; }
+        const mealPenalty = state.usMealMissed ? emp.hourlyRate : 0;
+        payrollLines = [
+          { code: 'US_REG_100', label: `Regular Hours (${regHrs.toFixed(1)}h × 1.0x)`, amount: regHrs * emp.hourlyRate },
+          { code: 'US_CA_OT_150', label: `CA Daily/Wkly OT >8h (${ot15Hrs.toFixed(1)}h × 1.5x)`, amount: ot15Hrs * emp.hourlyRate * 1.5 },
+          { code: 'US_CA_DT_200', label: `CA Double-Time >12h (${dt20Hrs.toFixed(1)}h × 2.0x)`, amount: dt20Hrs * emp.hourlyRate * 2.0 }
+        ];
+        if (friHolHrs > 0) payrollLines.push({ code: 'US_HOL_150', label: `Holiday Worked (${friHolHrs.toFixed(1)}h × 1.5x)`, amount: friHolHrs * emp.hourlyRate * 1.5 });
+        if (mealPenalty > 0) payrollLines.push({ code: 'US_CA_MEAL_PENALTY', label: 'CA §226.7 Missed Meal Penalty (1h)', amount: mealPenalty });
+        accumulators = { weekly_hours: weeklyTotal, max_daily_hours: maxDaily, ca_daily_ot_hours: ot15Hrs, ca_double_time_hours: dt20Hrs, meal_break_penalty_triggered: state.usMealMissed };
+        gauge = {
+          value: maxDaily, max: 14, warnAt: 8, capAt: 12,
+          label: `Peak Single-Day Hours: ${maxDaily.toFixed(1)}h (CA Daily OT >8h · Double-Time >12h · Weekly: ${weeklyTotal.toFixed(1)}h)`,
+          pct: Math.min(100, (maxDaily / 14) * 100),
+          color: (dt20Hrs > 0 || state.usMealMissed) ? '#DC2626' : ot15Hrs > 0 ? '#D97706' : '#059669'
+        };
+        if (dt20Hrs > 0 || state.usMealMissed) {
+          verdict = 'HARD_BLOCK';
+          routingTier = 'TIER_2_HR_ESCALATION';
+          violations.push({
+            code: state.usMealMissed ? 'US_CA_MEAL_PENALTY_TRIGGERED' : 'US_CA_DOUBLE_TIME_TRIGGERED',
+            severity: 'HARD_BLOCK',
+            title: `California Compliance Alert: ${dt20Hrs > 0 ? `${dt20Hrs.toFixed(1)}h Double-Time` : ''}${dt20Hrs > 0 && state.usMealMissed ? ' + ' : ''}${state.usMealMissed ? 'Missed Meal Penalty' : ''}`,
+            detail: `Under CA Labor Code §510 & §226.7, hours >12h/day require 2.0x pay and a missed 30-min meal break requires a mandatory 1-hour statutory penalty payment. Routed to Local HR & Client Admin.`
+          });
+        } else if (ot15Hrs > 0) {
+          verdict = 'SOFT_WARN';
+          routingTier = 'TIER_1_INLINE_SELF_FIX';
+          violations.push({
+            code: 'US_CA_DAILY_OT_ACTIVE',
+            severity: 'SOFT_WARN',
+            title: `California Daily Overtime Active (${ot15Hrs.toFixed(1)}h @ 1.5x — Even Under 40h/wk)`,
+            detail: `Unlike federal FLSA (40h/wk), California mandates 1.5x pay for any hours >8h in a single day. Pebl automatically calculated +${formatMoney(ot15Hrs * emp.hourlyRate * 1.5, emp)} for compliant payroll.`
+          });
+        }
+      }
+
+      const totalGross = payrollLines.reduce((s, l) => s + l.amount, 0);
+      const hashSeed = `${emp.rulePack}|${hrs.join(',')}|${state.friHoliday}|${state.frForfaitJours}|${state.usMealMissed}|${verdict}`;
+      return {
+        request_id: `eval_${empKey}_${weeklyTotal.toFixed(1)}`,
+        employee_id: emp.id,
+        jurisdiction: emp.city,
+        rule_pack_version: emp.rulePack,
+        effective_date: '2026-12-16',
+        verdict,
+        routing_tier: routingTier,
+        entity_type: 'PEBL_OWNED_ENTITY',
+        llm_boundary: {
+          alfie_llm_actions: ['natural_language_explanation', 'remediation_suggestion'],
+          explanation_verifier: 'PASSED_EXACT_MATCH',
+          deterministic_engine_actions: ['overtime_tier_math', 'statutory_cap_gating', 'holiday_multiplier', 'payroll_delta_generation', 'audit_receipt_signing']
+        },
+        inheritance_trace: [
+          { tier: '1. Statutory Floor', value: emp.statute },
+          { tier: '2. Pebl Entity / CBA', value: emp.entityPolicy },
+          { tier: '3. Client Policy', value: emp.clientPolicy },
+          { tier: '4. Contract Profile', value: empKey === 'fr' && state.frForfaitJours ? 'Forfait Jours Exempt Executive (218 days/yr)' : emp.contract }
+        ],
+        accumulators,
+        weekly_total_hours: weeklyTotal,
+        max_daily_hours: maxDaily,
+        violations,
+        gauge,
+        payroll_preview: { currency: emp.currency, lines: payrollLines, estimated_gross: totalGross },
+        audit_receipt_hash: 'sha256:' + simpleHash(hashSeed)
+      };
     }
 
     // =========================================================================
@@ -1078,12 +1079,13 @@
       document.getElementById('adminBadge').textContent = pendingAdmin;
       document.getElementById('hrBadge').textContent = pendingHr;
       document.getElementById('hrBadge').classList.toggle('alert', pendingHr > 0);
+      document.getElementById('tourBar').style.display = state.tourVisible ? 'flex' : 'none';
 
       document.querySelectorAll('#personaSwitcher .persona-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.persona === state.persona);
       });
       document.querySelectorAll('#moduleNav .nav-item').forEach(b => {
-        b.classList.toggle('active', b.dataset.mod === state.module);
+        b.classList.toggle('active', b.dataset.mod === state.module && state.persona === 'employee');
       });
       document.getElementById('appShell').classList.toggle('alfie-collapsed', !state.alfieOpen);
       document.getElementById('toggleAlfieBtn').classList.toggle('active', state.alfieOpen);
@@ -1104,39 +1106,24 @@
         card.innerHTML = `
           <div class="user-role-tag">Client Admin / Manager</div>
           <div class="user-name">🇺🇸 Sarah Chen</div>
-          <div class="user-meta">VP Engineering · Acme Robotics<br/>Managing 42 EOR staff in 8 countries</div>
+          <div class="user-meta">VP Engineering · Acme Robotics<br/>42 EOR staff in 8 countries</div>
         `;
       } else {
         card.innerHTML = `
           <div class="user-role-tag" style="color:#059669;">Pebl Local HR Specialist</div>
           <div class="user-name">🌐 Elena Rostova</div>
-          <div class="user-meta">Senior Compliance Specialist<br/>Tier-2 Exception Cockpit · Owned Entities</div>
+          <div class="user-meta">Senior Compliance Specialist<br/>Tier-2 Exception Cockpit</div>
         `;
       }
     }
 
     function renderMainWorkspace() {
       const container = document.getElementById('mainContent');
-      if (state.persona === 'admin') {
-        container.innerHTML = renderAdminView();
-        bindAdminEvents();
-        return;
-      }
-      if (state.persona === 'hr') {
-        container.innerHTML = renderHrView();
-        bindHrEvents();
-        return;
-      }
-      if (state.module === 'time') {
-        container.innerHTML = renderEmployeeTimeView();
-        bindEmployeeTimeEvents();
-      } else if (state.module === 'loa') {
-        container.innerHTML = renderEmployeeLoaView();
-        bindEmployeeLoaEvents();
-      } else {
-        container.innerHTML = renderEmployeeExpenseView();
-        bindEmployeeExpenseEvents();
-      }
+      if (state.persona === 'admin') { container.innerHTML = renderAdminView(); bindAdminEvents(); return; }
+      if (state.persona === 'hr') { container.innerHTML = renderHrView(); bindHrEvents(); return; }
+      if (state.module === 'time') { container.innerHTML = renderEmployeeTimeView(); bindEmployeeTimeEvents(); }
+      else if (state.module === 'loa') { container.innerHTML = renderEmployeeLoaView(); bindEmployeeLoaEvents(); }
+      else { container.innerHTML = renderEmployeeExpenseView(); bindEmployeeExpenseEvents(); }
     }
 
     // -------------------------------------------------------------------------
@@ -1145,7 +1132,7 @@
     function renderEmployeeTimeView() {
       const emp = EMPLOYEES[state.empKey];
       const evalRes = evaluateTimesheet(state.empKey);
-      const days = ['Mon Dec 14', 'Tue Dec 15', 'Wed Dec 16', 'Thu Dec 17', 'Fri Dec 18'];
+      const days = ['Mon 14', 'Tue 15', 'Wed 16', 'Thu 17', 'Fri 18'];
       const hrs = state.hoursByEmp[state.empKey];
       const verdictClass = evalRes.verdict === 'PASS' ? 'pass' : evalRes.verdict === 'SOFT_WARN' ? 'warn' : 'block';
       const verdictLabel = evalRes.verdict === 'PASS'
@@ -1157,7 +1144,7 @@
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Time & Overtime Compliance Guard</h1>
+            <h1 class="page-title">Time &amp; Overtime Compliance Guard</h1>
             <p class="page-sub">Real-time pre-flight validation powered by Pebl's deterministic Policy Graph — preventing breaches <em>before</em> submission.</p>
           </div>
           <div class="chip-row" id="empSelector">
@@ -1167,80 +1154,113 @@
           </div>
         </div>
 
-        <!-- Scenario Presets for Smooth Panel Demo -->
-        <div class="card" style="padding:12px 16px; background:var(--surface-2);">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-            <span style="font-size:12px; font-weight:700; color:var(--subtle); text-transform:uppercase; letter-spacing:0.05em;">Quick Demo Scenarios (${emp.country}):</span>
+        <!-- Scenario Presets & EOR Modifiers -->
+        <div class="card" style="padding:11px 14px; background:var(--surface-2); display:flex; flex-direction:column; gap:9px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--subtle); text-transform:uppercase; letter-spacing:0.05em;">Quick Scenarios (${emp.country}):</span>
             <div class="chip-row" id="presetRow">
               ${emp.presets.map((p, idx) => `<button class="btn sm" data-preset="${idx}">${p.label}</button>`).join('')}
             </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); font-size:12px;">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--indigo); font-weight:600;">
+              <input type="checkbox" id="friHolidayToggle" ${state.friHoliday ? 'checked' : ''} />
+              Simulate Regional Public Holiday on Fri Dec 18 (${emp.holidayName})
+            </label>
+            ${state.empKey === 'fr' ? `
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--brand); font-weight:600;">
+                <input type="checkbox" id="frForfaitToggle" ${state.frForfaitJours ? 'checked' : ''} />
+                Switch Tier-4 Contract to France <em>Forfait Jours</em> (218d/yr Executive)
+              </label>
+            ` : ''}
           </div>
         </div>
 
         <div class="split-2">
           <!-- Left: Interactive Timesheet + Live Compliance Guard -->
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
             <div class="card">
               <div class="card-header">
                 <div>
                   <div class="card-title">Weekly Timesheet · Dec 14 – Dec 18, 2026</div>
-                  <div style="font-size:12px; color:var(--subtle); margin-top:2px;">${emp.contract} · Rule Pack <code>${emp.rulePack}</code></div>
+                  <div style="font-size:11.5px; color:var(--subtle); margin-top:2px;">${state.empKey === 'fr' && state.frForfaitJours ? 'Forfait Jours Exempt Executive · 218 Days/Year' : emp.contract} · Rule Pack <code>${emp.rulePack}</code></div>
                 </div>
-                <span class="pill ${verdictClass}">${evalRes.verdict}</span>
+                <span class="pill ${verdictClass}">⚙ ${evalRes.verdict}</span>
               </div>
 
-              <div class="ts-grid">
-                ${hrs.map((h, i) => {
-                  const isBreach = (state.empKey === 'fr' && h > 10) || (state.empKey === 'us' && h > 12);
-                  const isOver = !isBreach && ((state.empKey === 'fr' && h > 7) || (state.empKey !== 'fr' && h > 8));
-                  return `
-                    <div class="day-cell ${isBreach ? 'breach' : isOver ? 'over' : ''}">
-                      <div class="day-name">${days[i]}</div>
-                      <div class="day-hours">${h.toFixed(1)}h</div>
-                      <div class="stepper">
-                        <button class="step-btn" data-day="${i}" data-delta="-0.5">−</button>
-                        <button class="step-btn" data-day="${i}" data-delta="0.5">+</button>
+              ${state.empKey === 'fr' && state.frForfaitJours ? `
+                <div style="background:var(--indigo-soft); border:1px solid #C7D2FE; border-radius:10px; padding:14px;">
+                  <div style="font-weight:800; font-size:13.5px; color:#312E81;">Adaptive Tier-4 UI: France <em>Forfait Jours</em> Day-Count Mode</div>
+                  <p style="font-size:12.5px; color:#3730A3; margin-top:4px; line-height:1.45;">Because Camille's Tier-4 contract is <strong>Forfait Jours</strong>, 35h weekly overtime rules do not apply. Instead, French law (Art. L3121-60) requires tracking worked days against the <strong>218-day annual cap</strong> and documenting mandatory rest periods:</p>
+                  <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#FFF; padding:10px 12px; border-radius:8px; border:1px solid #C7D2FE;">
+                    <span style="font-weight:700; font-size:13px;">Days Worked This Week: 5.0 days (YTD: 209 / 218)</span>
+                    <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; cursor:pointer;">
+                      <input type="checkbox" id="frRestToggle" ${state.frRestAttested ? 'checked' : ''} />
+                      I attest ≥11h daily &amp; ≥35h weekly statutory rest
+                    </label>
+                  </div>
+                </div>
+              ` : `
+                <div class="ts-grid">
+                  ${hrs.map((h, i) => {
+                    const isHol = state.friHoliday && i === 4;
+                    const isBreach = !isHol && ((state.empKey === 'fr' && h > 10) || (state.empKey === 'us' && h > 12));
+                    const isOver = !isHol && !isBreach && ((state.empKey === 'fr' && h > 7) || (state.empKey !== 'fr' && h > 8));
+                    return `
+                      <div class="day-cell ${isHol ? 'holiday' : isBreach ? 'breach' : isOver ? 'over' : ''}">
+                        <div class="day-name">${days[i]}</div>
+                        <div class="day-hours">${h.toFixed(1)}h</div>
+                        <div class="stepper">
+                          <button class="step-btn" data-day="${i}" data-delta="-0.5">−</button>
+                          <button class="step-btn" data-day="${i}" data-delta="0.5">+</button>
+                        </div>
+                        <div class="day-note" style="${isHol ? 'color:#4338CA;' : ''}">${isHol ? '🎉 Holiday' : isBreach ? 'Cap breach' : isOver ? 'OT hours' : 'Standard'}</div>
                       </div>
-                      <div class="day-note">${isBreach ? 'Cap breach' : isOver ? 'OT hours' : 'Standard'}</div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
+                    `;
+                  }).join('')}
+                </div>
+              `}
 
               ${state.empKey === 'us' ? `
-                <label style="display:flex; align-items:center; gap:8px; margin-top:14px; font-size:12.5px; color:var(--muted); cursor:pointer; background:var(--surface-2); padding:9px 12px; border-radius:8px; border:1px solid var(--border);">
+                <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; color:var(--muted); cursor:pointer; background:var(--surface-2); padding:8px 11px; border-radius:8px; border:1px solid var(--border);">
                   <input type="checkbox" id="usMealToggle" ${state.usMealMissed ? 'checked' : ''} />
-                  <span><strong>CA Meal Break Attestation:</strong> Simulate missed 30-min meal break on workday &gt;5h (triggers mandatory CA §226.7 1-hour penalty)</span>
+                  <span><strong>CA Meal Break Attestation:</strong> Simulate missed 30-min meal break on workday &gt;5h (mandatory CA §226.7 1h penalty)</span>
                 </label>
               ` : ''}
 
               <!-- Live Statutory Gauge -->
-              <div class="gauge-wrap" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+              <div class="gauge-wrap" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
                 <div class="gauge-top">
-                  <strong style="font-size:12.5px;">${evalRes.gauge.label}</strong>
-                  <span style="font-size:12px; font-weight:700; color:${evalRes.gauge.color};">Weekly Total: ${evalRes.weekly_total_hours.toFixed(1)}h</span>
+                  <strong style="font-size:12px;">${evalRes.gauge.label}</strong>
+                  <span style="font-size:12px; font-weight:700; color:${evalRes.gauge.color};">Weekly: ${evalRes.weekly_total_hours.toFixed(1)}h</span>
                 </div>
                 <div class="gauge-track">
                   <div class="gauge-fill" style="width:${evalRes.gauge.pct}%; background:${evalRes.gauge.color};"></div>
                 </div>
                 <div class="gauge-ticks">
-                  <span>0h</span>
-                  <span>Statutory Threshold (${evalRes.gauge.warnAt}h)</span>
-                  <span>Hard Cap (${evalRes.gauge.capAt}h)</span>
+                  <span>0</span>
+                  <span>Threshold (${evalRes.gauge.warnAt})</span>
+                  <span>Hard Cap (${evalRes.gauge.capAt})</span>
                 </div>
               </div>
             </div>
 
             <!-- Glass-Box Compliance Verdict Banner -->
             <div class="guard-banner ${verdictClass}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-                <div class="guard-title">${verdictLabel}</div>
-                <button class="btn sm" id="toggleGlassBtn">${state.glassBoxOpen ? 'Hide' : 'Why?'} View Legal & Policy Chain</button>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="guard-title">
+                  <span>${verdictLabel}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span class="pill slate">⚙ Deterministic Rule</span>
+                  <span class="pill indigo">✦ Alfie Explanation</span>
+                  <button class="btn sm" id="toggleGlassBtn">${state.glassBoxOpen ? 'Hide Legal & Policy Chain' : 'Why? View Legal & Policy Chain'}</button>
+                </div>
               </div>
               <div class="guard-desc">
                 ${evalRes.violations.length > 0
                   ? `<strong>${evalRes.violations[0].title}:</strong> ${evalRes.violations[0].detail}`
-                  : `All ${evalRes.weekly_total_hours.toFixed(1)} hours comply with <strong>${emp.statute}</strong> and your employment contract. Submitting now routes straight to Manager approval with <strong>zero Local HR manual touches</strong>.`
+                  : `All entries comply with <strong>${emp.statute}</strong> and your Tier-4 contract. Submitting now routes straight to Manager approval with <strong>zero Local HR manual touches</strong>.`
                 }
               </div>
 
@@ -1258,58 +1278,58 @@
               </div>
 
               <!-- Action Row -->
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:4px;">
+              <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:2px;">
                 ${evalRes.verdict === 'PASS' ? `
                   <button class="btn success" id="submitCleanBtn">✓ Submit Timesheet (Tier-0 Auto-Verified)</button>
                 ` : evalRes.verdict === 'SOFT_WARN' ? `
-                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; cursor:pointer;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer;">
                     <input type="checkbox" id="softAckBox" ${state.softAck ? 'checked' : ''} /> I confirm these hours are accurate
                   </label>
-                  <button class="btn primary" id="submitWarnBtn" ${state.softAck ? '' : 'disabled'}>Acknowledge & Submit to Manager</button>
+                  <button class="btn primary" id="submitWarnBtn" ${state.softAck ? '' : 'disabled'}>Acknowledge &amp; Submit to Manager</button>
                   <button class="btn" id="autoFixBtn">Auto-Adjust to Standard Cap</button>
                 ` : `
                   <button class="btn" id="autoFixBtn">↺ Auto-Adjust to Compliant Cap</button>
-                  <button class="btn danger" id="escalateBtn">Request Special Exception (Routes to Manager + Local HR)</button>
+                  <button class="btn danger" id="escalateBtn">Request Special Exception → Manager + Local HR</button>
                   <button class="btn sm" id="askSpecialistBtn" style="margin-left:auto;">💬 Ask a Local Specialist</button>
                 `}
               </div>
             </div>
           </div>
 
-          <!-- Right: Live Payroll Impact Preview -->
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <!-- Right (or stacked 2-col row at <=1440px when Alfie is open): Payroll Preview & Routing -->
+          <div class="side-stack">
             <div class="card">
-              <div class="card-header" style="margin-bottom:10px;">
+              <div class="card-header" style="margin-bottom:8px;">
                 <div class="card-title">Live Payroll Impact Preview</div>
                 <span class="pill blue">${emp.currency}</span>
               </div>
-              <p style="font-size:12px; color:var(--subtle); margin-bottom:10px;">Zero-surprise pay calculation computed deterministically before submit:</p>
+              <p style="font-size:11.5px; color:var(--subtle); margin-bottom:8px;">Deterministic calculation previewed before submit:</p>
               <div>
                 ${evalRes.payroll_preview.lines.map(l => `
                   <div class="pay-row">
                     <span style="color:var(--muted);">${l.label}</span>
-                    <span style="font-variant-numeric:tabular-nums; font-weight:600;">${formatMoney(l.amount, emp)}</span>
+                    <span style="font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap;">${formatMoney(l.amount, emp)}</span>
                   </div>
                 `).join('')}
                 <div class="pay-row">
                   <span>Estimated Weekly Gross</span>
-                  <span style="color:var(--brand); font-variant-numeric:tabular-nums;">${formatMoney(evalRes.payroll_preview.estimated_gross, emp)}</span>
+                  <span style="color:var(--brand); font-variant-numeric:tabular-nums; white-space:nowrap;">${formatMoney(evalRes.payroll_preview.estimated_gross, emp)}</span>
                 </div>
               </div>
-              <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:11.5px; color:var(--subtle);">
-                <strong>Payroll Handoff Target:</strong> Pebl Dec 2026 Cycle · Idempotent Delta Lock
+              <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:11px; color:var(--subtle);">
+                <strong>Payroll Rail:</strong> Pebl Owned Entity · Idempotent Delta Lock
               </div>
             </div>
 
             <div class="card" style="background:var(--surface-2);">
               <div class="card-title" style="font-size:13.5px; margin-bottom:8px;">Routing Outcome Prediction</div>
-              <div style="font-size:12.5px; color:var(--muted); line-height:1.5;">
-                <strong>Assigned Routing Tier:</strong> <span class="pill ${verdictClass}" style="margin-left:4px;">${evalRes.routing_tier}</span><br/><br/>
+              <div style="margin-bottom:8px;"><span class="pill ${verdictClass}">${evalRes.routing_tier}</span></div>
+              <div style="font-size:12px; color:var(--muted); line-height:1.5;">
                 ${evalRes.verdict === 'PASS'
-                  ? '• <strong>Local HR Touches:</strong> 0 (Auto-cleared)<br/>• <strong>Expected Approval Time:</strong> &lt;6 hours<br/>• <strong>Compliance Risk:</strong> 0.00% (Verified)'
+                  ? '• <strong>Local HR Touches:</strong> 0 (Auto-cleared)<br/>• <strong>Expected Approval:</strong> &lt;6 hours<br/>• <strong>Compliance Risk:</strong> 0.00% (Verified)'
                   : evalRes.verdict === 'SOFT_WARN'
-                  ? '• <strong>Local HR Touches:</strong> 0 (Self-corrected / Manager notified)<br/>• <strong>Expected Approval Time:</strong> &lt;12 hours<br/>• <strong>Audit Receipt:</strong> Logged with employee ack'
-                  : '• <strong>Local HR Touches:</strong> 1 (Pre-assembled Evidence Dossier)<br/>• <strong>Why Escalated:</strong> Legal employer sign-off mandatory<br/>• <strong>Specialist Time:</strong> ~3 min (vs. 45 min manual)'
+                  ? '• <strong>Local HR Touches:</strong> 0 (Self-fixed / Manager ack)<br/>• <strong>Expected Approval:</strong> &lt;12 hours<br/>• <strong>Audit Receipt:</strong> Signed employee ack'
+                  : '• <strong>Local HR Touches:</strong> 1 (Pre-assembled Dossier)<br/>• <strong>Why Escalated:</strong> Legal employer sign-off required<br/>• <strong>HR Handle Time:</strong> ~3.5m (vs 45m manual)'
                 }
               </div>
             </div>
@@ -1320,66 +1340,45 @@
 
     function bindEmployeeTimeEvents() {
       document.querySelectorAll('#empSelector .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.empKey = btn.dataset.emp;
-          state.softAck = false;
-          renderAll();
-        });
+        btn.addEventListener('click', () => { state.empKey = btn.dataset.emp; state.softAck = false; renderAll(); });
       });
-
       document.querySelectorAll('#presetRow button').forEach(btn => {
         btn.addEventListener('click', () => {
           const preset = EMPLOYEES[state.empKey].presets[Number(btn.dataset.preset)];
           state.hoursByEmp[state.empKey] = [...preset.hours];
           state.usMealMissed = Boolean(preset.missedMeal);
+          state.frForfaitJours = false;
           state.softAck = false;
           renderAll();
         });
       });
-
+      document.getElementById('friHolidayToggle')?.addEventListener('change', (e) => { state.friHoliday = e.target.checked; renderAll(); });
+      document.getElementById('frForfaitToggle')?.addEventListener('change', (e) => { state.frForfaitJours = e.target.checked; renderAll(); });
+      document.getElementById('frRestToggle')?.addEventListener('change', (e) => { state.frRestAttested = e.target.checked; renderAll(); });
       document.querySelectorAll('.step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const day = Number(btn.dataset.day);
-          const delta = Number(btn.dataset.delta);
-          const next = Math.max(0, Math.min(16, +(state.hoursByEmp[state.empKey][day] + delta).toFixed(1)));
-          state.hoursByEmp[state.empKey][day] = next;
+          const day = Number(btn.dataset.day), delta = Number(btn.dataset.delta);
+          state.hoursByEmp[state.empKey][day] = Math.max(0, Math.min(16, +(state.hoursByEmp[state.empKey][day] + delta).toFixed(1)));
           state.softAck = false;
           renderAll();
         });
       });
-
-      const mealToggle = document.getElementById('usMealToggle');
-      if (mealToggle) {
-        mealToggle.addEventListener('change', (e) => {
-          state.usMealMissed = e.target.checked;
-          renderAll();
-        });
-      }
-
-      document.getElementById('toggleGlassBtn')?.addEventListener('click', () => {
-        state.glassBoxOpen = !state.glassBoxOpen;
-        renderAll();
-      });
-
-      document.getElementById('softAckBox')?.addEventListener('change', (e) => {
-        state.softAck = e.target.checked;
-        renderAll();
-      });
-
+      document.getElementById('usMealToggle')?.addEventListener('change', (e) => { state.usMealMissed = e.target.checked; renderAll(); });
+      document.getElementById('toggleGlassBtn')?.addEventListener('click', () => { state.glassBoxOpen = !state.glassBoxOpen; renderAll(); });
+      document.getElementById('softAckBox')?.addEventListener('change', (e) => { state.softAck = e.target.checked; renderAll(); });
       document.getElementById('autoFixBtn')?.addEventListener('click', () => {
-        state.hoursByEmp[state.empKey] = [...EMPLOYEES[state.empKey].presets[0].hours];
-        state.usMealMissed = false;
+        if (state.empKey === 'fr' && state.frForfaitJours) { state.frRestAttested = true; }
+        else { state.hoursByEmp[state.empKey] = [...EMPLOYEES[state.empKey].presets[0].hours]; state.usMealMissed = false; }
         state.softAck = false;
-        showToast('✓ Alfie adjusted hours to the compliant statutory cap.');
+        showToast('✓ Alfie adjusted entry to satisfy the compliant statutory rule.');
         renderAll();
       });
-
       document.getElementById('submitCleanBtn')?.addEventListener('click', () => submitCurrentTimesheet('TIER_0', 'PENDING_ADMIN'));
       document.getElementById('submitWarnBtn')?.addEventListener('click', () => submitCurrentTimesheet('TIER_1', 'PENDING_ADMIN'));
       document.getElementById('escalateBtn')?.addEventListener('click', () => submitCurrentTimesheet('TIER_2', 'PENDING_HR'));
       document.getElementById('askSpecialistBtn')?.addEventListener('click', () => {
         state.alfieOpen = true;
-        pushAlfieReply('I\'ve pre-packaged your current timesheet snapshot and statutory citation for a Pebl Local HR Specialist—you won\'t have to repeat anything. Would you like me to open a Tier-2 review?', EMPLOYEES[state.empKey].rulePack);
+        pushAlfieReply('I\'ve packaged your timesheet snapshot, statutory citation, and payroll preview for a Pebl Local HR Specialist so you never repeat yourself.', EMPLOYEES[state.empKey].rulePack);
         renderAll();
       });
     }
@@ -1387,48 +1386,59 @@
     function submitCurrentTimesheet(tier, status) {
       const emp = EMPLOYEES[state.empKey];
       const evalRes = evaluateTimesheet(state.empKey);
-      const id = `sub_${state.empKey}_${Date.now().toString().slice(-4)}`;
       state.queue.unshift({
-        id,
-        module: 'TIME',
-        employee: emp.name,
-        flag: emp.flag,
-        country: emp.country,
-        title: `Weekly Timesheet (Dec 14 – Dec 18) · ${evalRes.weekly_total_hours.toFixed(1)}h`,
-        tier,
-        verdict: evalRes.verdict,
-        status,
-        rulePack: emp.rulePack,
+        id: `sub_${state.empKey}_${Date.now().toString().slice(-4)}`,
+        module: 'TIME', employee: emp.name, flag: emp.flag, country: emp.country,
+        title: `Weekly Timesheet (Dec 14 – Dec 18) · ${evalRes.weekly_total_hours.toFixed(1)}h${state.friHoliday ? ' (incl. Holiday)' : ''}`,
+        tier, verdict: evalRes.verdict, status, rulePack: emp.rulePack,
         summary: evalRes.violations.length > 0
           ? `${evalRes.violations[0].title}. ${evalRes.violations[0].detail}`
           : `All ${evalRes.weekly_total_hours.toFixed(1)}h verified compliant under ${emp.statute}.`,
         payrollDelta: formatMoney(evalRes.payroll_preview.estimated_gross, emp),
         hrTouches: status === 'PENDING_HR' ? 1 : 0,
         filingTask: state.empKey === 'jp'
-          ? 'Log Japan Art. 36 Special Clause usage (Month 3 of 6 YTD) & attach Client Admin co-signature.'
+          ? 'Log Japan Art. 36 Special Clause usage (Month 3 of 6 YTD; 2–6mo avg safely <80h) & attach Client Admin co-signature.'
           : `Verify statutory exception documentation under ${emp.rulePack} before payroll lock.`,
-        auditHash: evalRes.audit_receipt_hash,
-        isNew: true
+        auditHash: evalRes.audit_receipt_hash, isNew: true
       });
       if (status === 'PENDING_ADMIN') {
         state.hrAutoClearedCount++;
-        showToast(`✓ Submitted! Routed straight to Client Admin (0 Local HR touches). Switch to "Client Admin" above to approve.`);
+        showToast('✓ Submitted! Routed straight to Client Admin (0 Local HR touches). Click "Client Admin" above to approve.');
       } else {
-        showToast(`⚡ Escalated! Evidence Dossier created in Pebl Local HR Cockpit. Switch to "Pebl Local HR" above to inspect.`);
+        showToast('⚡ Escalated! Evidence Dossier created in Pebl Local HR Cockpit. Click "Pebl Local HR" above to inspect.');
       }
       renderAll();
     }
 
     // -------------------------------------------------------------------------
-    // VIEW 2: EMPLOYEE — STATUTORY LOA CONCIERGE
+    // VIEW 2: EMPLOYEE — STATUTORY LOA & PTO ROLLOVER GUARD
     // -------------------------------------------------------------------------
     function renderEmployeeLoaView() {
       const s = LOA_SCENARIOS[state.loaKey];
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Alfie Statutory Leave of Absence (LOA) Concierge</h1>
-            <p class="page-sub">Conversational intake for rare life events → deterministic statutory timeline, split-payer payroll plan & GDPR-safe document verification.</p>
+            <h1 class="page-title">Statutory LOA &amp; PTO Rollover Concierge</h1>
+            <p class="page-sub">Extends Pebl's Nov 2026 Leave Forecasting from passive balances into compliant statutory execution, split-payer payroll &amp; rollover notices.</p>
+          </div>
+        </div>
+
+        <!-- Proactive PTO Rollover Guard Card (Connecting directly to Nov 2026 Leave Forecasting!) -->
+        <div class="card" style="background:${state.ptoNoticeSent ? 'var(--emerald-soft)' : 'var(--amber-soft)'}; border-color:${state.ptoNoticeSent ? 'var(--emerald-border)' : 'var(--amber-border)'}; padding:13px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span class="pill ${state.ptoNoticeSent ? 'pass' : 'warn'}">${state.ptoNoticeSent ? '✓ Statutory Notice Logged' : '⚠ Accrued PTO Rollover Risk (Germany BUrlG §7)'}</span>
+                <span style="font-size:11.5px; color:var(--subtle); font-weight:600;">Extends Nov 2026 Leave Forecasting</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--ink); margin-top:5px;">
+                ${state.ptoNoticeSent
+                  ? '✓ Formal written <em>Mitwirkungsobliegenheit</em> notice sent via Alfie &amp; archived in audit log (sha256:de7b992a). Unused 6 statutory days now legally compliant through Dec 31.'
+                  : '<strong>Hannah Weber (Berlin)</strong> has <strong>6 unused statutory PTO days</strong> expiring Dec 31. Under German Federal Labor Court (BAG) rules, statutory PTO <strong>cannot legally forfeit</strong> unless Pebl sends formal written notice (<em>Mitwirkungsobliegenheit</em>) inviting the employee to take leave.'
+                }
+              </div>
+            </div>
+            ${!state.ptoNoticeSent ? `<button class="btn primary sm" id="sendPtoNoticeBtn">Send Compliant Rollover Notice via Alfie</button>` : ''}
           </div>
         </div>
 
@@ -1438,14 +1448,14 @@
           `).join('')}
         </div>
 
-        <div class="card" style="background:linear-gradient(135deg,#EFF6FF,#EEF2FF); border-color:#BFDBFE;">
-          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:#1D4ED8; letter-spacing:0.05em;">Natural-Language Employee Intake (Alfie Layer 1 → Deterministic Policy Graph Layer 2)</div>
-          <div style="font-size:16px; font-weight:700; color:#0F172A; margin-top:6px;">${s.prompt}</div>
-          <div style="font-size:12.5px; color:#334155; margin-top:5px;">Employee: <strong>${s.employee}</strong> · Rule Pack: <code>${s.rulePack}</code> · Citation: ${s.statute}</div>
+        <div class="card" style="background:linear-gradient(135deg,#EFF6FF,#EEF2FF); border-color:#BFDBFE; padding:14px 16px;">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#1D4ED8; letter-spacing:0.05em;">✦ Alfie Conversational Intake → ⚙ Deterministic Policy Graph</div>
+          <div style="font-size:15px; font-weight:700; color:#0F172A; margin-top:5px;">${s.prompt}</div>
+          <div style="font-size:12px; color:#334155; margin-top:4px;">Employee: <strong>${s.employee}</strong> · Rule Pack: <code>${s.rulePack}</code> · ${s.statute}</div>
         </div>
 
         <div class="split-2">
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
             <div class="card">
               <div class="card-header">
                 <div class="card-title">1. Deterministic Statutory Timeline</div>
@@ -1454,15 +1464,15 @@
               <div class="timeline-row">
                 ${s.timeline.map((t, idx) => `
                   <div class="tl-box" style="${idx === 1 ? 'border-color:#2563EB; background:#EFF6FF;' : ''}">
-                    <div style="font-size:11px; font-weight:800; color:var(--brand); text-transform:uppercase;">Phase ${idx + 1}</div>
-                    <div style="font-size:13px; font-weight:700; margin-top:3px;">${t.title}</div>
-                    <div style="font-size:12px; font-weight:700; color:var(--ink); margin-top:4px;">${t.dates}</div>
-                    <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">${t.note}</div>
+                    <div style="font-size:10.5px; font-weight:800; color:var(--brand); text-transform:uppercase;">Phase ${idx + 1}</div>
+                    <div style="font-size:12.5px; font-weight:700; margin-top:2px;">${t.title}</div>
+                    <div style="font-size:11.5px; font-weight:700; color:var(--ink); margin-top:3px;">${t.dates}</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:3px;">${t.note}</div>
                   </div>
                 `).join('')}
               </div>
-              <div style="margin-top:14px; padding:10px 12px; border-radius:9px; background:var(--emerald-soft); border:1px solid var(--emerald-border); font-size:12.5px; color:#065F46;">
-                <strong>PTO Accrual & Rollover Impact:</strong> ${s.ptoRule}
+              <div style="margin-top:12px; padding:9px 11px; border-radius:9px; background:var(--emerald-soft); border:1px solid var(--emerald-border); font-size:12px; color:#065F46;">
+                <strong>PTO Accrual Impact:</strong> ${s.ptoRule}
               </div>
             </div>
 
@@ -1472,37 +1482,41 @@
                 <span class="pill pass">100% Statutory Compliant</span>
               </div>
               <div class="split-bar">
-                <div class="split-seg" style="width:${s.employerPct}%; background:#2563EB;">${s.employerLabel}</div>
-                <div class="split-seg" style="width:${s.statePct}%; background:#059669;">${s.stateLabel}</div>
+                <div class="split-seg" style="width:${s.employerPct}%; background:#2563EB;">Employer ${s.employerPct}%</div>
+                <div class="split-seg" style="width:${s.statePct}%; background:#059669;">${s.statePct}%</div>
               </div>
-              <p style="font-size:12.5px; color:var(--muted); margin-top:8px;">Pebl automatically splits payroll deductions and employer top-up codes so neither the employee nor the client faces surprise adjustments.</p>
+              <div class="split-legend">
+                <span><span class="legend-dot" style="background:#2563EB;"></span><strong>${s.employerLabel}</strong></span>
+                <span><span class="legend-dot" style="background:#059669;"></span><strong>${s.stateLabel}</strong></span>
+              </div>
+              <p style="font-size:12px; color:var(--muted); margin-top:8px;">Pebl automatically splits payroll deductions and employer top-up earning codes so neither employee nor client gets surprise retroactive adjustments.</p>
             </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="side-stack">
             <div class="card">
               <div class="card-header">
                 <div class="card-title">3. Mandatory Document Verification</div>
                 <span class="pill ${state.loaDocUploaded ? 'pass' : 'warn'}">${state.loaDocUploaded ? '✓ Verified' : 'Doc Required'}</span>
               </div>
-              <div style="border:1.5px dashed ${state.loaDocUploaded ? '#10B981' : '#CBD5E1'}; border-radius:10px; padding:14px; background:${state.loaDocUploaded ? '#ECFDF5' : 'var(--surface-2)'};">
-                <div style="font-weight:700; font-size:13px;">${s.docName}</div>
-                <p style="font-size:12px; color:var(--muted); margin-top:5px;">
+              <div style="border:1.5px dashed ${state.loaDocUploaded ? '#10B981' : '#CBD5E1'}; border-radius:10px; padding:12px; background:${state.loaDocUploaded ? '#ECFDF5' : 'var(--surface-2)'};">
+                <div style="font-weight:700; font-size:12.5px;">${s.docName}</div>
+                <p style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
                   ${state.loaDocUploaded
-                    ? '✓ Alfie completeness check passed: official issuer signature, dates & jurisdiction match statutory rules. Medical diagnosis automatically stripped for Client Admin view.'
-                    : 'Upload medical/birth certificate. Alfie checks date alignment & completeness immediately so Local HR never has to chase missing pages.'
+                    ? '✓ Alfie completeness check passed (F1 ≥98.5% eval gate): issuer signature &amp; dates verified. Medical diagnosis stripped for Client Admin.'
+                    : 'Upload certificate so Alfie verifies dates &amp; legibility upfront—eliminating Local HR doc-chasing.'
                   }
                 </p>
-                <div style="margin-top:10px;">
+                <div style="margin-top:9px;">
                   <button class="btn ${state.loaDocUploaded ? 'sm' : 'primary sm'}" id="uploadLoaDocBtn">
                     ${state.loaDocUploaded ? '✓ Document Verified (Re-upload)' : '↑ Simulate Certificate Upload'}
                   </button>
                 </div>
               </div>
-              <div style="margin-top:12px; padding:10px; border-radius:8px; background:#F8FAFC; border:1px solid var(--border); font-size:12px; color:var(--muted);">
+              <div style="margin-top:10px; padding:9px; border-radius:8px; background:#F8FAFC; border:1px solid var(--border); font-size:11.5px; color:var(--muted);">
                 🔒 <strong>GDPR Art. 9 Privacy Guard:</strong> ${s.privacyNote}
               </div>
-              <div style="margin-top:14px; display:flex; gap:8px;">
+              <div style="margin-top:12px;">
                 <button class="btn success" id="submitLoaBtn" style="width:100%; justify-content:center;" ${state.loaDocUploaded ? '' : 'disabled'}>
                   ${state.loaSubmitted ? '✓ Leave Plan Routed to Local HR Cockpit' : 'Submit Leave Plan & Assemble HR Dossier'}
                 </button>
@@ -1514,41 +1528,30 @@
     }
 
     function bindEmployeeLoaEvents() {
-      document.querySelectorAll('#loaSelector .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.loaKey = btn.dataset.loa;
-          state.loaDocUploaded = false;
-          state.loaSubmitted = false;
-          renderAll();
-        });
+      document.getElementById('sendPtoNoticeBtn')?.addEventListener('click', () => {
+        state.ptoNoticeSent = true;
+        showToast('✓ Compliant German BUrlG §7(3) rollover notice sent via Alfie & logged in audit trail.');
+        renderAll();
       });
-
+      document.querySelectorAll('#loaSelector .chip').forEach(btn => {
+        btn.addEventListener('click', () => { state.loaKey = btn.dataset.loa; state.loaDocUploaded = false; state.loaSubmitted = false; renderAll(); });
+      });
       document.getElementById('uploadLoaDocBtn')?.addEventListener('click', () => {
         state.loaDocUploaded = true;
         showToast('✓ Certificate verified! Dates extracted & medical details redacted under GDPR Art. 9.');
         renderAll();
       });
-
       document.getElementById('submitLoaBtn')?.addEventListener('click', () => {
         const s = LOA_SCENARIOS[state.loaKey];
         state.loaSubmitted = true;
         state.queue.unshift({
           id: `loa_${state.loaKey}_${Date.now().toString().slice(-4)}`,
-          module: 'LOA',
-          employee: s.employee,
-          flag: s.label.split(' ')[0],
-          country: s.country,
-          title: `Statutory Leave Plan: ${s.label.slice(3)}`,
-          tier: 'TIER_2',
-          verdict: 'ESCALATE_HR',
-          status: 'PENDING_HR',
+          module: 'LOA', employee: s.employee, flag: s.label.split(' ')[0], country: s.country,
+          title: `Statutory Leave Plan: ${s.label.slice(3)}`, tier: 'TIER_2', verdict: 'ESCALATE_HR', status: 'PENDING_HR',
           rulePack: s.rulePack,
           summary: `${s.employerLabel} + ${s.stateLabel}. ${s.docName} pre-verified by Alfie (GDPR Art. 9 redacted for Client Admin).`,
-          payrollDelta: `Split-Payer Schedule (${s.employerPct}% Employer / ${s.statePct}% State)`,
-          hrTouches: 1,
-          filingTask: s.filingTask,
-          auditHash: 'sha256:' + simpleHash(s.rulePack + Date.now()),
-          isNew: true
+          payrollDelta: `Split-Payer (${s.employerPct}% Employer / ${s.statePct}% State)`, hrTouches: 1,
+          filingTask: s.filingTask, auditHash: 'sha256:' + simpleHash(s.rulePack + Date.now()), isNew: true
         });
         showToast('✓ Leave Plan submitted! Pre-assembled Evidence Dossier sent to Pebl Local HR Cockpit.');
         renderAll();
@@ -1562,36 +1565,35 @@
       return `
         <div class="page-header">
           <div>
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
               <span class="pill blue">PHASE 2 EXTENSION · WEEKS 13–22</span>
-              <span class="pill pass">Reuses Identical Compliance Gate & Audit Rail</span>
+              <span class="pill pass">Reuses Identical Compliance Gate &amp; Audit Rail</span>
             </div>
-            <h1 class="page-title">Expense Tax & VAT Compliance Guard</h1>
-            <p class="page-sub">Multi-currency receipt OCR + deterministic VAT/GST, meal-cap & statutory mileage validation—built on the exact Policy Graph shipped in Phase 1.</p>
+            <h1 class="page-title">Expense Tax &amp; VAT Compliance Guard</h1>
+            <p class="page-sub">Multi-currency receipt OCR + deterministic VAT/GST, meal-cap &amp; statutory mileage validation—built on the exact Policy Graph shipped in Phase 1.</p>
           </div>
         </div>
-
         <div>
           ${state.expenses.map(ex => `
             <div class="queue-item" style="${!ex.fixed ? 'border-color:#FECACA; background:#FEF2F2;' : ''}">
               <div class="queue-top">
                 <div>
-                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <span style="font-size:15px; font-weight:800;">${ex.title}</span>
+                  <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                    <span style="font-size:14.5px; font-weight:800;">${ex.title}</span>
                     <span class="pill slate">${ex.country}</span>
                     <span class="pill ${ex.fixed ? 'pass' : 'block'}">${ex.fixed ? '✓ PASS · Tier 0 Auto-Cleared' : '⛔ HARD_BLOCK · Tax Risk'}</span>
                   </div>
-                  <div style="font-size:12px; color:var(--subtle); margin-top:3px;">${ex.employee} · ${ex.category} · Rule Pack <code>${ex.rulePack}</code> · ${ex.statute}</div>
+                  <div style="font-size:11.5px; color:var(--subtle); margin-top:3px;">${ex.employee} · ${ex.category} · Rule Pack <code>${ex.rulePack}</code> · ${ex.statute}</div>
                 </div>
-                <div style="font-size:18px; font-weight:800; font-variant-numeric:tabular-nums;">${ex.amount}</div>
+                <div style="font-size:17px; font-weight:800; font-variant-numeric:tabular-nums;">${ex.amount}</div>
               </div>
-              <div style="font-size:13px; line-height:1.5; color:${ex.fixed ? '#065F46' : '#991B1B'};">
+              <div style="font-size:12.5px; line-height:1.5; color:${ex.fixed ? '#065F46' : '#991B1B'};">
                 ${ex.fixed ? ex.fixedNote : ex.issue}
               </div>
               ${!ex.fixed ? `
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button class="btn primary sm" data-fix-exp="${ex.id}">↑ Upload Compliant VAT Invoice (Inline Self-Fix)</button>
-                  <button class="btn sm" data-tax-exp="${ex.id}">Reclassify as Taxable Benefit & Route to Payroll</button>
+                  <button class="btn sm" data-tax-exp="${ex.id}">Reclassify as Taxable Benefit &amp; Route to Payroll</button>
                 </div>
               ` : ''}
             </div>
@@ -1604,25 +1606,13 @@
       document.querySelectorAll('[data-fix-exp]').forEach(btn => {
         btn.addEventListener('click', () => {
           const ex = state.expenses.find(e => e.id === btn.dataset.fixExp);
-          if (ex) {
-            ex.fixed = true;
-            ex.verdict = 'PASS';
-            state.hrAutoClearedCount++;
-            showToast('✓ VAT ID & attendees verified via OCR! Flipped from HARD_BLOCK → Tier 0 Auto-Cleared.');
-            renderAll();
-          }
+          if (ex) { ex.fixed = true; ex.verdict = 'PASS'; state.hrAutoClearedCount++; showToast('✓ VAT ID & attendees verified via OCR! Flipped from HARD_BLOCK → Tier 0 Auto-Cleared.'); renderAll(); }
         });
       });
       document.querySelectorAll('[data-tax-exp]').forEach(btn => {
         btn.addEventListener('click', () => {
           const ex = state.expenses.find(e => e.id === btn.dataset.taxExp);
-          if (ex) {
-            ex.fixed = true;
-            ex.verdict = 'PASS';
-            ex.fixedNote = 'Reclassified as taxable employee benefit per §4 EStG — payroll withholding auto-mapped. Zero tax audit exposure!';
-            showToast('✓ Reclassified as taxable benefit with automatic German payroll withholding.');
-            renderAll();
-          }
+          if (ex) { ex.fixed = true; ex.verdict = 'PASS'; ex.fixedNote = 'Reclassified as taxable employee benefit per §4 EStG — payroll withholding auto-mapped. Zero tax audit exposure!'; showToast('✓ Reclassified as taxable benefit with automatic German payroll withholding.'); renderAll(); }
         });
       });
     }
@@ -1646,27 +1636,17 @@
           </button>
         </div>
 
+        <!-- Payroll Cutoff SLA Banner -->
+        <div class="card" style="background:var(--brand-soft); border-color:#BFDBFE; padding:11px 15px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:#1E3A8A;">
+          <div><strong>⏱ Dec Payroll Cutoff SLA Active (T-48h):</strong> Unacted items auto-escalate to Backup Admin (M. Torres) at T-24h. At cutoff, verified base pay locks on time; unapproved OT carries cleanly to Jan cycle as retro-delta.</div>
+          <span class="pill blue">Base Pay Protected</span>
+        </div>
+
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-lbl">Ready for 1-Click Approve</div>
-            <div class="kpi-val" style="color:var(--emerald);">${pendingTier0.length}</div>
-            <div class="kpi-sub">Tier-0 Compliance Verified</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">In Pebl Local HR Review</div>
-            <div class="kpi-val" style="color:var(--amber);">${pendingExceptions.length}</div>
-            <div class="kpi-sub">Tier-2 Statutory Exceptions</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Payroll-Ready This Cycle</div>
-            <div class="kpi-val" style="color:var(--brand);">${approved.length + 14}</div>
-            <div class="kpi-sub">Idempotent lock verified</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Compliance Breaches</div>
-            <div class="kpi-val" style="color:var(--emerald);">0</div>
-            <div class="kpi-sub">Protected across 8 countries</div>
-          </div>
+          <div class="kpi-card"><div class="kpi-lbl">Ready for 1-Click Approve</div><div class="kpi-val" style="color:var(--emerald);">${pendingTier0.length}</div><div class="kpi-sub">Tier-0 Compliance Verified</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">In Pebl Local HR Review</div><div class="kpi-val" style="color:var(--amber);">${pendingExceptions.length}</div><div class="kpi-sub">Tier-2 Statutory Exceptions</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Payroll-Ready This Cycle</div><div class="kpi-val" style="color:var(--brand);">${approved.length + 14}</div><div class="kpi-sub">Idempotent lock verified</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Compliance Breaches</div><div class="kpi-val" style="color:var(--emerald);">0</div><div class="kpi-sub">Protected across 8 countries</div></div>
         </div>
 
         <div class="card">
@@ -1680,16 +1660,16 @@
               <div class="queue-item ${item.isNew ? 'highlight' : ''}">
                 <div class="queue-top">
                   <div>
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                       <strong>${item.flag} ${item.employee}</strong>
                       <span class="pill pass">✓ Compliance Verified</span>
                       <span class="pill slate">${item.rulePack}</span>
                     </div>
-                    <div style="font-size:13px; color:var(--muted); margin-top:4px;">${item.title} — ${item.summary}</div>
+                    <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${item.title} — ${item.summary}</div>
                   </div>
                   <div style="text-align:right;">
-                    <div style="font-weight:800; font-size:14px;">${item.payrollDelta}</div>
-                    <button class="btn primary sm" data-approve-one="${item.id}" style="margin-top:6px;">Approve → Payroll</button>
+                    <div style="font-weight:800; font-size:13.5px;">${item.payrollDelta}</div>
+                    <button class="btn primary sm" data-approve-one="${item.id}" style="margin-top:5px;">Approve → Payroll</button>
                   </div>
                 </div>
               </div>
@@ -1707,15 +1687,15 @@
               <div class="queue-item">
                 <div class="queue-top">
                   <div>
-                    <div style="display:flex; align-items:center; gap:8px;">
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                       <strong>${item.flag} ${item.employee}</strong>
                       <span class="pill block">${item.verdict}</span>
                       <span class="pill slate">${item.module}</span>
                     </div>
                     <div style="font-size:13px; color:var(--ink); margin-top:4px;"><strong>${item.title}</strong></div>
-                    <div style="font-size:12.5px; color:var(--muted); margin-top:3px;">${item.summary}</div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:3px;">${item.summary}</div>
                   </div>
-                  <button class="btn sm" id="jumpHrFromAdmin">Inspect in Local HR View →</button>
+                  <button class="btn sm" data-jump-hr="1">Inspect in Local HR View →</button>
                 </div>
               </div>
             `).join('')}
@@ -1727,29 +1707,17 @@
     function bindAdminEvents() {
       document.getElementById('batchApproveBtn')?.addEventListener('click', () => {
         let count = 0;
-        state.queue.forEach(q => {
-          if (q.status === 'PENDING_ADMIN') { q.status = 'PAYROLL_READY'; q.isNew = false; count++; }
-        });
+        state.queue.forEach(q => { if (q.status === 'PENDING_ADMIN') { q.status = 'PAYROLL_READY'; q.isNew = false; count++; } });
         showToast(`✓ Batch approved ${count} verified submissions straight to Payroll (0 Local HR touches)!`);
         renderAll();
       });
-
       document.querySelectorAll('[data-approve-one]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = state.queue.find(q => q.id === btn.dataset.approveOne);
-          if (item) {
-            item.status = 'PAYROLL_READY';
-            item.isNew = false;
-            showToast(`✓ ${item.employee} approved & locked for payroll!`);
-            renderAll();
-          }
+          if (item) { item.status = 'PAYROLL_READY'; item.isNew = false; showToast(`✓ ${item.employee} approved & locked for payroll!`); renderAll(); }
         });
       });
-
-      document.getElementById('jumpHrFromAdmin')?.addEventListener('click', () => {
-        state.persona = 'hr';
-        renderAll();
-      });
+      document.querySelectorAll('[data-jump-hr]').forEach(btn => btn.addEventListener('click', () => { state.persona = 'hr'; renderAll(); }));
     }
 
     // -------------------------------------------------------------------------
@@ -1764,32 +1732,16 @@
         <div class="page-header">
           <div>
             <h1 class="page-title">Pebl Local HR Exception Cockpit (Tier-2 Only)</h1>
-            <p class="page-sub">Tier-0 routine volume is filtered out automatically. Every escalation arrives with a pre-assembled Evidence Dossier & payroll delta.</p>
+            <p class="page-sub">Owned-entity Tier-0 volume is auto-cleared. Every Tier-2 escalation arrives with a pre-assembled Evidence Dossier &amp; payroll delta.</p>
           </div>
           <span class="pill pass">Shadow Mode Validated · 99.8% Agreement</span>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-lbl">Compliant Straight-Through Rate</div>
-            <div class="kpi-val" style="color:var(--brand);">${cstrPct}%</div>
-            <div class="kpi-sub">Target: ≥70% (Tier-1 Markets)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Tier-0 Auto-Cleared (Zero Touch)</div>
-            <div class="kpi-val" style="color:var(--emerald);">${state.hrAutoClearedCount}</div>
-            <div class="kpi-sub">Hidden from HR queue</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Tier-2 Dossiers Open</div>
-            <div class="kpi-val" style="color:${pendingHr.length > 0 ? 'var(--red)' : 'var(--emerald)'};">${pendingHr.length}</div>
-            <div class="kpi-sub">Avg handle time: 3.5m (vs 45m)</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-lbl">Statutory Breaches</div>
-            <div class="kpi-val" style="color:var(--emerald);">0.00%</div>
-            <div class="kpi-sub">Hard launch guardrail</div>
-          </div>
+          <div class="kpi-card"><div class="kpi-lbl">Compliant Straight-Through Rate</div><div class="kpi-val" style="color:var(--brand);">${cstrPct}%</div><div class="kpi-sub">Target: ≥70% (Tier-1 Markets)</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Tier-0 Auto-Cleared (Zero Touch)</div><div class="kpi-val" style="color:var(--emerald);">${state.hrAutoClearedCount}</div><div class="kpi-sub">Hidden from HR queue</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Tier-2 Dossiers Open</div><div class="kpi-val" style="color:${pendingHr.length > 0 ? 'var(--red)' : 'var(--emerald)'};">${pendingHr.length}</div><div class="kpi-sub">Avg handle time: 3.5m (vs 45m)</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Statutory Breaches</div><div class="kpi-val" style="color:var(--emerald);">0.00%</div><div class="kpi-sub">Hard launch guardrail</div></div>
         </div>
 
         <div class="card">
@@ -1797,36 +1749,27 @@
             <div class="card-title">Pre-Assembled Evidence Dossiers Requiring Legal Employer Sign-Off</div>
             <span class="pill block">${pendingHr.length} Actionable</span>
           </div>
-
           ${pendingHr.length === 0
-            ? `<p style="color:var(--emerald); font-weight:600; font-size:13.5px;">✓ Inbox Zero! All Tier-2 statutory exceptions resolved and synced to payroll. Trigger an Art. 36 breach or submit an LOA in the <strong>Supported Employee</strong> view to see a live dossier land here.</p>`
+            ? `<p style="color:var(--emerald); font-weight:600; font-size:13px;">✓ Inbox Zero! All Tier-2 statutory exceptions resolved and synced to payroll. Trigger an Art. 36 breach or submit an LOA in the <strong>Supported Employee</strong> view to see a live dossier land here.</p>`
             : pendingHr.map(item => `
               <div class="queue-item ${item.isNew ? 'highlight' : ''}" style="border-left:4px solid var(--red);">
                 <div class="queue-top">
                   <div>
-                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                      <strong style="font-size:15px;">${item.flag} ${item.employee}</strong>
+                    <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                      <strong style="font-size:14.5px;">${item.flag} ${item.employee}</strong>
                       <span class="pill block">${item.module} · TIER 2</span>
                       <span class="pill slate">Rule Pack: ${item.rulePack}</span>
                     </div>
-                    <div style="font-size:13.5px; font-weight:700; margin-top:4px;">${item.title}</div>
+                    <div style="font-size:13px; font-weight:700; margin-top:4px;">${item.title}</div>
                   </div>
                   <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--subtle);">${item.auditHash}</div>
                 </div>
-
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; background:var(--surface-2); padding:11px; border-radius:9px; border:1px solid var(--border); font-size:12.5px;">
-                  <div>
-                    <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">Deterministic Rule Evaluation</div>
-                    <div style="color:var(--muted);">${item.summary}</div>
-                  </div>
-                  <div>
-                    <div style="font-weight:700; color:var(--ink); margin-bottom:3px;">Statutory Filing & Payroll Delta</div>
-                    <div style="color:var(--muted);"><strong>Payroll:</strong> ${item.payrollDelta}<br/><strong>Next Ops Step:</strong> ${item.filingTask}</div>
-                  </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; background:var(--surface-2); padding:10px; border-radius:9px; border:1px solid var(--border); font-size:12px;">
+                  <div><div style="font-weight:700; color:var(--ink); margin-bottom:2px;">⚙ Deterministic Rule Evaluation</div><div style="color:var(--muted);">${item.summary}</div></div>
+                  <div><div style="font-weight:700; color:var(--ink); margin-bottom:2px;">Statutory Filing &amp; Payroll Delta</div><div style="color:var(--muted);"><strong>Payroll:</strong> ${item.payrollDelta}<br/><strong>Next Ops Step:</strong> ${item.filingTask}</div></div>
                 </div>
-
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn success sm" data-hr-approve="${item.id}">✓ Sign Legal Employer Approval & Sync to Payroll</button>
+                  <button class="btn success sm" data-hr-approve="${item.id}">✓ Sign Legal Employer Approval &amp; Sync to Payroll</button>
                   <button class="btn sm" data-hr-info="${item.id}">Ask Employee for Clarification via Alfie</button>
                 </div>
               </div>
@@ -1836,9 +1779,9 @@
 
         ${resolvedHr.length > 0 ? `
           <div class="card" style="background:var(--surface-2);">
-            <div class="card-title" style="font-size:13.5px; margin-bottom:10px;">Recently Synced to Payroll (Immutable Audit Receipts)</div>
+            <div class="card-title" style="font-size:13px; margin-bottom:8px;">Recently Synced to Payroll (Immutable Audit Receipts)</div>
             ${resolvedHr.slice(0, 4).map(r => `
-              <div style="display:flex; justify-content:space-between; font-size:12.5px; padding:6px 0; border-bottom:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; padding:6px 0; border-bottom:1px solid var(--border);">
                 <span><strong>${r.flag} ${r.employee}</strong> · ${r.title}</span>
                 <span style="color:var(--emerald); font-weight:700;">LOCKED · <code>${r.auditHash}</code></span>
               </div>
@@ -1852,19 +1795,11 @@
       document.querySelectorAll('[data-hr-approve]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = state.queue.find(q => q.id === btn.dataset.hrApprove);
-          if (item) {
-            item.status = 'PAYROLL_READY';
-            item.isNew = false;
-            showToast(`✓ Legal Employer sign-off recorded! Signed payroll delta synced (${item.auditHash}).`);
-            renderAll();
-          }
+          if (item) { item.status = 'PAYROLL_READY'; item.isNew = false; showToast(`✓ Legal Employer sign-off recorded! Signed payroll delta synced (${item.auditHash}).`); renderAll(); }
         });
       });
-
       document.querySelectorAll('[data-hr-info]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          showToast('💬 Alfie sent a localized clarification prompt to the employee with full dossier context.');
-        });
+        btn.addEventListener('click', () => showToast('💬 Alfie sent a localized clarification prompt to the employee with full dossier context.'));
       });
     }
 
@@ -1883,62 +1818,55 @@
 
       const promptsEl = document.getElementById('alfiePrompts');
       const chips = state.module === 'time'
-        ? [
-            'Why did this rule trigger?',
-            'Explain LLM vs. deterministic math',
-            'What happens after payroll locks?'
-          ]
+        ? ['Why did this rule trigger?', 'Owned vs. Partner (ICP) entities?', 'Explain LLM eval verifier', 'What if Manager ignores cutoff?']
         : state.module === 'loa'
-        ? [
-            'How is GDPR medical privacy handled?',
-            'Does PTO keep accruing during LOA?'
-          ]
-        : [
-            'Why is Expense Management Phase 2?',
-            'Explain German VAT invoice rule'
-          ];
+        ? ['Why Germany BUrlG PTO notice?', 'How is GDPR Art. 9 handled?']
+        : ['Why is Expense Management Phase 2?', 'Explain German VAT invoice rule'];
 
       promptsEl.innerHTML = chips.map(c => `<button class="prompt-chip" data-q="${c}">${c}</button>`).join('');
-      promptsEl.querySelectorAll('.prompt-chip').forEach(btn => {
-        btn.addEventListener('click', () => handleAlfieQuestion(btn.dataset.q));
-      });
+      promptsEl.querySelectorAll('.prompt-chip').forEach(btn => btn.addEventListener('click', () => handleAlfieQuestion(btn.dataset.q)));
     }
 
-    function pushAlfieReply(text, cite) {
-      state.alfieMessages.push({ role: 'alfie', text, cite });
-    }
+    function pushAlfieReply(text, cite) { state.alfieMessages.push({ role: 'alfie', text, cite }); }
 
     function handleAlfieQuestion(q) {
       state.alfieMessages.push({ role: 'user', text: q });
       const lower = q.toLowerCase();
       const emp = EMPLOYEES[state.empKey];
 
-      if (lower.includes('llm') || lower.includes('deterministic')) {
+      if (lower.includes('llm') || lower.includes('eval') || lower.includes('verifier')) {
         pushAlfieReply(
-          'Alfie LLM NEVER calculates overtime pay, statutory caps, or tax splits. I only parse natural language / receipts and translate outputs into plain language. Every compliance gate runs inside our deterministic, versioned Policy Graph with 100% reproducible SHA-256 audit receipts.',
-          'Architecture Boundary · Layer 1 ↔ Layer 2'
+          'Alfie LLM NEVER calculates overtime pay, statutory caps, or tax splits. A runtime Explanation-to-Verdict Verifier checks every reply against PolicyGraphService JSON verbatim—falling back to a localized deterministic template on any drift.',
+          'Layer 1 AI Eval Guardrail · F1 ≥98.5%'
         );
-      } else if (lower.includes('lock') || lower.includes('retro')) {
+      } else if (lower.includes('partner') || lower.includes('icp') || lower.includes('owned')) {
         pushAlfieReply(
-          'Closed payroll periods are strictly immutable. If an approved edit arrives after cutoff, the Policy Graph evaluates old vs. new snapshots at the original effective_date and emits a signed retro_adjustment_delta into the next open payroll cycle.',
-          'Payroll State Machine · Idempotent Delta'
+          'In Pebl\'s 65 Owned Entities (Tier 1 & 2), the Policy Graph writes straight to Pebl Payroll. In our 120+ In-Country Partner (ICP) markets (Tier 3), Alfie performs guided intake & doc verification and emits a standardized ICP Handoff Packet—cutting partner email ping-pong by ~50%.',
+          'Entity-Aware Architecture · 65 Owned vs. 120+ ICP'
+        );
+      } else if (lower.includes('cutoff') || lower.includes('ignore') || lower.includes('sla')) {
+        pushAlfieReply(
+          'Our 3-Stage Payroll Cutoff Escalation Ladder protects employees: T-72h Slack/Email batch nudge → T-24h Backup Admin auto-escalation → Cutoff Lock pays verified standard base salary on time while deferring unapproved OT deltas cleanly to next cycle as retro-deltas.',
+          'Payroll Cutoff SLA · Zero Missed Base Pay'
+        );
+      } else if (lower.includes('burlg') || lower.includes('rollover') || lower.includes('pto')) {
+        pushAlfieReply(
+          'Under German Federal Labor Court rulings (BUrlG §7 Abs. 3), unused statutory vacation cannot legally expire on Dec 31 unless the employer proactively sends formal written notice (Mitwirkungsobliegenheit). Alfie automates & audit-logs this notice directly atop Nov 2026 Leave Forecasting.',
+          'DE-BURLG-2026.1 · Statutory PTO Rollover'
         );
       } else if (lower.includes('gdpr') || lower.includes('privacy')) {
         pushAlfieReply(
-          'Medical certificates are GDPR Art. 9 Special Category Data. Alfie extracts ONLY payroll-required dates and verification status—stripping medical diagnoses before Client Admins see the request. Only RBAC-authorized Local HR Specialists can view raw certificates.',
+          'Medical certificates are GDPR Art. 9 Special Category Data. Alfie extracts ONLY payroll-required dates and Fit status—stripping medical diagnoses before Client Admins view the leave. Only RBAC-authorized Local HR Specialists view raw certificates.',
           'GDPR Art. 9 · Minimum-Necessary Redaction'
         );
-      } else if (lower.includes('pto') || lower.includes('accru')) {
-        const s = LOA_SCENARIOS[state.loaKey];
-        pushAlfieReply(s.ptoRule, s.rulePack);
       } else if (lower.includes('phase 2') || lower.includes('expense')) {
         pushAlfieReply(
-          'We sequence Time & Statutory LOA first because overtime and statutory leave carry acute legal/criminal liability and block payroll cutoffs. Expenses plugs into the exact same Compliance Verdict API & Audit Trail in Phase 2 (Weeks 13–22) with zero re-architecture.',
-          'MVP Sequencing Strategy · Phase 1 → Phase 2'
+          'Time & Statutory LOA ship first because OT and statutory leave carry acute legal/criminal liability and block payroll cutoffs. Expenses plugs into the identical Compliance Verdict API & Audit Rail in Phase 2 (Weeks 13–22).',
+          'MVP Sequencing · Phase 1 → Phase 2'
         );
       } else if (lower.includes('vat')) {
         pushAlfieReply(
-          'Under German UStG §14 and §4 Abs. 5 EStG, hospitality receipts require the supplier VAT ID (USt-IdNr) and attendee list. Without them, Pebl must tax the reimbursement as employee wage income to protect the client from tax-audit penalties.',
+          'Under German UStG §14 and §4 Abs. 5 EStG, hospitality receipts require supplier VAT ID (USt-IdNr) and attendee list. Without them, Pebl must tax the reimbursement as employee wage income to prevent audit penalties.',
           'DE-ESTG-2026.1 · German Tax Compliance'
         );
       } else {
@@ -1946,7 +1874,7 @@
         pushAlfieReply(
           ev.violations.length > 0
             ? `For ${emp.name} (${emp.country}), ${ev.violations[0].title}. ${ev.violations[0].detail}`
-            : `${emp.name}'s current ${ev.weekly_total_hours.toFixed(1)}h timesheet passes all checks under ${emp.statute} (${emp.rulePack}), qualifying for Tier-0 straight-through approval with 0 Local HR touches.`,
+            : `${emp.name}'s current entry passes all checks under ${emp.statute} (${emp.rulePack}), qualifying for Tier-0 straight-through approval with 0 Local HR touches.`,
           `${emp.rulePack} · Audit ${ev.audit_receipt_hash}`
         );
       }
@@ -1959,22 +1887,23 @@
     function renderEngInspector() {
       const pre = document.getElementById('engJsonOutput');
       if (state.module === 'time') {
-        const payload = evaluateTimesheet(state.empKey);
-        const cleanPayload = {
-          request_id: payload.request_id,
-          employee_id: payload.employee_id,
-          jurisdiction: payload.jurisdiction,
-          rule_pack_version: payload.rule_pack_version,
-          effective_date: payload.effective_date,
-          verdict: payload.verdict,
-          routing_tier: payload.routing_tier,
-          llm_boundary: payload.llm_boundary,
-          inheritance_trace: payload.inheritance_trace,
-          violations: payload.violations.map(v => ({ code: v.code, severity: v.severity })),
-          payroll_preview: payload.payroll_preview,
-          audit_receipt_hash: payload.audit_receipt_hash
-        };
-        pre.textContent = JSON.stringify(cleanPayload, null, 2);
+        const p = evaluateTimesheet(state.empKey);
+        pre.textContent = JSON.stringify({
+          request_id: p.request_id,
+          employee_id: p.employee_id,
+          entity_type: p.entity_type,
+          jurisdiction: p.jurisdiction,
+          rule_pack_version: p.rule_pack_version,
+          effective_date: p.effective_date,
+          verdict: p.verdict,
+          routing_tier: p.routing_tier,
+          accumulators: p.accumulators,
+          llm_boundary: p.llm_boundary,
+          inheritance_trace: p.inheritance_trace,
+          violations: p.violations.map(v => ({ code: v.code, severity: v.severity })),
+          payroll_preview: p.payroll_preview,
+          audit_receipt_hash: p.audit_receipt_hash
+        }, null, 2);
       } else if (state.module === 'loa') {
         const s = LOA_SCENARIOS[state.loaKey];
         pre.textContent = JSON.stringify({
@@ -1982,6 +1911,7 @@
           country: s.country,
           rule_pack_version: s.rulePack,
           document_verified: state.loaDocUploaded,
+          pto_rollover_notice_sent: state.ptoNoticeSent,
           gdpr_art9_redaction: 'ENABLED_FOR_CLIENT_ADMIN',
           split_payer: { employer_pct: s.employerPct, social_security_pct: s.statePct },
           routing_tier: 'TIER_2_HR_ESCALATION',
@@ -1998,38 +1928,35 @@
     }
 
     // =========================================================================
-    // GLOBAL NAVIGATION BINDINGS
+    // GLOBAL NAVIGATION & 60-SEC WALKTHROUGH BINDINGS
     // =========================================================================
     document.querySelectorAll('#personaSwitcher .persona-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.persona = btn.dataset.persona;
-        renderAll();
-      });
+      btn.addEventListener('click', () => { state.persona = btn.dataset.persona; renderAll(); });
     });
-
     document.querySelectorAll('#moduleNav .nav-item').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.module = btn.dataset.mod;
-        state.persona = 'employee';
-        renderAll();
-      });
+      btn.addEventListener('click', () => { state.module = btn.dataset.mod; state.persona = 'employee'; renderAll(); });
     });
+    document.getElementById('toggleEngBtn').addEventListener('click', () => { state.engInspectorOpen = !state.engInspectorOpen; renderAll(); });
+    document.getElementById('closeEngBtn').addEventListener('click', () => { state.engInspectorOpen = false; renderAll(); });
+    document.getElementById('toggleAlfieBtn').addEventListener('click', () => { state.alfieOpen = !state.alfieOpen; renderAll(); });
+    document.getElementById('resetDemoBtn').addEventListener('click', () => { state = createInitialState(); showToast('↺ Demo reset to initial state.'); renderAll(); });
+    document.getElementById('dismissTourBtn').addEventListener('click', () => { state.tourVisible = false; renderAll(); });
 
-    document.getElementById('toggleEngBtn').addEventListener('click', () => {
-      state.engInspectorOpen = !state.engInspectorOpen;
+    document.getElementById('tourStep1').addEventListener('click', () => {
+      state.persona = 'employee'; state.module = 'time'; state.empKey = 'jp';
+      state.hoursByEmp.jp = [...EMPLOYEES.jp.presets[2].hours];
+      state.glassBoxOpen = true; state.engInspectorOpen = true;
+      showToast('Step 1: Japan Art. 36 (47h/45h) triggered + Rule Engine Inspector opened! Click "Request Special Exception" next.');
       renderAll();
     });
-    document.getElementById('closeEngBtn').addEventListener('click', () => {
-      state.engInspectorOpen = false;
+    document.getElementById('tourStep2').addEventListener('click', () => {
+      state.persona = 'admin';
+      showToast('Step 2: Client Admin view — click "Batch Approve All Verified" to clear Tier-0 items with 0 HR touches.');
       renderAll();
     });
-    document.getElementById('toggleAlfieBtn').addEventListener('click', () => {
-      state.alfieOpen = !state.alfieOpen;
-      renderAll();
-    });
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      state = createInitialState();
-      showToast('↺ Demo state reset to clean initial scenario.');
+    document.getElementById('tourStep3').addEventListener('click', () => {
+      state.persona = 'hr';
+      showToast('Step 3: Local HR Cockpit — inspect Tier-2 Evidence Dossier & click "Sign Legal Employer Approval".');
       renderAll();
     });
 
