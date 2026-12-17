@@ -5,7 +5,9 @@ import {
 } from './engine.mjs';
 
 /**
- * Layer-1 Alfie AI Evaluation Suite:
+ * Layer-1 Alfie AI Evaluation Suite (HARNESS DEMO):
+ * `pred` values below are hand-written stand-ins for model output; no model is called.
+ * In production, `pred` comes from Alfie run against a labeled set of real Pebl requests.
  * 1) Multilingual Structured Extraction F1 & Date Exact-Match Eval (EN, FR, DE, JA)
  * 2) Runtime Explanation-to-Verdict Anti-Hallucination Verifier Eval (Adversarial)
  * 3) GDPR Art. 9 Medical Diagnosis Privacy Redaction Eval

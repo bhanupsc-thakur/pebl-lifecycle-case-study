@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:08:56.753Z",
+  "generatedAt": "2026-12-17T05:41:36.360Z",
   "overallStatus": "PASS_ALL_LAUNCH_GATES",
   "summary": {
     "layer2GoldenFixtures": "28/28 (100%)",
@@ -165,7 +165,7 @@
         {
           "id": "LOA-02",
           "category": "LOA & PTO Rules",
-          "name": "Germany BUrlG §7(3) blocks PTO expiry without written Mitwirkungsobliegenheit notice",
+          "name": "Germany BUrlG §7: carried-over leave cannot lapse without prior employer notice (BAG 2019 / CJEU C-684/16)",
           "pass": true,
           "actual": "noNotice=HARD_BLOCK, noticeSent=PASS"
         },
@@ -325,7 +325,7 @@
       ]
     },
     "shadowMode": {
-      "suite": "Shadow-Mode Launch-Gate Replay (200 Historical Submissions)",
+      "suite": "Shadow-Mode Launch-Gate Replay (200 Synthetic Submissions — demo)",
       "totalSubmissions": 200,
       "agreements": 199,
       "falsePassBreaches": 0,
