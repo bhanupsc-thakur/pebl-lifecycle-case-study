@@ -5,7 +5,7 @@ import {
 
 /**
  * Shadow-mode launch-gate replay, DEMO on 200 SYNTHETIC submissions (13 hand-written scenarios, repeated):
- * Shows how the real Weeks 5–12 gate would be enforced in CI; not a result on Pebl data.
+ * Shows how the real Weeks 6–14 gate would be enforced in CI; not a result on Pebl data.
  * Compares deterministic rules-engine verdicts against Local HR ground truth
  * across the 6 owned-entity launch markets and asserts all 4 hard launch gates:
  *   1. HR Verdict Agreement >= 99.5%
