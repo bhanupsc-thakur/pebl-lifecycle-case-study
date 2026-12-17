@@ -1030,7 +1030,9 @@
         }
       }
 
-      const totalGross = payrollLines.reduce((s, l) => s + l.amount, 0);
+      const roundMoney = (v) => emp.currency === 'JPY' ? Math.round(v) : Math.round(v * 100) / 100;
+      payrollLines = payrollLines.map(l => ({ ...l, amount: roundMoney(l.amount) }));
+      const totalGross = roundMoney(payrollLines.reduce((s, l) => s + l.amount, 0));
       const hashSeed = `${emp.rulePack}|${hrs.join(',')}|${state.friHoliday}|${state.frForfaitJours}|${state.usMealMissed}|${verdict}`;
       return {
         request_id: `eval_${empKey}_${weeklyTotal.toFixed(1)}`,
