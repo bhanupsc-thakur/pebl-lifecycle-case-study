@@ -4,7 +4,8 @@ import {
 } from './engine.mjs';
 
 /**
- * Weeks 6–8 Pre-GA Shadow-Mode Launch-Gate Replay (200 Historical Submissions):
+ * Shadow-mode launch-gate replay, DEMO on 200 SYNTHETIC submissions (13 hand-written scenarios, repeated):
+ * Shows how the real Weeks 5–12 gate would be enforced in CI; not a result on Pebl data.
  * Compares deterministic PolicyGraphService verdicts against Local HR ground truth
  * across the 6 Tier-1 Owned-Entity markets and asserts all 4 hard launch gates:
  *   1. HR Verdict Agreement >= 99.5%
@@ -75,7 +76,7 @@ export function runShadowModeReplayEval() {
   ];
 
   return {
-    suite: 'Shadow-Mode Launch-Gate Replay (200 Historical Submissions)',
+    suite: 'Shadow-Mode Launch-Gate Replay (200 Synthetic Submissions — demo)',
     totalSubmissions: total,
     agreements,
     falsePassBreaches,

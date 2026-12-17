@@ -168,7 +168,7 @@ export function runPolicyGraphGoldenEvals() {
       }
     },
     {
-      id: 'LOA-02', category: 'LOA & PTO Rules', name: 'Germany BUrlG §7(3) blocks PTO expiry without written Mitwirkungsobliegenheit notice',
+      id: 'LOA-02', category: 'LOA & PTO Rules', name: 'Germany BUrlG §7: carried-over leave cannot lapse without prior employer notice (BAG 2019 / CJEU C-684/16)',
       run: () => {
         const blocked = evaluateLoaAndPtoDeterministic({ country: 'DE', type: 'PTO_EXPIRY_CHECK', writtenForfeitureNoticeSent: false });
         const ok = evaluateLoaAndPtoDeterministic({ country: 'DE', type: 'PTO_EXPIRY_CHECK', writtenForfeitureNoticeSent: true });

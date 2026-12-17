@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pebl Case Study — 30-Min Cross-Functional Panel Deck</title>
+  <title>Lifecycle Guard — Pebl Case Study Deck</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>P</text></svg>" />
   <style>
     :root {
@@ -244,7 +244,7 @@
   <header class="topbar">
     <div class="topbar-left">
       <span class="brand-pill"><span class="brand-dot"></span> Pebl Case Study · Sr. PM, Time</span>
-      <span id="slideCounter" style="color:#94A3B8; font-weight:600;">Slide 1 / 14</span>
+      <span id="slideCounter" style="color:#94A3B8; font-weight:600;">Slide 1 / 15</span>
       <span id="pacingBadge" style="color:#6EE7B7; font-size:12px;">0:00–0:01 · Opening</span>
     </div>
     <div class="topbar-controls">
@@ -253,622 +253,399 @@
       <button class="tb-btn" id="btnNotes" title="Toggle Speaker Notes (N)">Notes (N)</button>
       <button class="tb-btn" id="btnGrid" title="Slide Overview (G)">Grid (G)</button>
       <button class="tb-btn timer-badge" id="btnTimer" title="Start/Pause 30-Min Timer (T)">⏱ 30:00</button>
-      <a class="tb-btn" href="../evals/index.html" target="_blank" style="border-color:rgba(52,211,153,0.45); color:#6EE7B7;">✓ Live Evals ↗</a>
-      <a class="tb-btn demo-cta" href="../prototype/index.html" target="_blank">Launch Live Prototype ↗</a>
+      <a class="tb-btn" href="../evals/index.html" target="_blank" style="border-color:rgba(52,211,153,0.45); color:#6EE7B7;">Test harness ↗</a>
+      <a class="tb-btn demo-cta" href="../prototype/index.html" target="_blank">Prototype ↗</a>
     </div>
   </header>
 
-  <main class="stage-wrap">
-    <!-- SLIDE 1: TITLE -->
-    <section class="slide hero active" data-title="Alfie Lifecycle Guard" data-time="0:00–0:01 · Intro" data-notes="Welcome Product, Engineering, and Design leadership! Today I'll walk through how Pebl can automate post-onboarding Lifecycle Management—Time, Leave of Absence, and Expenses—across 185+ countries with zero compliance breaches. I'll lead with the problem and business 'so-what', show our architectural thesis, jump into a live clickable prototype at minute 8, then walk through assumptions, what we'd test first, what we deliberately cut, and how we measure success. Please interrupt with 'why' and 'what if' questions throughout!">
+    <!-- 1 TITLE -->
+    <section class="slide hero active" data-title="Title" data-time="0:00–1:00 · Opening" data-notes="Thanks for having me. I'll spend about 20 minutes on this and leave the rest for questions, but please interrupt any time. The short version: Alfie is already very good at answering questions. The next step is having it handle requests that change someone's pay, like timesheets, leave and expenses. That only works if Pebl can trust the decision without a specialist checking it, so my proposal is built around a rules engine that makes the call, with Alfie on either side of it. I'll cover the problem, the approach, a short demo, what I'd test first, what I'd cut, the MVP, and how we'd measure it.">
       <div>
-        <div class="eyebrow">Pebl · Core Employee Experience & Workforce Management · Panel Presentation</div>
-        <h1 class="s-title">Alfie Lifecycle Guard: Zero-Breach Automation for Global Time, Leave & Expenses</h1>
-        <p class="s-sub">Closing the gap between conversational HR AI and legally binding global EOR execution—cutting Local HR manual touches by ≥60% while protecting Pebl's #1 compliance moat.</p>
+        <div class="eyebrow">Pebl · Core Employee Experience &amp; Workforce Management</div>
+        <h1 class="s-title">Lifecycle Guard: automating Time, Leave and Expenses without adding compliance risk</h1>
+        <p class="s-sub">Case study for Senior Product Manager, Time · Bhanu Pratap Singh · December 2026</p>
       </div>
       <div class="grid-3" style="margin-top: 12px;">
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
-          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; font-weight: 700;">For Product</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Wedge strategy (Time + LOA across 6 archetypes first), falsifiable assumptions & CSTR metrics.</div>
+          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; font-weight: 700;">Problem</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Alfie deflects 83.5% of tickets, but time-off tickets fell only 18%. Requests that change pay still go through a specialist.</div>
         </div>
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
-          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #6EE7B7; font-weight: 700;">For Engineering</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Deterministic 4-Tier Policy Graph, strict LLM boundary, retro-delta payroll lock & Legal-Ops DSL.</div>
+          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #6EE7B7; font-weight: 700;">Approach</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">AI explains, a deterministic rules engine decides, specialists handle real exceptions.</div>
         </div>
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
-          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #FCD34D; font-weight: 700;">For Design</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">"Prevent, don't police" inline guardrails, Glass-Box citations & 3-persona clickable prototype.</div>
+          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #FCD34D; font-weight: 700;">Plan</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Time and statutory leave in 6 owned-entity markets first, gated by 2 payroll cycles of shadow mode. Expenses next, on the same engine.</div>
         </div>
       </div>
-      <div class="s-footer">
-        <span>Case Study: Sr. Product Manager, Time (Lifecycle Management)</span>
-        <span>30-Minute Cross-Functional Panel · Q&A Welcome Throughout</span>
-      </div>
+      <div class="s-footer"><span>30 minutes · questions welcome throughout</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 2: THE PROBLEM & THE SO-WHAT -->
-    <section class="slide" data-title="The Problem: The 18% Deflection Wall" data-time="0:01–0:03 · Problem & So-What" data-notes="Start by acknowledging what Pebl's team already shipped in H2 2026—Alfie Workforce Agent, Leave Forecasting (Nov '26), pay slips via Alfie, and the refreshed Ask Alfie sidebar (Dec '26). That momentum drove 98.2% pre-hire deflection and 83.5% general HR deflection—yet time-off tickets only dropped 18%. Here is the Fermi sizing (explicit assumptions to validate Week 1): per 10,000 Supported Employees at $399/mo, ~15,000 monthly lifecycle events at 65% manual HR touch rate = ~2,200 specialist hours/mo (~$12–$18/seat Ops COGS, or 3–4.5% of EOR gross revenue). Breaking that 18% wall recovers ~800 hrs/mo per 10k staff (~2.5x scale capacity) and prevents $15k–$100k+ statutory breaches.">
+    <!-- 2 PROBLEM -->
+    <section class="slide" data-title="Alfie answers well; requests still need a person" data-time="1:00–3:00 · Problem" data-notes="Start with what's already working. Pebl's June announcement reported 98.2% deflection on hiring and compliance questions and 83.5% overall. Leave Forecasting shipped in November, pay slips in Alfie at the end of November, and the new sidebar last week. But time-off tickets only fell 18%. My read is that this isn't a model quality problem. An answer doesn't change anything, so it's safe to automate. A timesheet or a leave request changes someone's pay and can create a legal obligation for Pebl as the employer, so a specialist still checks it before cutoff. The gap is a decision Pebl can trust without a person.">
       <div class="s-header">
-        <div class="eyebrow">01 · Lead with the Problem &amp; The "So-What" (Building on H2 2026 Launches)</div>
-        <h2 class="s-title">Alfie Crushed Pre-Hire Q&amp;A (98.2%)—Yet Hit the "Chatbot Wall" in Lifecycle Ops (18%)</h2>
-        <p class="s-sub">Leave Forecasting (Nov '26) &amp; Ask Alfie Sidebar (Dec '26) proved guidance value—but stateful, payroll-binding workflows still rely on manual HR verification.</p>
+        <div class="eyebrow">01 · The problem</div>
+        <h2 class="s-title">Alfie answers questions well. Requests that change pay still need a person.</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-12">
+          <div class="card white">
+            <h3>Deflection reported by Pebl (June 2026)</h3>
+            <div style="margin-top:12px;">
+              <div class="bar-row"><div class="bar-label">Hiring &amp; compliance questions</div><div class="bar-track"><div class="bar-fill" style="width:98.2%; background:#059669;"></div></div><div class="bar-val">98.2%</div></div>
+              <div class="bar-row"><div class="bar-label">All support tickets</div><div class="bar-track"><div class="bar-fill" style="width:83.5%; background:#2563EB;"></div></div><div class="bar-val">83.5%</div></div>
+              <div class="bar-row"><div class="bar-label">Time-off tickets</div><div class="bar-track"><div class="bar-fill" style="width:18%; background:#DC2626;"></div></div><div class="bar-val">18%</div></div>
+            </div>
+            <p style="font-size:12px; color:var(--subtle); margin-top:10px;">Recent building blocks: Alfie Workforce Agent (Jun), Leave Forecasting (Nov 6), pay slips in Alfie (Nov 30), Ask Alfie sidebar (Dec 11).</p>
+          </div>
+          <div class="card brand">
+            <h3>Why the gap</h3>
+            <ul>
+              <li>An answer is read-only. A timesheet, leave request or expense changes pay.</li>
+              <li>As legal employer, Pebl carries the liability if that pay is wrong.</li>
+              <li>So a local specialist checks most submissions by hand before payroll cutoff.</li>
+              <li><strong>What's missing is a decision Pebl can trust without a person in the loop.</strong> A better chatbot won't supply it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-footer"><span>Source: Pebl Alfie Workforce Agent announcement, June 2026; Pebl platform updates</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 3 SIZING -->
+    <section class="slide" data-title="What it costs today" data-time="3:00–4:00 · Sizing" data-notes="This is a back-of-envelope model, not Pebl data, and the first thing I'd do in Week 1 is replace every input with real numbers. Per 10,000 supported employees: about 15,000 submissions a month, about 65% touched by a specialist, 12 minutes for routine items and 45 for statutory leave. That's about 2,200 hours a month, roughly 14 people, or 3 to 4.5% of a 399-dollar seat. If the 6 launch markets are about 60% of that load and we take out 60% of touches there, we save about 800 hours, about 36% overall. Be precise here: that's 2.5x headroom in the launch markets, but about 1.5x across the whole business. On risk, the penalties differ a lot by country, and for an EOR the bigger cost is losing the client's trust.">
+      <div class="s-header">
+        <div class="eyebrow">02 · Sizing (per 10,000 supported employees · my estimates, replaced with real data in Week 1)</div>
+        <h2 class="s-title">Roughly 14 specialists' worth of manual checks per 10k employees</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-4">
+          <div class="card white"><div class="kpi-num" style="color:#0F172A;">~2,200</div><div class="kpi-label">Specialist hours a month (~14 FTEs)</div><p style="font-size:12px; margin-top:6px;">~15k submissions × ~65% touched × 12–45 min</p></div>
+          <div class="card white"><div class="kpi-num" style="color:#0F172A;">$12–18</div><div class="kpi-label">Per employee per month</div><p style="font-size:12px; margin-top:6px;">3–4.5% of a $399 seat</p></div>
+          <div class="card emerald"><div class="kpi-num" style="color:#059669;">~800</div><div class="kpi-label">Hours saved a month (~36%)</div><p style="font-size:12px; margin-top:6px;">−60% touches in 6 launch markets carrying ~60% of load</p></div>
+          <div class="card emerald"><div class="kpi-num" style="color:#059669;">1.5x</div><div class="kpi-label">Headcount growth before adding specialists</div><p style="font-size:12px; margin-top:6px;">~2.5x within the launch markets</p></div>
+        </div>
+        <div class="card red">
+          <h3>The other side: a wrong automated decision is a wrong paycheck</h3>
+          <ul>
+            <li><strong>California:</strong> PAGA penalties per employee, per pay period, on top of unpaid overtime.</li>
+            <li><strong>Japan:</strong> an Article 36 violation carries up to ¥300k or 6 months' imprisonment, plus possible public naming.</li>
+            <li><strong>France:</strong> back-pay of overtime premiums and URSSAF reassessment.</li>
+          </ul>
+          <p style="margin-top:6px;">For an EOR, the larger cost is the client's trust, which is why the design never lets the model make the call.</p>
+        </div>
+      </div>
+      <div class="s-footer"><span>Inputs to validate: submission volume, touch rate, handle time, market mix</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 4 WHY HARD -->
+    <section class="slide" data-title="Why this is hard" data-time="4:00–5:00 · Problem depth" data-notes="Quick grounding for anyone outside HR and legal. The three workflows look like separate features, but each depends on country rules that vary a lot, sit in layers of statute, collective agreement, client policy and contract, and change pay or tax. Underneath they need the same things: versioned rules, a check before submit, an audit trail and a clean handoff to payroll. That's why I build the engine once, for Time and Leave first, and add Expenses on top.">
+      <div class="s-header">
+        <div class="eyebrow">03 · Why this is hard</div>
+        <h2 class="s-title">Three workflows, the same underlying problem</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="card white">
+            <span class="pill blue">MVP</span>
+            <h3 style="margin-top:8px;">Time &amp; attendance</h3>
+            <ul>
+              <li><strong>France:</strong> 35h week; +25% for hours 36–43, +50% beyond; 10h/day and 48h/week max; <em>forfait jours</em> (218 days) for some staff.</li>
+              <li><strong>Japan:</strong> Art. 36 agreement: 45h/month, 360h/year; special clause up to 720h/year, 80h 2–6-month average, &lt;100h in any month; 50% rate above 60h/month.</li>
+              <li><strong>US:</strong> FLSA exempt vs. non-exempt; California daily OT (&gt;8h 1.5x, &gt;12h 2x) and meal breaks.</li>
+            </ul>
+          </div>
+          <div class="card white">
+            <span class="pill blue">MVP</span>
+            <h3 style="margin-top:8px;">Leave</h3>
+            <ul>
+              <li><strong>Protected windows:</strong> Germany <em>Mutterschutz</em> 6 weeks before / 8 after birth, then <em>Elternzeit</em>.</li>
+              <li><strong>Who pays:</strong> German sick pay moves from employer to health insurer after 6 weeks.</li>
+              <li><strong>Documents and expiry:</strong> UK fit note after 7 days; in Germany, the employer must warn staff before carried-over holiday lapses.</li>
+            </ul>
+          </div>
+          <div class="card white">
+            <span class="pill slate">Phase 2</span>
+            <h3 style="margin-top:8px;">Expenses</h3>
+            <ul>
+              <li><strong>VAT/GST:</strong> supplier tax ID and itemized receipt above local thresholds (Germany: €250).</li>
+              <li><strong>Caps:</strong> meal and per-diem limits; the excess becomes a taxable benefit.</li>
+              <li><strong>Mileage:</strong> statutory rates (e.g., HMRC 45p/mile, Germany €0.30/km), updated yearly.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card brand"><p style="color:#1E3A8A;">All three need the same plumbing: versioned country rules, a check before submit, an audit trail and a clean handoff to payroll. Build it once.</p></div>
+      </div>
+      <div class="s-footer"><span>Rules evaluated in order: statute → collective agreement / entity policy → client policy → contract</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 5 USERS -->
+    <section class="slide" data-title="Who it's for" data-time="5:00–6:00 · Users" data-notes="Three users, and all three lose today. Employees find out about local rules when something is rejected. Client admins, often in the US, don't know whether approving overtime in Japan is legal, and late approvals hold up payroll. Specialists' workload grows with headcount. The goal for each is in the right-hand column.">
+      <div class="s-header">
+        <div class="eyebrow">04 · Users</div>
+        <h2 class="s-title">Three users, three different jobs to be done</h2>
+      </div>
+      <div class="s-body">
+        <table>
+          <thead><tr><th style="width:20%;">User</th><th style="width:40%;">Today</th><th>With Lifecycle Guard</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Supported employee</strong></td><td>Learns local rules when something is rejected. Leave pay is unclear. Waits days for approval.</td><td>Sees the rule and the pay impact before submitting. Most items approved the same day.</td></tr>
+            <tr><td><strong>Client admin / manager</strong></td><td>Unsure whether approving overtime or leave abroad is legal. Late approvals hold up payroll.</td><td>Items already checked against local law. Batch-approve the clean ones. Reminders before cutoff.</td></tr>
+            <tr><td><strong>Pebl local specialist</strong></td><td>Workload grows with headcount. Cutoff crunch. Chasing documents.</td><td>Sees only real exceptions, each with documents, applicable rules and pay impact.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="s-footer"><span>Partner countries: Alfie collects a complete, pre-checked packet for the in-country partner</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 6 APPROACH -->
+    <section class="slide" data-title="Approach: AI explains, rules decide" data-time="6:00–8:00 · Approach" data-notes="This is the main decision in the proposal. Even a 99% accurate model makes 1,000 wrong decisions per 100,000 submissions, and each one is a wrong paycheck. So the model never makes the compliance call. Alfie handles intake and explanation, and every explanation is checked against the engine's verdict before it's shown. If they disagree, Alfie falls back to a template. The rules engine reads from HRIS and the leave ledger, doesn't keep its own copy of the data, and returns pass, warn, block or send to a specialist, with the pay impact and an audit record. Routing estimates are assumptions I'd confirm in shadow mode. In partner countries, Pebl doesn't run payroll, so nothing auto-clears there.">
+      <div class="s-header">
+        <div class="eyebrow">05 · Approach</div>
+        <h2 class="s-title">AI explains, rules decide, people handle exceptions</h2>
+        <p class="s-sub">Even a 99%-accurate model makes 1,000 wrong decisions per 100,000 submissions. So the model never makes the compliance call.</p>
+      </div>
+      <div class="s-body" style="gap:10px;">
+        <div class="layer-box" style="border-color:#BFDBFE; background:#EFF6FF;">
+          <div><span class="pill blue">Alfie</span><h3 style="margin-top:6px;">Intake and explanation</h3></div>
+          <p style="font-size:13.5px; color:var(--muted);">Reads requests, receipts and certificates in the employee's language and explains the outcome. Never calculates pay, caps or tax. Each explanation is checked against the engine's verdict before it's shown; on a mismatch, Alfie uses a fixed template.</p>
+        </div>
+        <div class="layer-arrow">↓</div>
+        <div class="layer-box" style="border-color:#A7F3D0; background:#ECFDF5;">
+          <div><span class="pill green">Rules engine</span><h3 style="margin-top:6px;">The decision</h3></div>
+          <p style="font-size:13.5px; color:var(--muted);">Versioned rules per jurisdiction, applied statute → collective agreement → client policy → contract. Reads HRIS and the leave ledger, keeps no copy. Returns pass / warn / block / send to specialist, with pay impact and an audit record.</p>
+        </div>
+        <div class="layer-arrow">↓</div>
+        <div class="grid-3">
+          <div class="card emerald"><h3>Auto-clear · est. 70–80%</h3><p>Straight to payroll (owned entities only).</p></div>
+          <div class="card amber"><h3>Self-fix · est. 15–20%</h3><p>Caught before submit, fixed by the employee.</p></div>
+          <div class="card red"><h3>Specialist · est. 5–10%</h3><p>Arrives as a prepared case with documents and rules.</p></div>
+        </div>
+      </div>
+      <div class="s-footer"><span>Split estimates are assumptions, confirmed in shadow mode</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 7 DESIGN & ENG -->
+    <section class="slide" data-title="Design and engineering choices" data-time="8:00–9:00 · Choices" data-notes="Two columns for the two audiences. On design, the idea is to prevent problems at entry rather than reject them afterwards, and to always show why. On engineering, the important things are no duplicate data, a clean answer for edits after payroll lock, a cutoff process that never delays base pay, and defaulting to a specialist whenever the engine is unsure. One correction to my own first draft: carrying unapproved overtime to the next cycle is only allowed where local pay-timing law permits. Otherwise it goes to a specialist before cutoff.">
+      <div class="s-header">
+        <div class="eyebrow">06 · Design and engineering</div>
+        <h2 class="s-title">The choices that make it trustworthy</h2>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="card white">
+            <span class="pill amber">Design</span>
+            <ul style="margin-top:10px;">
+              <li><strong>Prevent, don't reject:</strong> limits and pay impact update as hours are entered (&lt;200ms).</li>
+              <li><strong>Always show why:</strong> the rule and its source, and whether it came from the engine or from Alfie.</li>
+              <li><strong>Fit the contract:</strong> an hourly grid for most staff; a day count with rest attestation for France <em>forfait jours</em>; chat only for rare events like parental leave.</li>
+              <li><strong>Need-to-know:</strong> employees see their pay, admins see a decision, specialists see the full case. Medical details never reach client admins (GDPR Art. 9).</li>
+            </ul>
+          </div>
+          <div class="card white">
+            <span class="pill green">Engineering</span>
+            <ul style="margin-top:10px;">
+              <li><strong>No duplicate data:</strong> the engine reads HRIS, contracts and the leave ledger.</li>
+              <li><strong>Edits after payroll lock</strong> create an adjustment dated to the original period.</li>
+              <li><strong>Cutoff:</strong> reminders at 72h and 24h (backup admin); base pay always runs on time; unapproved OT carries over only where local law allows.</li>
+              <li><strong>Fail safe:</strong> unmapped agreements or timeouts go to a specialist, never a silent pass.</li>
+              <li><strong>Rules as code:</strong> each rule pack ships with test cases and a replay against past periods (Phase 2 lets Legal Ops author them).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-footer"><span>Next: 7-minute demo</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 8 DEMO -->
+    <section class="slide hero" data-title="Demo" data-time="9:00–16:00 · Demo (7 min)" data-notes="Switch to the prototype. Four moments. One: Kenji in Tokyo goes over the Japan Article 36 monthly limit. Show the inline block, the Why panel and the special-clause request, then open the rule inspector to show the multi-month checks. Two: Camille in Paris submits a clean week that auto-clears; switch her to forfait jours to show the form change. Three: switch to the client admin for batch approval and the cutoff reminders, then the specialist view to resolve Kenji's case. Four: Germany, maternity leave pay split and the holiday-expiry notice, and a Berlin receipt missing a VAT ID as a Phase 2 preview. Note that the prototype calls the auto-clear lane Tier 0 and the prepared case an Evidence Dossier.">
+      <div>
+        <div class="eyebrow">07 · Demo</div>
+        <h2 class="s-title">Working prototype: three users, one rules engine</h2>
+        <p class="s-sub">Self-contained; no backend. The rules engine behind it is the same code the test harness runs.</p>
+      </div>
+      <div class="grid-4" style="margin-top:14px;">
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#93C5FD; font-weight:700;">1 · BLOCK AT ENTRY</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Kenji (Tokyo) crosses the Art. 36 monthly limit; requests a special-clause exception.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#6EE7B7; font-weight:700;">2 · AUTO-CLEAR</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Camille (Paris) submits a clean week; the form adapts for <em>forfait jours</em>.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#FCD34D; font-weight:700;">3 · ADMIN &amp; SPECIALIST</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">Batch-approve before cutoff; the specialist resolves Kenji's case in one view.</div></div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:14px;"><div style="font-size:11px; color:#FCA5A5; font-weight:700;">4 · LEAVE &amp; EXPENSES</div><div style="color:#F1F5F9; font-size:13.5px; margin-top:6px; line-height:1.45;">German maternity pay split and holiday-expiry notice; Phase 2 VAT receipt check.</div></div>
+      </div>
+      <div style="margin-top:18px;"><a class="tb-btn demo-cta" href="../prototype/index.html" target="_blank" style="font-size:14px; padding:10px 16px;">Open prototype ↗</a></div>
+      <div class="s-footer"><span>In the prototype: "Tier 0" = auto-clear, "Evidence Dossier" = prepared specialist case</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 9 ASSUMPTIONS -->
+    <section class="slide" data-title="Assumptions and what I'd test first" data-time="16:00–18:00 · Assumptions" data-notes="I don't have Pebl's data, so the plan rests on five assumptions, each with a cheap way to check it. A5, payroll accepting adjustments through an API, is the biggest delivery risk, which is why it's a Week-1 spike. The launch gate is shadow mode over two real monthly payroll cycles, roughly Weeks 5 to 12. Auto-clear turns on per market only if it agrees with specialists at least 99.5% of the time and never passes something they blocked. I want to be upfront about the test harness I built. The test cases are synthetic and I wrote them, so it shows how the gates would run in CI. It doesn't prove the targets are reachable on Pebl data.">
+      <div class="s-header">
+        <div class="eyebrow">08 · Assumptions and first tests</div>
+        <h2 class="s-title">Five assumptions, each with a cheap test, before anything auto-clears</h2>
       </div>
       <div class="s-body" style="gap:12px;">
-        <div class="grid-12">
-          <div class="card white">
-            <h3 style="margin-bottom: 12px;">Alfie Ticket / Inquiry Reduction by Domain (Pebl 2026)</h3>
-            <div class="bar-row">
-              <div class="bar-label">Global Hiring &amp; Pre-Hire Q&amp;A</div>
-              <div class="bar-track"><div class="bar-fill" style="width:98.2%; background:#2563EB;">Stateless RAG</div></div>
-              <div class="bar-val" style="color:#2563EB;">98.2%</div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">Overall HR Support Deflection</div>
-              <div class="bar-track"><div class="bar-fill" style="width:83.5%; background:#3B82F6;">Knowledge &amp; Guidance</div></div>
-              <div class="bar-val" style="color:#2563EB;">83.5%</div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">Workforce Reporting Requests</div>
-              <div class="bar-track"><div class="bar-fill" style="width:62%; background:#6366F1;">Read-Only SQL/BI</div></div>
-              <div class="bar-val" style="color:#4F46E5;">&gt;60%</div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">Compensation Inquiries</div>
-              <div class="bar-track"><div class="bar-fill" style="width:42%; background:#8B5CF6;">Benchmark Lookup</div></div>
-              <div class="bar-val" style="color:#6D28D9;">42%</div>
-            </div>
-            <div class="bar-row" style="margin-bottom:0;">
-              <div class="bar-label" style="color:#B91C1C;">Time-Off &amp; Lifecycle Tickets</div>
-              <div class="bar-track"><div class="bar-fill" style="width:18%; background:#DC2626;"></div></div>
-              <div class="bar-val" style="color:#DC2626;">18% ⚠</div>
-            </div>
-          </div>
-
-          <div class="card red" style="display:flex; flex-direction:column; justify-content:space-between;">
-            <div>
-              <span class="pill red" style="margin-bottom:8px;">FERMI SIZING &amp; "SO-WHAT" (PER 10K EOR STAFF*)</span>
-              <h3 style="margin-bottom:6px;">Margin Drag &amp; Legal Liability Ceiling</h3>
-              <ul>
-                <li><strong>~2,200 HR Hrs/Mo (~14 FTEs):</strong> ~15k lifecycle events × 65% manual touches = <strong>$12–$18/seat Ops COGS</strong> (3–4.5% of $399/mo EOR revenue).</li>
-                <li><strong>~800 Hrs/Mo Recovered:</strong> -60% Tier-1 touches lets Ops scale <strong>~2.5x without linear hiring</strong>.</li>
-                <li><strong>Existential Employer Risk:</strong> 1% AI math error = $15k–$100k+ penalties (CA PAGA, FR URSSAF, JP Art. 36).</li>
-              </ul>
-            </div>
-            <div style="margin-top:10px; padding-top:9px; border-top:1px solid #FECACA; font-size:12.5px; font-weight:700; color:#991B1B;">
-              Diagnosis: Extend Leave Forecasting &amp; Ask Alfie with a Deterministic Compliance Gate—not a smarter chatbot.
-            </div>
-          </div>
+        <table>
+          <thead><tr><th style="width:5%;">#</th><th style="width:55%;">Assumption</th><th>How I'd check it</th></tr></thead>
+          <tbody>
+            <tr><td>A1</td><td>6 owned-entity markets (US, UK, DE, FR, JP, CA) drive 55–65% of manual Time and Leave hours.</td><td>Week 1: 90 days of tickets and handle time by country and type.</td></tr>
+            <tr><td>A2</td><td>70–80% of timesheets and routine leave are clean once rules are encoded.</td><td>Shadow mode over 2 payroll cycles.</td></tr>
+            <tr><td>A3</td><td>40%+ of specialist leave time is chasing documents and working out who pays.</td><td>Week 2: shadow 8 specialists across regions.</td></tr>
+            <tr><td>A4</td><td>Showing the rule before submit gets &gt;75% of employees to self-fix, without hurting CSAT.</td><td>Weeks 2–3: prototype test with 12 users.</td></tr>
+            <tr><td>A5</td><td>Payroll accepts OT and leave adjustments via API without re-architecture.</td><td>Week 1 spike with Payroll and HRIS eng. <strong>Biggest delivery risk.</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card emerald"><h3>Launch gate · Weeks 5–12</h3><p>Engine runs silently beside specialists in FR, US-CA and JP for 2 monthly cycles. Auto-clear per market only if: ≥99.5% agreement, 0 false passes, extraction F1 ≥98.5% on real labeled requests.</p></div>
+          <div class="card amber"><h3>About the test harness</h3><p>I built the engine and a CI test harness for this case. The test cases are synthetic and written by me, so they show the gates working. They aren't evidence the targets hold on Pebl data.</p></div>
         </div>
       </div>
-      <div class="s-footer">
-        <span>*Fermi baseline assumptions explicitly scheduled for Week-1 SQL Ops Audit · Source: Pebl June–Dec 2026 Releases</span>
-        <span>Slide 2 / 14</span>
-      </div>
+      <div class="s-footer"><span>If Week-1 data shows expenses cost more hours than Time, I swap Phase 1 and 2</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 3: THREE PILLARS & JURISDICTION COMPLEXITY -->
-    <section class="slide" data-title="Why Post-Onboarding Compliance Is Hard" data-time="0:03–0:04 · Problem Depth" data-notes="Quickly ground everyone outside HR/Legal in WHY post-onboarding lifecycle management breaks generic HR software. Notice all three pillars share the same hidden pattern: wildly divergent country rules, overlapping statutory vs. client policies, and direct payroll/tax consequences.">
+    <!-- 10 CUTS -->
+    <section class="slide" data-title="What I cut" data-time="18:00–19:00 · Trade-offs" data-notes="Four things I deliberately left out. All 185 countries, because encoding every labor code up front delays launch by a year and the long tail runs on partner payroll anyway. Expenses in Phase 1, because overtime and leave errors are wage violations while expense errors are usually fixable next cycle; it's also the core of this role. Letting AI do the math or file with governments, for the reasons on the approach slide. And importing client handbooks automatically, because handbooks often fall below local minimums.">
       <div class="s-header">
-        <div class="eyebrow">02 · Problem Decomposition Across the Post-Onboarding Lifecycle</div>
-        <h2 class="s-title">Three Lifecycle Workflows—One Shared Structural Bottleneck</h2>
-        <p class="s-sub">Every post-onboarding request touches local labor or tax statutes that vary drastically by country, state, collective agreement, and contract type.</p>
+        <div class="eyebrow">09 · Trade-offs</div>
+        <h2 class="s-title">What's not in the MVP, and why</h2>
+      </div>
+      <div class="s-body">
+        <table>
+          <thead><tr><th style="width:24%;">Not in MVP</th><th style="width:46%;">Why</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td><strong>All 185 countries</strong></td><td>Encoding every labor code up front delays launch by a year; long-tail countries are low volume and run on partner payroll.</td><td>6 markets → 20+ in Phase 2; partner packets elsewhere.</td></tr>
+            <tr><td><strong>Expenses in Phase 1</strong></td><td>OT and leave errors are wage violations; expense errors are usually fixable next cycle. Core of a Time PM's charter.</td><td>Phase 2, same engine.</td></tr>
+            <tr><td><strong>AI doing the math or government filings</strong></td><td>Models get boundary math wrong; government portals change without notice.</td><td>Engine computes; specialists sign filings.</td></tr>
+            <tr><td><strong>Auto-importing client handbooks</strong></td><td>Handbooks often fall below local minimums, which would encode illegal defaults.</td><td>Guided setup that enforces statutory floors.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="s-footer"><span>Also out: shift kiosks and biometrics (not Pebl's typical worker); external trackers come in via API later</span><span class="pg"></span></div>
+    </section>
+
+    <!-- 11 PLAN -->
+    <section class="slide" data-title="MVP plan" data-time="19:00–20:00 · Plan" data-notes="The six launch markets aren't just high volume. They cover four different kinds of rules: daily overtime and exempt status in the US, a 35-hour week with tiers in France, multi-window caps in Japan, and split-payer leave with expiry rules in Germany, the UK and Canada. If the engine handles those four, adding similar countries is mostly configuration. Auto-clear turns on market by market after the shadow gate, so the earliest real automation is around Week 12.">
+      <div class="s-header">
+        <div class="eyebrow">10 · Plan</div>
+        <h2 class="s-title">Six markets that cover four kinds of rules, then scale</h2>
       </div>
       <div class="s-body">
         <div class="grid-3">
-          <div class="card white" style="border-top: 4px solid #2563EB;">
-            <span class="pill blue">MVP PHASE 1</span>
-            <h3 style="margin-top:10px;">Time &amp; Attendance</h3>
-            <p style="margin-bottom:10px;"><strong>Highest acute legal &amp; payroll-cutoff risk.</strong></p>
+          <div class="card brand">
+            <span class="pill blue">Weeks 1–12</span>
+            <h3 style="margin-top:8px;">Phase 1: Time and statutory leave</h3>
             <ul>
-              <li><strong>France:</strong> 35h statutory week, +25% (hrs 36–43) &amp; +50% (44+), 10h daily / 48h weekly max, <em>forfait jours</em> 218d/yr exemptions.</li>
-              <li><strong>Japan:</strong> Article 36 (<em>Saburoku</em>) 45h/mo, &gt;60h 50% rate, 80h 2–6mo avg &amp; 720h/yr caps; Special Clause max 6 mo/yr.</li>
-              <li><strong>US:</strong> FLSA exempt/non-exempt + California daily OT (&gt;8h = 1.5x, &gt;12h = 2x), meal-break penalties &amp; regional holidays.</li>
+              <li>US (Fed/CA/NY), FR, JP, DE, UK, CA</li>
+              <li>Rules engine, timesheet pre-check, leave assistant (builds on Leave Forecasting), specialist queue</li>
+              <li>Shadow mode Weeks 5–12; auto-clear per market after the gate</li>
             </ul>
           </div>
-          <div class="card white" style="border-top: 4px solid #4F46E5;">
-            <span class="pill blue">MVP PHASE 1</span>
-            <h3 style="margin-top:10px;">Leave of Absence &amp; PTO Rules</h3>
-            <p style="margin-bottom:10px;"><strong>Highest Local HR specialist handle time.</strong></p>
+          <div class="card white">
+            <span class="pill slate">Weeks 13–24</span>
+            <h3 style="margin-top:8px;">Phase 2: Expenses and 20+ markets</h3>
             <ul>
-              <li><strong>Statutory Parental:</strong> Mandatory job-protected windows (Germany <em>Mutterschutz</em> 6wk pre / 8wk post + <em>Elternzeit</em>).</li>
-              <li><strong>Split Payers:</strong> Employer top-up vs. Social Security transitions (German sick pay &gt;6 wks → <em>Krankengeld</em>).</li>
-              <li><strong>Rollover &amp; Docs:</strong> Medical certs (UK Fit Note &gt;7d), Germany <em>BUrlG</em> §7 expiry notices, public holidays &amp; M&amp;A tenure inheritance.</li>
+              <li>Receipt reading + deterministic VAT/GST, meal-cap and mileage checks</li>
+              <li>Rule authoring for Legal Ops; each pack needs ≥25 test cases + 30-day replay</li>
+              <li>API for external time trackers</li>
             </ul>
           </div>
-          <div class="card white" style="border-top: 4px solid #059669;">
-            <span class="pill green">PHASE 2 ON SAME RAIL</span>
-            <h3 style="margin-top:10px;">Expense Management</h3>
-            <p style="margin-bottom:10px;"><strong>Multi-currency tax deductibility &amp; slow payouts.</strong></p>
+          <div class="card white">
+            <span class="pill slate">Months 6–12</span>
+            <h3 style="margin-top:8px;">Phase 3: Cross-module checks</h3>
             <ul>
-              <li><strong>VAT / GST Compliance:</strong> Mandatory supplier tax ID &amp; itemized receipts above local thresholds (e.g., EU/Germany €250).</li>
-              <li><strong>Statutory Caps:</strong> Country-specific meal / per-diem tax-free ceilings; excess must route as taxable payroll benefit.</li>
-              <li><strong>Mileage Rates:</strong> Jurisdiction statutory rates (HMRC £0.45/mi, IRS $0.70/mi, German €0.30/km) with YTD tier shifts.</li>
+              <li>Work logged during leave</li>
+              <li>Travel that triggers tax residency</li>
+              <li>Alerts 10 days before cutoff</li>
             </ul>
           </div>
         </div>
-        <div class="card brand" style="padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
-          <div style="font-size:13.5px; color:#1E3A8A;"><strong>Key Architectural Insight:</strong> Although Time, LOA, and Expenses look like separate features to users, under the hood they require the <strong>exact same compliance infrastructure</strong>: versioned country rules, pre-submission gating, immutable audit receipts, and idempotent payroll handoff.</div>
-        </div>
       </div>
-      <div class="s-footer">
-        <span>Pause Point 1 Opportunity: Confirm problem framing resonates across Product, Eng &amp; Design</span>
-        <span>Slide 3 / 14</span>
-      </div>
+      <div class="s-footer"><span>4 rule types: daily OT + exempt (US) · 35h tiers (FR) · multi-window caps (JP) · split-payer leave + expiry (DE/UK/CA)</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 4: CUSTOMER & BUSINESS VALUE -->
-    <section class="slide" data-title="Stakeholder Value & Target Outcomes" data-time="0:04–0:05 · Customer Value" data-notes="Make customer value unmistakable to anyone outside HR ops. Today, all three personas lose: employees face anxiety and slow payouts, client admins fear accidental legal breaches in foreign countries, and Pebl HR specialists drown in manual tier-0 checks before payroll cutoff.">
+    <!-- 12 PRD -->
+    <section class="slide" data-title="PRD excerpt" data-time="20:00–21:00 · PRD" data-notes="This is the experience-level slice of the PRD: the timesheet pre-check and the leave assistant. The write-up has the full version with edge cases. The two I'd call out are the cutoff behavior, where base pay always runs on time, and the medical-detail rule for client admins.">
       <div class="s-header">
-        <div class="eyebrow">03 · Customer &amp; Operational Value</div>
-        <h2 class="s-title">What Winning Looks Like for Every Persona</h2>
-        <p class="s-sub">Shifting compliance from <em>reactive post-submission policing</em> to <em>proactive pre-flight prevention</em> transforms the experience for all three users.</p>
+        <div class="eyebrow">11 · PRD excerpt</div>
+        <h2 class="s-title">Timesheet pre-check and leave assistant</h2>
       </div>
       <div class="s-body">
-        <div class="grid-3">
-          <div class="card white">
-            <span class="pill slate">SUPPORTED EMPLOYEE</span>
-            <h3 style="margin-top:10px;">Clarity &amp; Zero Pay Surprises</h3>
-            <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: Blind submission → rejected 5 days later → confusing pay stub.</p>
-            <ul>
-              <li>Live statutory cap bar &amp; public-holiday premiums as they enter hours.</li>
-              <li>Exact pay &amp; overtime impact previewed <strong>before</strong> submit.</li>
-              <li>Guided LOA &amp; PTO rollover concierge showing dates, split pay &amp; exact docs needed.</li>
-              <li>Timesheet approvals drop from ~4.5 days to <strong>&lt;6 hours</strong> (base pay protected at cutoff).</li>
-            </ul>
-          </div>
-          <div class="card white">
-            <span class="pill slate">CLIENT ADMIN / MANAGER</span>
-            <h3 style="margin-top:10px;">1-Click Confidence Across Borders</h3>
-            <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: US manager unsure if approving 46h in Tokyo breaks Japanese law.</p>
-            <ul>
-              <li>Green <strong>"Compliance Verified"</strong> badge on clean Tier-0 submissions → 1-click batch approve.</li>
-              <li>Plain-English risk &amp; cost delta cards only for genuine exceptions.</li>
-              <li>Automated Payroll Cutoff SLA ladder (T-72h nudge → T-24h backup admin).</li>
-            </ul>
-          </div>
-          <div class="card white">
-            <span class="pill slate">PEBL LOCAL HR SPECIALIST</span>
-            <h3 style="margin-top:10px;">Focus Only on True Exceptions</h3>
-            <p style="color:#DC2626; font-weight:600; margin-bottom:8px;">Today: Manually auditing 100% of routine timesheets &amp; chasing missing certs.</p>
-            <ul>
-              <li><strong>70–80% Tier-0 volume</strong> clears automatically with zero HR touches.</li>
-              <li>Tier-2 escalations arrive as a <strong>Pre-Assembled Evidence Dossier</strong> (verified docs, rule diff, statutory deadlines).</li>
-              <li><strong>≥60% reduction</strong> in manual HR touches (~800 hrs/mo saved per 10k EOR staff).</li>
-            </ul>
-          </div>
-        </div>
+        <table>
+          <thead><tr><th style="width:7%;">ID</th><th style="width:15%;">User</th><th>Requirement</th></tr></thead>
+          <tbody>
+            <tr><td>FR-1</td><td>Employee</td><td>As hours are entered, show progress against local limits, the OT split and gross pay impact (incl. public holidays) in &lt;200ms. Form adapts to contract type. "Why?" shows the rule and its source.</td></tr>
+            <tr><td>FR-2</td><td>Employee</td><td>Warning → confirm. Block → "adjust to the limit", "request an exception" or "ask a specialist" with context attached.</td></tr>
+            <tr><td>FR-3</td><td>Employee</td><td>Describe leave in plain language → dates, protection period, who pays, missing documents. Medical details hidden from admins. Warns before holiday expires.</td></tr>
+            <tr><td>FR-4</td><td>Client admin</td><td>One-click approval for clean items. Reminders at 72h / 24h. Base pay always on time; unapproved OT carries over only where law allows.</td></tr>
+            <tr><td>FR-5</td><td>Specialist</td><td>Exceptions only, each with documents, rules, deadlines and pay impact; approve and sync to payroll in one step.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="s-footer">
-        <span>Business Outcome: Higher EOR Gross Margin + Faster Payroll Cutoff + Zero-Breach Enterprise Moat</span>
-        <span>Slide 4 / 14</span>
-      </div>
+      <div class="s-footer"><span>Edge cases in write-up: post-lock edits, inherited tenure, cross-midnight shifts, unmapped agreements</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 5: ARCHITECTURE OVERVIEW -->
-    <section class="slide" data-title="Solution Architecture: Alfie Lifecycle Guard" data-time="0:05–0:07 · Architecture" data-notes="This is the core architectural decision: DO NOT let an LLM do statutory math or gate legal compliance. We enforce 3 layers: (1) Alfie handles intake/OCR/explanation AND passes through a deterministic Explanation-to-Verdict Verifier so it can never contradict rules across 50+ languages; (2) A stateless Deterministic Versioned Policy Graph reads HRIS/Contracts + Leave Ledger (no duplicate DB); (3) Entity-aware risk routing clears 70-80% cleanly across Pebl's 65 Owned Entities while generating structured ICP Handoff Packets for our 120+ local partner markets.">
+    <!-- 13 METRICS -->
+    <section class="slide" data-title="How we'd know it worked" data-time="21:00–22:00 · Metrics" data-notes="The north star pairs automation with correctness: paid correctly, with no specialist touch and no later correction. I don't know the baseline; the 65% touch estimate implies it's at most about 35%, and I'd measure it in Week 1. The compliance metric needs care, because you can't count breaches you don't see. So specialists re-check a random 2% of auto-cleared items every week, and any miss pauses auto-clear for that rule pack. The gaming metric catches people logging 44.5 hours in Japan while actually working more.">
       <div class="s-header">
-        <div class="eyebrow">04 · Solution Architecture (Owned Entities + Partner Entities)</div>
-        <h2 class="s-title">Alfie Lifecycle Guard: AI Orchestrates, Deterministic Rules Gate</h2>
-        <p class="s-sub">Extends Pebl's HRIS/Contracts, Leave Forecasting &amp; Ask Alfie sidebar with a strict trust boundary.</p>
+        <div class="eyebrow">12 · Metrics</div>
+        <h2 class="s-title">One north star, with guardrails that stop us gaming it</h2>
       </div>
-      <div class="s-body" style="gap:9px;">
-        <div class="layer-box" style="background:#EFF6FF; border-color:#93C5FD;">
+      <div class="s-body" style="gap:12px;">
+        <div class="card brand" style="display:flex; align-items:center; justify-content:space-between; gap:24px;">
           <div>
-            <span class="pill blue">LAYER 1 · AGENTIC UX + EVALS</span>
-            <div style="font-size:15px; font-weight:800; color:#1E3A8A; margin-top:5px;">Alfie Intake &amp; Explanation</div>
+            <span class="pill blue">North star</span>
+            <h3 style="font-size:17px; color:#1E3A8A; margin-top:6px;">Compliant straight-through rate</h3>
+            <p style="color:#1E40AF;">Share of Time and Leave submissions paid correctly with no specialist touch and no later correction.</p>
           </div>
-          <div style="font-size:12.8px; color:#1E40AF; line-height:1.42;">
-            Embedded inline + <strong>Ask Alfie Sidebar</strong>. Extracts intent/dates/receipt VAT (<code>F1 ≥ 98.5%</code> eval gate) &amp; translates verdicts in 50+ languages. <strong style="color:#B91C1C;">Strict Boundary: LLM NEVER computes statutory math</strong>—a runtime <strong>Explanation-to-Verdict Verifier</strong> blocks any drift from Layer 2.
-          </div>
+          <div style="text-align:right; flex-shrink:0;"><div class="kpi-num" style="color:#1D4ED8;">≥70%</div><div style="font-size:11.5px; color:#475569;">launch markets, month 6 · baseline ≤35%, measured Week 1</div></div>
         </div>
-        <div class="layer-arrow">▼ Typed Tool Calls · Reads HRIS/Contracts &amp; Leave Ledger (Zero Duplicate Master DB)</div>
-        <div class="layer-box" style="background:#ECFDF5; border-color:#6EE7B7;">
-          <div>
-            <span class="pill green">LAYER 2 · COMPLIANCE OS</span>
-            <div style="font-size:15px; font-weight:800; color:#065F46; margin-top:5px;">Versioned Policy Graph</div>
-          </div>
-          <div style="font-size:12.8px; color:#065F46; line-height:1.42;">
-            Stateless deterministic engine evaluating 4 tiers at exact <code>effective_date</code>: <strong>Statutory Law → CBA/Entity → Client Policy → Contract/Tenure</strong>. Emits signed verdict (<code>PASS / SOFT_WARN / HARD_BLOCK / ESCALATE_HR</code>), payroll delta &amp; <strong>SHA-256 immutable audit receipt</strong>.
-          </div>
-        </div>
-        <div class="layer-arrow">▼ Entity-Aware Risk Routing (65 Owned Entities Direct Payroll · 120+ Partner Countries ICP Handoff)</div>
-        <div class="grid-3">
-          <div class="card emerald" style="padding:11px 14px;">
-            <div style="font-size:11.5px; font-weight:800; color:#047857;">TIER 0 · AUTO-CLEAR (~70–80%)</div>
-            <p style="font-size:12px; margin-top:3px; color:#065F46;">Owned-entity clean timesheets &amp; routine PTO → 1-click Manager approve → <strong>0 HR touches</strong>.</p>
-          </div>
-          <div class="card amber" style="padding:11px 14px;">
-            <div style="font-size:11.5px; font-weight:800; color:#B45309;">TIER 1 · INLINE SELF-FIX (~15–20%)</div>
-            <p style="font-size:12px; margin-top:3px; color:#92400E;">Caught <em>before</em> submit (Art. 36 warn, missing VAT ID, <em>BUrlG</em> notice) → fixed at source.</p>
-          </div>
-          <div class="card red" style="padding:11px 14px;">
-            <div style="font-size:11.5px; font-weight:800; color:#B91C1C;">TIER 2 / ICP · DOSSIER (~5–10%)</div>
-            <p style="font-size:12px; margin-top:3px; color:#991B1B;">Complex LOA &amp; Special OT → Local HR Dossier; 120+ ICP markets → structured <strong>ICP Handoff Pack</strong>.</p>
-          </div>
-        </div>
+        <table>
+          <thead><tr><th style="width:20%;">Area</th><th style="width:52%;">Metric</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ops load</strong></td><td>Specialist touches per 1k employees per month</td><td>−60%</td></tr>
+            <tr><td><strong>Speed</strong></td><td>Median time to approval: timesheets / leave plan</td><td>&lt;6h / &lt;24h</td></tr>
+            <tr><td><strong>Compliance</strong></td><td>Breaches found in a weekly random 2% re-check of auto-cleared items</td><td>0; any miss pauses that rule pack</td></tr>
+            <tr><td><strong>Quality</strong></td><td>Wrongful blocks / later payroll corrections</td><td>&lt;3% / &lt;0.5%</td></tr>
+            <tr><td><strong>Gaming</strong></td><td>Hours bunching just under limits (44.5–45h JP, 7.9h CA)</td><td>Alert above normal</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="s-footer">
-        <span>Shared Compliance Backbone: Built once in Phase 1 (Time + LOA), reused identically in Phase 2 (Expenses)</span>
-        <span>Slide 5 / 14</span>
-      </div>
+      <div class="s-footer"><span>Also tracked: employee and admin CSAT (≥4.6/5), self-fix rate (≥75%)</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 6: ENG & DESIGN DEEP DIVE -->
-    <section class="slide" data-title="Engineering & Design Pillars" data-time="0:07–0:08 · Eng & Design Depth" data-notes="Before the live prototype, here's how Engineering and Design decisions reinforce each other. For Engineering: clean System-of-Record boundaries (zero duplicate DB), MAX/MIN precedence math, immutable retro-deltas + Payroll Cutoff SLA (base pay never missed if a manager is OOO), Layer-1 AI Eval Verifier, and Legal-Ops Rule DSL. For Design: Prevent don't police, visual trust badges distinguishing Alfie AI vs. Deterministic Rules, adaptive Tier-4 UI (e.g., France 35h vs Forfait Jours), and GDPR Art. 9 redaction.">
+    <!-- 14 RISKS -->
+    <section class="slide" data-title="Risks" data-time="22:00–23:00 · Risks" data-notes="Four risks I'd watch. Specialists re-checking everything anyway would wipe out the savings, so they help write the test cases and see shadow results directly. Under-reporting below caps is the subtle one, handled by making exceptions easy and watching for bunching. Annual law changes are why rules need to be authorable by Legal Ops with tests. And big clients who track time elsewhere come in through the same engine via API.">
       <div class="s-header">
-        <div class="eyebrow">05 · Built for Engineering Scale &amp; Design Trust</div>
-        <h2 class="s-title">How Engineering Rigor &amp; Design Craft Reinforce Each Other</h2>
+        <div class="eyebrow">13 · Risks</div>
+        <h2 class="s-title">What could go wrong</h2>
       </div>
       <div class="s-body">
         <div class="grid-2">
-          <div class="card dark">
-            <span class="pill blue">ENGINEERING &amp; AI RELIABILITY</span>
-            <h3 style="color:#FFF; margin-top:8px;">System-of-Record Integrity &amp; AI Eval Guardrails</h3>
-            <ul style="margin-top:6px;">
-              <li><strong>Zero Duplicate DB &amp; Precedence Math:</strong> Stateless Policy Graph reads HRIS/Contracts + Leave Ledger; resolves <code>MAX</code> entitlements &amp; <code>MIN</code> caps + M&amp;A <code>recognized_service_start_date</code>.</li>
-              <li><strong>Payroll Cutoff SLA &amp; Retro-Deltas:</strong> T-72h nudge → T-24h backup admin → Base pay locks on time; post-lock edits emit signed <code>retro_adjustment_deltas</code>.</li>
-              <li><strong>Layer-1 AI Evals:</strong> 500+ golden extraction fixtures (<code>F1 ≥ 98.5%</code>) + runtime Explanation-to-Verdict Verifier (falls back to localized template on drift).</li>
-              <li><strong>Legal-Ops Rule Studio (Ph 2):</strong> YAML rules gated by ≥25 golden fixtures + 30-day shadow replay; unmapped CBAs fail safe to Tier 2.</li>
-            </ul>
-          </div>
-          <div class="card white">
-            <span class="pill amber">DESIGN &amp; TRUST SYSTEM</span>
-            <h3 style="margin-top:8px;">Designing High-Stakes Compliance Without Friction</h3>
-            <ul style="margin-top:6px;">
-              <li><strong>Prevent, Don't Police:</strong> Inline statutory progress bar &amp; holiday premiums update in &lt;200ms as hours are entered—zero surprise rejections.</li>
-              <li><strong>Glass-Box Trust Badges:</strong> UI visually separates <em>Deterministic Rule</em> vs. <em>Alfie Explanation</em>, with clickable <em>"Why?"</em> legal citations &amp; specialist escape hatch.</li>
-              <li><strong>Adaptive Modality &amp; Contract UI:</strong> Grid for hourly timesheets; day-count rest attestation for France <em>Forfait Jours</em>; conversational Alfie for rare LOA life events.</li>
-              <li><strong>Progressive Disclosure &amp; GDPR Art. 9:</strong> Employees see calm pay preview; Managers see 1-click batch signal (diagnosis redacted); Local HR sees dense Dossiers.</li>
-            </ul>
-          </div>
+          <div class="card white"><h3>Specialists don't trust it and re-check everything</h3><p>They co-write the test cases, see shadow results first-hand, and auto-clear starts with standard weeks before overtime.</p></div>
+          <div class="card white"><h3>Employees under-report to avoid a block</h3><p>Blocks are explained, not punitive; requesting an exception takes 2 clicks; bunching just below caps alerts Legal Ops.</p></div>
+          <div class="card white"><h3>Annual law changes swamp engineering</h3><p>Rules carry effective dates; Legal Ops authors them in Phase 2 with required tests and replay.</p></div>
+          <div class="card white"><h3>Large clients track time in other tools</h3><p>The engine is also an API, so imported timesheets get the same checks.</p></div>
         </div>
       </div>
-      <div class="s-footer">
-        <span>Next: Live Clickable Prototype Demo (7 Minutes) — Includes 60-Sec Walkthrough &amp; Rule Engine Inspector</span>
-        <span>Slide 6 / 14</span>
-      </div>
+      <div class="s-footer"><span>Biggest delivery risk remains A5: payroll accepting adjustments via API</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 7: LIVE DEMO LAUNCHER -->
-    <section class="slide hero" data-title="Live Demo: Interactive Clickable Prototype" data-time="0:08–0:15 · Live Prototype (7 min)" data-notes="Switch to the live clickable prototype now! Walk through 4 crisp moments: (1) Kenji in Tokyo hitting Japan Art. 36 45h/mo cap + simulate Public Holiday -> toggle Rule Engine Inspector to show multi-window 80h avg / 720h yr caps -> Request Special Clause; (2) Camille in Paris: show 39h Tier-0 submit AND toggle France Forfait Jours adaptive UI; (3) Switch to Client Admin (Cutoff SLA + 1-click batch approve) and Local HR Specialist (live Evidence Dossier -> Sign & Sync); (4) Quick tour of Germany Mutterschutz LOA + BUrlG PTO Rollover Notice + Phase 2 Berlin VAT Expense Guard.">
+    <!-- 15 Q&A -->
+    <section class="slide hero" data-title="Questions" data-time="23:00–30:00 · Q&amp;A" data-notes="Open it up. If there's a lull, ask the panel the three questions on screen. They're the things that would change my plan the most, and asking them shows you know where your own assumptions are weakest.">
       <div>
-        <div class="eyebrow">06 · Tangible Clickable Demo (Live State Across 3 Personas)</div>
-        <h2 class="s-title">Live Walkthrough: Pebl + Alfie Lifecycle Guard</h2>
-        <p class="s-sub">Interactive prototype demonstrating real-time statutory guardrails, adaptive contract UI, cross-persona handoffs, Ask Alfie sidebar, and the live Rule Engine Inspector.</p>
+        <div class="eyebrow">Questions</div>
+        <h2 class="s-title">Thank you. Three things I'd want to learn from you</h2>
       </div>
-      <div class="grid-4" style="margin: 10px 0;">
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
-          <div style="color:#FCD34D; font-weight:800; font-size:12px;">1 · PREVENT AT ENTRY</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">JP Art. 36, FR 35h &amp; Holidays</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Trigger Art. 36 cap, simulate a Public Holiday, or switch France to <em>Forfait Jours</em> adaptive mode.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
-          <div style="color:#6EE7B7; font-weight:800; font-size:12px;">2 · ENG INSPECTOR</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">Deterministic JSON Trace</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Inspect multi-window JP caps (80h avg / 720h yr), 4-tier trace, AI Verifier &amp; SHA-256 hash.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
-          <div style="color:#93C5FD; font-weight:800; font-size:12px;">3 · 3-PERSONA SYNC</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">Cutoff SLA &amp; HR Cockpit</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Batch approve Tier-0 items in Client Admin; resolve Kenji's Tier-2 Dossier in Local HR.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:16px;">
-          <div style="color:#F9A8D4; font-weight:800; font-size:12px;">4 · LOA, PTO &amp; PHASE 2</div>
-          <div style="font-size:14px; font-weight:700; margin-top:6px;">Mutterschutz, BUrlG &amp; VAT</div>
-          <p style="font-size:12.5px; color:#CBD5E1; margin-top:6px; line-height:1.45;">Send German <em>BUrlG</em> PTO rollover notice, plan split-pay LOA &amp; fix Berlin VAT receipt.</p>
-        </div>
+      <div class="grid-3" style="margin-top:14px;">
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:16px; color:#F1F5F9; font-size:14.5px; line-height:1.5;">How do specialist hours split today between Time, Leave and Expenses?</div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:16px; color:#F1F5F9; font-size:14.5px; line-height:1.5;">How does payroll take corrections today, and how close is it to accepting them by API?</div>
+        <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:16px; color:#F1F5F9; font-size:14.5px; line-height:1.5;">For the time-off tickets Alfie doesn't deflect today, what are the most common reasons it hands off?</div>
       </div>
-      <div style="display:flex; align-items:center; gap:14px;">
-        <a href="../prototype/index.html" target="_blank" style="background:#10B981; color:#FFF; padding:14px 26px; border-radius:12px; font-weight:800; font-size:15px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; box-shadow:0 10px 25px -8px rgba(16,185,129,0.5);">Open Clickable Prototype ↗</a>
-        <span style="font-size:13px; color:#94A3B8;">Includes built-in 60-Second Walkthrough bar for solo exploration after the panel.</span>
-      </div>
-      <div class="s-footer">
-        <span>Self-contained interactive web prototype — zero backend required</span>
-        <span>Slide 7 / 14</span>
-      </div>
+      <div class="s-footer"><span>Write-up · prototype · test harness linked from the case study hub</span><span class="pg"></span></div>
     </section>
 
-    <!-- SLIDE 8: ASSUMPTIONS & WHAT WE TEST FIRST -->
-    <section class="slide" data-title="Showing Our Work: Assumptions & First Tests" data-time="0:15–0:17 · Assumptions & Validation" data-notes="Now let's show our work explicitly: I don't have Pebl's internal database today, so every roadmap choice rests on 5 explicit, falsifiable assumptions. Here is exactly what I would test BEFORE shipping automated payroll approval—anchored by a 2-payroll-cycle Shadow Mode dark launch with a strict 0.00% false-pass gate.">
-      <div class="s-header">
-        <div class="eyebrow">07 · Show Your Work: Explicit Assumptions & Validation Sequence</div>
-        <h2 class="s-title">What We Assume—and What We Test First Before Automating Payroll</h2>
-      </div>
-      <div class="s-body">
-        <div class="grid-12">
-          <div class="card white" style="padding:14px 16px;">
-            <h3 style="margin-bottom:8px;">Five Falsifiable Core Assumptions</h3>
-            <table>
-              <thead><tr><th>ID</th><th>Assumption</th><th>Week 1–2 Validation</th></tr></thead>
-              <tbody>
-                <tr><td><strong>A1</strong></td><td>Top 6 owned-entity markets drive <strong>55–65%</strong> of manual Time/LOA HR hours.</td><td>SQL audit of 90d Zendesk & HR touch logs.</td></tr>
-                <tr><td><strong>A2</strong></td><td><strong>70–80%</strong> of timesheets are Tier-0 clean once codified.</td><td>Dry-run rules on 2 historical payroll cycles.</td></tr>
-                <tr><td><strong>A3</strong></td><td>40%+ of LOA HR time is doc chasing & pay-split math.</td><td>Shadow 8 Local HR specialists across regions.</td></tr>
-                <tr><td><strong>A4</strong></td><td>Inline Glass-Box alerts drive <strong>&gt;75%</strong> self-correction.</td><td>Moderated usability test (n=12 users).</td></tr>
-                <tr><td><strong>A5</strong></td><td>Payroll APIs accept idempotent OT/LOA earning deltas.</td><td>Week 1 architecture spike with Payroll Eng.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="card brand" style="display:flex; flex-direction:column; gap:12px;">
-            <h3>What We Test FIRST (De-Risking Gates)</h3>
-            <div style="background:#FFF; border-radius:10px; padding:12px; border:1px solid #BFDBFE;">
-              <div style="font-size:12px; font-weight:800; color:#1D4ED8;">TEST 1 · WEEKS 1–2: FORENSIC OPS AUDIT</div>
-              <p style="font-size:12.5px; margin-top:4px;">Validate Pareto country curve & error taxonomy. If Expenses actually dwarfs Time/LOA in HR hours, we swap Phase 1/2 cleanly.</p>
-            </div>
-            <div style="background:#FFF; border-radius:10px; padding:12px; border:1px solid #BFDBFE;">
-              <div style="font-size:12px; font-weight:800; color:#1D4ED8;">TEST 2 · WEEKS 2–3: GLASS-BOX USABILITY</div>
-              <p style="font-size:12.5px; margin-top:4px;">Test clickable prototype with 4 Employees, 4 Client Admins & 4 HR Specialists to verify alerts feel protective, not punitive.</p>
-            </div>
-            <div style="background:#ECFDF5; border-radius:10px; padding:12px; border:1px solid #6EE7B7;">
-              <div style="font-size:12px; font-weight:800; color:#047857;">TEST 3 · WEEKS 6–8: 2-CYCLE SHADOW MODE &amp; CI EVALS</div>
-              <p style="font-size:12.5px; margin-top:4px; color:#065F46;">Run Policy Graph silently on live FR, US (CA) &amp; JP payrolls. <strong>Hard Exit Gate: ≥99.5% HR agreement, 0.00% false-pass breaches, F1 ≥98.5%, 100% verifier catch</strong> — runnable live in <a href="../evals/index.html" target="_blank" style="color:#047857; font-weight:700;">Live Evals Dashboard ↗</a>.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="s-footer">
-        <span>Intellectual Honesty: If data invalidates A1 or A5, architecture stays intact while sequencing adapts</span>
-        <span>Slide 8 / 14</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 9: WHAT WE DID NOT PRIORITIZE -->
-    <section class="slide" data-title="What We Did NOT Prioritize & Why" data-time="0:17–0:18 · Trade-offs" data-notes="Great PMs are defined as much by what they cut as what they build. Here are 5 tempting things we deliberately left OUT of MVP, why cutting them protects quality and time-to-value, and our exact plan to revisit the right ones in Phase 2.">
-      <div class="s-header">
-        <div class="eyebrow">08 · Ruthless Prioritization & Explicit Non-Goals</div>
-        <h2 class="s-title">What We Did NOT Prioritize in MVP—and Why</h2>
-        <p class="s-sub">Protecting zero-breach quality and 12-week velocity by cutting scope that adds disproportionate risk or low initial leverage.</p>
-      </div>
-      <div class="s-body">
-        <div class="card white" style="padding:10px 14px;">
-          <table>
-            <thead>
-              <tr><th style="width:24%;">Deprioritized Item</th><th style="width:46%;">Why We Cut It from Phase 1 MVP</th><th style="width:30%;">When / How We Revisit</th></tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>185-Country Day-1 Automation</strong></td>
-                <td>Encoding 185 labor codes upfront delays launch by 12+ months; long-tail partner countries represent tiny touch volume.</td>
-                <td><strong>Tiered Coverage:</strong> 6 owned-entity archetypes (MVP) → 20+ markets via Legal-Ops DSL (Phase 2); Tier-3 gets Alfie checklists + HR dossiers.</td>
-              </tr>
-              <tr>
-                <td><strong>Full Expense Suite in Phase 1</strong></td>
-                <td>Expense tax mistakes are recoverable next cycle; OT/LOA violations carry acute legal/criminal liability & payroll stops. Matches Sr. PM, Time charter.</td>
-                <td><strong>Phase 2 (Wks 13–22):</strong> Plugs directly into the shared Compliance Verdict API + Audit Trail built in Phase 1.</td>
-              </tr>
-              <tr>
-                <td><strong>Autonomous LLM Math & Gov E-Filing</strong></td>
-                <td>LLMs hallucinate boundary date math; government statutory portals break silently across countries.</td>
-                <td>Deterministic engine always computes; Local HR signs statutory filings using pre-built Evidence Dossiers.</td>
-              </tr>
-              <tr>
-                <td><strong>Biometric / Frontline Shift Kiosks</strong></td>
-                <td>Pebl's EOR ICP is distributed knowledge, technical & hybrid workers—not brick-and-mortar retail shifts.</td>
-                <td>Serve niche frontline clients via <strong>Pebl API / Partner Integrations</strong> feeding our Verdict API.</td>
-              </tr>
-              <tr>
-                <td><strong>Auto-Scraping Client Handbooks</strong></td>
-                <td>Unvetted client policies often violate local statutory minimums; silent import risks encoding illegal defaults.</td>
-                <td>Guided Client Policy Builder enforcing statutory floors automatically with explicit Admin sign-off.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="s-footer">
-        <span>Every cut either reduces compliance blast radius or avoids duplicating infrastructure</span>
-        <span>Slide 9 / 14</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 10: PHASED MVP ROADMAP -->
-    <section class="slide" data-title="The Plan: Phased MVP & Execution Roadmap" data-time="0:18–0:20 · MVP Plan" data-notes="Here's what we ship first and how it scales cleanly across 3 phases. Notice why our 6 MVP countries (US, France, Japan, Germany, UK, Canada) were deliberately chosen: they aren't just high volume owned-entity markets—they test 4 completely different regulatory archetypes so we prove the Policy Graph generalizes before scaling to 20+ and 185 countries.">
-      <div class="s-header">
-        <div class="eyebrow">09 · The Plan: What We Ship First & How It Scales</div>
-        <h2 class="s-title">12-Week MVP Wedge → Unified Lifecycle Platform</h2>
-        <p class="s-sub">Start with Time & Statutory LOA in 6 owned-entity markets covering 4 distinct labor-law archetypes, then expand Expenses & countries on the same rail.</p>
-      </div>
-      <div class="s-body">
-        <div class="grid-3">
-          <div class="card brand" style="border-top: 4px solid #2563EB;">
-            <span class="pill blue">PHASE 1 · MVP (WEEKS 1–12)</span>
-            <h3 style="margin-top:10px; color:#1E3A8A;">Time + Statutory LOA Core</h3>
-            <p style="font-weight:700; color:#1E40AF; margin-bottom:8px;">6 Owned-Entity Markets: US (Fed/CA/NY), FR, JP, DE, UK, CA</p>
-            <ul>
-              <li><strong>Wk 1–3:</strong> Ticket audit, Payroll API spike, prototype usability test, Legal golden fixtures.</li>
-              <li><strong>Wk 4–7:</strong> Policy Graph v1 + Pre-Flight Timesheet Guard + Alfie LOA Concierge + HR Cockpit.</li>
-              <li><strong>Wk 6–8:</strong> <strong>2-Cycle Shadow Mode</strong> (≥99.5% agreement, 0.00% false-pass gate).</li>
-              <li><strong>Wk 9–12:</strong> Graduated GA (Tier-0 auto-clear → tiered OT → LOA dossiers).</li>
-            </ul>
-          </div>
-          <div class="card emerald" style="border-top: 4px solid #059669;">
-            <span class="pill green">PHASE 2 · SCALE (WEEKS 13–22)</span>
-            <h3 style="margin-top:10px; color:#065F46;">Expenses + 20+ Markets</h3>
-            <p style="font-weight:700; color:#047857; margin-bottom:8px;">Reuse identical Compliance Gate & Audit Rail</p>
-            <ul>
-              <li><strong>Expense Tax Compliance:</strong> Multi-currency receipt OCR + VAT/GST ID validation + statutory per-diem & mileage caps + taxable-benefit split.</li>
-              <li><strong>Legal-Ops Rule Studio (DSL):</strong> Legal teams author/version YAML rules with CI golden tests → scale from 6 → 20+ markets (~85% EOR volume).</li>
-              <li><strong>External Tracker API:</strong> Route Harvest/Jira/Workday timesheets through Verdict API.</li>
-            </ul>
-          </div>
-          <div class="card white" style="border-top: 4px solid #4F46E5;">
-            <span class="pill slate">PHASE 3 · MONTHS 6–12</span>
-            <h3 style="margin-top:10px;">Proactive Workforce Intelligence</h3>
-            <p style="font-weight:700; color:#334155; margin-bottom:8px;">Cross-module compliance & predictive ops</p>
-            <ul>
-              <li><strong>Cross-Module Conflict Guard:</strong> Detect work logged during active statutory LOA or travel-location tax residency risk.</li>
-              <li><strong>Predictive Payroll Risk Radar:</strong> Alert Client Admins 10 days pre-cutoff on Art. 36 pacing or PTO expiry with 1-click Alfie remediation.</li>
-              <li><strong>Long-Tail Expansion:</strong> Tier-2/3 markets onboarded incrementally via Legal-Ops DSL.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="s-footer">
-        <span>4 Archetypes Proven in MVP: Daily/Exempt OT (US) · 35h+RTT (FR) · Monthly Cap Agreement (JP) · Split-Payer LOA (DE/UK)</span>
-        <span>Slide 10 / 14</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 11: PRD EXCERPT HIGHLIGHTS -->
-    <section class="slide" data-title="Experience-Level PRD Highlights" data-time="0:20–0:21 · PRD Excerpt" data-notes="Quick summary of our experience-level PRD excerpt so Design & Engineering see the concrete acceptance criteria and edge cases already thought through—especially retro-edits after payroll lock, cross-midnight shifts, and GDPR Art. 9 medical privacy.">
-      <div class="s-header">
-        <div class="eyebrow">10 · Experience-Level PRD Excerpt</div>
-        <h2 class="s-title">Pre-Flight Compliance Guard & Statutory LOA Concierge Specs</h2>
-      </div>
-      <div class="s-body">
-        <div class="grid-2">
-          <div class="card white">
-            <h3>Core Functional Acceptance Criteria</h3>
-            <ul>
-              <li><strong>FR-1 Live Cap Bar (&lt;200ms):</strong> Updates statutory accumulator + exact OT tier breakdown + estimated gross pay delta on every timesheet edit.</li>
-              <li><strong>FR-2 Actionable Remediation:</strong> <code>SOFT_WARN</code> requires inline ack; <code>HARD_BLOCK</code> prevents non-compliant submit and offers 2-click compliant adjustment OR Special Exception workflow.</li>
-              <li><strong>FR-3 Conversational LOA Intake:</strong> Extracts dates/type → deterministic engine computes job-protected window, Employer vs. State pay split, PTO accrual impact & mandatory doc checklist.</li>
-              <li><strong>FR-4 Manager Batch Approve:</strong> Collapses clean Tier-0 submissions into 1-click batch approval; surfaces plain-English risk cards only for exceptions.</li>
-              <li><strong>FR-5 Local HR Evidence Dossier:</strong> Pre-verified docs, inheritance rule trace, statutory filing deadlines & 1-click Payroll Sync.</li>
-            </ul>
-          </div>
-          <div class="card white">
-            <h3>Critical Edge Cases Engineered Upfront</h3>
-            <ul>
-              <li><strong>Post-Lock Retro Edits:</strong> Closed payroll periods stay strictly immutable; approved edits evaluate at original <code>effective_date</code> and emit signed <code>retro_delta</code> for next cycle.</li>
-              <li><strong>Mid-Period Transitions:</strong> Per-day evaluation handles exempt↔non-exempt switches & M&A tenure inheritance cleanly.</li>
-              <li><strong>Cross-Midnight & Regional Holidays:</strong> Splits shifts across employee jurisdiction timezone using sub-national holiday calendars (e.g., Bavaria vs. Berlin).</li>
-              <li><strong>GDPR Art. 9 Medical Privacy:</strong> Sick/maternity certs extract only payroll dates & verification flags; raw diagnosis redacted from Client Admins (RBAC Local HR only).</li>
-              <li><strong>Fail-Safe Fallback:</strong> Policy Graph errors or unmapped CBAs always route to <code>TIER_2_HR_ESCALATION</code>.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="s-footer">
-        <span>Full JSON API Schemas, State Machine & SQL Queries in docs/04-architecture-and-prd-specs.md</span>
-        <span>Slide 11 / 14</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 12: METRICS & HOW WE'D KNOW IT WORKED -->
-    <section class="slide" data-title="How We'd Know It Worked: Metrics & Guardrails" data-time="0:21–0:22 · Success Metrics" data-notes="How do we know this worked—and how do we guarantee we didn't just hide risk to hit an automation target? Our North Star is Compliant Straight-Through Rate (CSTR), which explicitly pairs zero HR touches WITH zero compliance breaches and zero payroll rework. Every primary efficiency metric is paired with a strict counter-metric guardrail.">
-      <div class="s-header">
-        <div class="eyebrow">11 · Measurement Plan & Hard Guardrails</div>
-        <h2 class="s-title">How We'd Know It Worked: Speed + Efficiency, Gated by Zero Breaches</h2>
-      </div>
-      <div class="s-body">
-        <div class="card brand" style="display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px 24px;">
-          <div>
-            <span class="pill blue">NORTH STAR METRIC</span>
-            <h3 style="font-size:18px; color:#1E3A8A; margin-top:6px;">Compliant Straight-Through Rate (CSTR)</h3>
-            <p style="color:#1E40AF; font-size:13.5px;">% of submitted Time & LOA items finalized for payroll with <strong>0 Local HR manual touches</strong> AND <strong>0 compliance/payroll retro-adjustments</strong>.</p>
-          </div>
-          <div style="text-align:right; flex-shrink:0;">
-            <div style="font-size:12px; font-weight:700; color:#475569;">TIER-1 6-MO TARGET</div>
-            <div class="kpi-num" style="color:#1D4ED8;">18% → ≥70%</div>
-          </div>
-        </div>
-
-        <div class="grid-4">
-          <div class="card white">
-            <span class="pill green">EFFICIENCY</span>
-            <div class="kpi-num" style="color:#059669; margin-top:8px;">-60%</div>
-            <div class="kpi-label">Local HR Manual Touches / 1k Employees</div>
-            <p style="font-size:12px; margin-top:6px;">Time/LOA ticket deflection rises from <strong>18% → ≥65%</strong>.</p>
-          </div>
-          <div class="card white">
-            <span class="pill blue">SPEED</span>
-            <div class="kpi-num" style="color:#2563EB; margin-top:8px;">&lt;6 hrs</div>
-            <div class="kpi-label">Median Timesheet Approval</div>
-            <p style="font-size:12px; margin-top:6px;">Down from ~4.5 days. Statutory LOA plan: 7d → <strong>&lt;24h</strong>.</p>
-          </div>
-          <div class="card red">
-            <span class="pill red">HARD GUARDRAIL</span>
-            <div class="kpi-num" style="color:#DC2626; margin-top:8px;">0.00%</div>
-            <div class="kpi-label">Statutory Compliance Breaches</div>
-            <p style="font-size:12px; margin-top:6px; color:#991B1B;">Zero missed OT tiers, Art. 36 violations, or invalid LOA denials.</p>
-          </div>
-          <div class="card amber">
-            <span class="pill amber">UX & QUALITY GUARDRAILS</span>
-            <div class="kpi-num" style="color:#D97706; margin-top:8px;">&lt;3% / &lt;0.5%</div>
-            <div class="kpi-label">False Blocks / Retro Payroll Edits</div>
-            <p style="font-size:12px; margin-top:6px; color:#92400E;">Plus Employee & Admin CSAT <strong>≥4.6/5</strong> & ≥75% Tier-1 self-fix.</p>
-          </div>
-        </div>
-      </div>
-      <div class="s-footer">
-        <span>Instrumented via immutable compliance_audit_receipts + payroll_retro_deltas (SQL ready in Appendix)</span>
-        <span>Slide 12 / 14</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 13: RISKS & MITIGATIONS -->
-    <section class="slide" data-title="Key Risks, Blind Spots & Mitigations" data-time="0:22–0:23 · Risks" data-notes="Before opening to Q&A, let me proactively name the 4 biggest risks that could derail this—including a subtle behavioral one: Goodhart's Law / employee under-reporting right below statutory caps. We monitor cap-clustering telemetry explicitly so we catch gaming early.">
-      <div class="s-header">
-        <div class="eyebrow">12 · Pre-Mortem: What Could Go Wrong?</div>
-        <h2 class="s-title">Key Risks & How We Mitigate Them by Design</h2>
-      </div>
-      <div class="s-body">
-        <div class="grid-2">
-          <div class="card white">
-            <h3>1. Local HR Distrusts Automation ("Shadow Re-Checking")</h3>
-            <p><strong>Risk:</strong> Specialists manually re-audit Tier-0 items anyway, neutralizing ops savings.</p>
-            <p style="margin-top:6px; color:#047857;"><strong>Mitigation:</strong> Earned autonomy—co-author golden test fixtures with HR leads, run 2 transparent cycles of Shadow Mode, and graduate from 0-OT standard weeks before enabling tiered OT auto-clear.</p>
-          </div>
-          <div class="card white">
-            <h3>2. Goodhart's Law: Employees Under-Report Below Caps</h3>
-            <p><strong>Risk:</strong> Hard blocks scare employees into working 49h in Japan while logging 44.5h to avoid friction.</p>
-            <p style="margin-top:6px; color:#047857;"><strong>Mitigation:</strong> Protective, non-punitive UX + frictionless 2-click Special Clause request + <strong>Cap-Clustering Telemetry</strong> alerting Legal Ops if submissions spike abnormally at 44.5–45.0h.</p>
-          </div>
-          <div class="card white">
-            <h3>3. Annual Labor Law Changes Overload Engineering</h3>
-            <p><strong>Risk:</strong> Statutory caps/rates shift every Jan/Apr across dozens of countries, creating eng backlog.</p>
-            <p style="margin-top:6px; color:#047857;"><strong>Mitigation:</strong> Phase 2 Legal-Ops YAML Rule Studio with effective-date scheduling, mandatory CI golden fixtures & automated 30-day replay diffs.</p>
-          </div>
-          <div class="card white">
-            <h3>4. Enterprise Clients Using External Time Trackers</h3>
-            <p><strong>Risk:</strong> Large clients track hours in Jira/Harvest/Workday and bypass Pebl's native timesheet UI.</p>
-            <p style="margin-top:6px; color:#047857;"><strong>Mitigation:</strong> Layer 2 Compliance Verdict API is headless—API-ingested timesheets hit the exact same compliance gate & notify admins in Slack/Pebl pre-cutoff.</p>
-          </div>
-        </div>
-      </div>
-      <div class="s-footer">
-        <span>Pause Point 3: Ready to dive into your "Why" & "What If" questions!</span>
-        <span>Slide 13 / 14</span>
-      </div>
-    </section>
-
-    <!-- SLIDE 14: OPEN Q&A -->
-    <section class="slide hero" data-title="Q&A & Cross-Functional Discussion" data-time="0:23–0:30 · Open Q&A" data-notes="Thank you! Let's open the floor for 'why' and 'what if' questions across Product, Engineering, Design, and Legal/Ops. I have the live clickable prototype, full JSON API contracts, SQL metrics, and 5-page write-up right here if you'd like to zoom into any detail.">
-      <div>
-        <div class="eyebrow">13 · Open Discussion & Deep Dives</div>
-        <h2 class="s-title">Questions, Challenges & "What Ifs"?</h2>
-        <p class="s-sub">Happy to jump back into the live prototype, unpack the Policy Graph / Payroll state machine, or pressure-test any assumption or trade-off.</p>
-      </div>
-      <div class="grid-3">
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:18px;">
-          <div style="font-size:12px; font-weight:800; color:#93C5FD;">CORE THESIS RECAP</div>
-          <p style="font-size:13.5px; color:#E2E8F0; margin-top:8px; line-height:1.5;">Close Alfie's <strong>98.2% → 18%</strong> deflection gap with a deterministic Compliance Gate—not a bigger chatbot.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:18px;">
-          <div style="font-size:12px; font-weight:800; color:#6EE7B7;">MVP DISCIPLINE</div>
-          <p style="font-size:13.5px; color:#E2E8F0; margin-top:8px; line-height:1.5;">Ship <strong>Time + Statutory LOA</strong> across 6 owned-entity archetypes first; validate via 2-cycle Shadow Mode; extend Expenses on same rail in Phase 2.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:14px; padding:18px;">
-          <div style="font-size:12px; font-weight:800; color:#FCD34D;">MEASURABLE IMPACT</div>
-          <p style="font-size:13.5px; color:#E2E8F0; margin-top:8px; line-height:1.5;"><strong>≥70% CSTR</strong> · <strong>-60% HR touches</strong> · <strong>&lt;6h approvals</strong> · <strong>0.00% statutory compliance breaches</strong>.</p>
-        </div>
-      </div>
-      <div style="display:flex; gap:12px; flex-wrap:wrap;">
-        <a href="../prototype/index.html" target="_blank" style="background:#10B981; color:#FFF; padding:12px 20px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none;">Re-open Clickable Prototype ↗</a>
-        <a href="../evals/index.html" target="_blank" style="background:#2563EB; color:#FFF; padding:12px 20px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none;">✓ Run Live Evals Dashboard ↗</a>
-        <a href="../index.html" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#FFF; padding:12px 20px; border-radius:10px; font-weight:600; font-size:14px; text-decoration:none;">Back to Case Study Hub</a>
-      </div>
-      <div class="s-footer">
-        <span>Pebl Case Study · Sr. Product Manager, Time (Core Employee Experience & Workforce Management)</span>
-        <span>Slide 14 / 14</span>
-      </div>
-    </section>
   </main>
 
   <aside class="notes-drawer" id="notesDrawer">
     <div class="notes-header">
-      <span>Presenter Speaker Notes</span>
+      <span>Speaker notes</span>
       <span id="notesTime">0:00–0:01</span>
     </div>
     <div class="notes-text" id="notesText"></div>
@@ -981,6 +758,7 @@
       else if (e.key === 'Escape' && gridOpen) toggleGrid(false);
     });
 
+    slides.forEach((sl, i) => { const p = sl.querySelector('.pg'); if (p) p.textContent = `${i + 1} / ${slides.length}`; });
     goTo(0);
   </script>
 </body>

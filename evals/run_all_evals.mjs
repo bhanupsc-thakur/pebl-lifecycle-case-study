@@ -33,7 +33,9 @@ const report = {
 fs.writeFileSync(path.join(__dirname, 'latest-eval-report.json'), JSON.stringify(report, null, 2) + '\n');
 
 console.log('\n======================================================================');
-console.log(' PEBL ALFIE LIFECYCLE GUARD — AUTOMATED EVALUATION SCORECARD');
+console.log(' LIFECYCLE GUARD — LAUNCH-GATE TEST HARNESS');
+console.log(' NOTE: synthetic test cases; extraction predictions are hand-written');
+console.log(' stand-ins (no model called). Demonstrates the gates, not Pebl results.');
 console.log('======================================================================');
 console.log(` 1. ${l2.suite}: ${l2.passed}/${l2.total} PASSED (${l2.passRatePct}%) -> ${l2.gatePassed ? 'PASS' : 'FAIL'}`);
 if (l2.failed > 0) {

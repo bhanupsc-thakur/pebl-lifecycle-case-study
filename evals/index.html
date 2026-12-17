@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pebl Alfie Lifecycle Guard — Live Compliance & AI Evals Dashboard</title>
+  <title>Lifecycle Guard — Launch-Gate Test Harness (synthetic cases)</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23059669'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>✓</text></svg>" />
   <style>
     :root {
@@ -103,19 +103,20 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="pill-dark">LIVE CI EVAL HARNESS</span>
-      <span>Pebl Alfie Lifecycle Guard — Compliance &amp; AI Evals</span>
+      <span class="pill-dark">TEST HARNESS · SYNTHETIC CASES</span>
+      <span>Lifecycle Guard: how the launch gates run in CI</span>
     </div>
     <div class="nav-links">
       <button class="nbtn primary" id="btnRun">▶ Re-Run All Evals Live</button>
       <button class="nbtn danger" id="btnChaos">⚡ Simulate LLM Hallucination / Breach</button>
       <a class="nbtn" href="../prototype/index.html">Prototype ↗</a>
-      <a class="nbtn" href="../deck/index.html">Slide Deck ↗</a>
+      <a class="nbtn" href="../deck/index.html">Deck ↗</a>
       <a class="nbtn" href="../index.html">← Hub</a>
     </div>
   </header>
 
   <main class="container">
+    <div style="background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:14px;"><strong>Read this first:</strong> every test case here is synthetic and written by me, and the extraction "predictions" are hand-written stand-ins (no model is called). This page shows how each launch gate would be enforced in CI. It is not a measurement on Pebl data; real numbers come from shadow mode on 2 live payroll cycles.</div>
     <section class="hero-card pass" id="heroCard">
       <div>
         <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--subtle);">Live Browser Execution of Exact CI Modules (<code>evals/*.eval.mjs</code>)</div>
@@ -134,8 +135,8 @@
     <section class="card">
       <div class="card-head">
         <div>
-          <div class="card-title">Suite 3 · Pre-GA Shadow-Mode Replay (200 Historical Submissions across 6 Tier-1 Markets)</div>
-          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Weeks 6–8 dark-launch exit gates required before enabling Tier-0 Straight-Through Payroll Processing.</p>
+          <div class="card-title">Suite 3 · Shadow-Mode Gate Replay (demo: 200 synthetic submissions across 6 launch markets)</div>
+          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Weeks 5–12 dark-launch exit gates required before enabling Tier-0 Straight-Through Payroll Processing.</p>
         </div>
         <span class="chip pass" id="shadowChip">PASS</span>
       </div>

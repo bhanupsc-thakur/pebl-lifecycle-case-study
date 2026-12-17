@@ -1533,7 +1533,7 @@
     function bindEmployeeLoaEvents() {
       document.getElementById('sendPtoNoticeBtn')?.addEventListener('click', () => {
         state.ptoNoticeSent = true;
-        showToast('✓ Compliant German BUrlG §7(3) rollover notice sent via Alfie & logged in audit trail.');
+        showToast('✓ German holiday-expiry notice (BUrlG §7) sent via Alfie & logged in audit trail.');
         renderAll();
       });
       document.querySelectorAll('#loaSelector .chip').forEach(btn => {
@@ -1569,7 +1569,7 @@
         <div class="page-header">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
-              <span class="pill blue">PHASE 2 EXTENSION · WEEKS 13–22</span>
+              <span class="pill blue">PHASE 2 EXTENSION · WEEKS 13–24</span>
               <span class="pill pass">Reuses Identical Compliance Gate &amp; Audit Rail</span>
             </div>
             <h1 class="page-title">Expense Tax &amp; VAT Compliance Guard</h1>
@@ -1864,7 +1864,7 @@
         );
       } else if (lower.includes('phase 2') || lower.includes('expense')) {
         pushAlfieReply(
-          'Time & Statutory LOA ship first because OT and statutory leave carry acute legal/criminal liability and block payroll cutoffs. Expenses plugs into the identical Compliance Verdict API & Audit Rail in Phase 2 (Weeks 13–22).',
+          'Time & Statutory LOA ship first because OT and statutory leave carry acute legal/criminal liability and block payroll cutoffs. Expenses plugs into the identical Compliance Verdict API & Audit Rail in Phase 2 (Weeks 13–24).',
           'MVP Sequencing · Phase 1 → Phase 2'
         );
       } else if (lower.includes('vat')) {

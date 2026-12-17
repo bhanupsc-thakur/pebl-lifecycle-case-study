@@ -1,134 +1,85 @@
-# Case Study: Automating Post-Onboarding Lifecycle Management at Pebl
-**Role:** Senior Product Manager, Time — Core Employee Experience & Workforce Management  
-**Scope:** End-to-End AI Agent & Feature Suite for Time & Attendance, Leave of Absence (LOA), and Expense Management  
-**Target Audience:** Product, Engineering, Design, Legal & Global HR Operations Leadership  
+Pebl · Core Employee Experience & Workforce Management · Case Study
 
----
+# Lifecycle Guard: Automating Time, Leave & Expenses for Pebl's Global Workforce
 
-## 1. Executive Summary: The Problem & The "So-What"
+Bhanu Pratap Singh · Senior Product Manager, Time · Strategy, MVP plan and PRD excerpt · December 2026
 
-### Building on Pebl's 2026 Momentum — and Breaking Through the "Chatbot Wall"
-Pebl (formerly Velocity Global) operates as legal Employer of Record (EOR) across **185+ countries** (**65 owned entities** + **120+ in-country partners**), backed by 200+ local legal and HR specialists. In H2 2026, Pebl shipped major building blocks on its AI-first roadmap: evolving **Alfie** into a Workforce Agent (June 2026), launching **Leave Forecasting** with expiry alerts (Nov 2026), adding **Alfie pay slip retrieval** (Nov 2026), and refreshing the embedded **Ask Alfie sidebar** (Dec 2026).
+## 1. The problem
 
-Those releases proved AI's power for guidance and simple self-service—Alfie now deflects **98.2%** of global hiring/compliance queries and **83.5%** of general HR tickets, while cutting reporting requests by >60%. **Yet time-off tickets dropped only 18%**—and high-stakes post-onboarding **Time & Attendance, Statutory LOA (including PTO rollover & public holidays), and Expense Management** still require heavy manual verification by local HR specialists.
+Pebl is the legal employer for workers in 185+ countries: 65 through its own entities and the rest through in-country partners, backed by 200+ local HR and legal experts. Alfie already carries a lot of support load. Pebl reports 83.5% support-ticket deflection and 98.2% on hiring and compliance questions. Time-off tickets, though, fell only 18%.
 
-**Root Cause:** Pre-hire Q&A and Leave Forecasting are *read-only intelligence*. Post-onboarding lifecycle workflows are **stateful, financially binding, and legally enforceable**—tied directly to monthly payroll cutoffs. Because Pebl carries direct legal employer liability, an LLM hallucination isn't a UX quirk; it is an illegal paycheck, a Japan Article 36 administrative sanction, an unpaid French 35h/25%/50% overtime tier, a botched German *Mutterschutz* pay split, or an invalid EU VAT tax deduction. Without a **deterministic compliance gate** sitting between Alfie and Payroll, local HR specialists remain trapped as human middleware.
+My read on that gap: questions deflect well because an answer changes nothing. A timesheet, leave request or expense claim changes someone's pay and can create a legal obligation for Pebl as employer, so today a local specialist checks most of them by hand before payroll cutoff. A better chatbot won't close the gap. What's missing is a check between "employee submits" and "payroll pays" that Pebl can trust without a person in the loop.
 
-### Sizing the Problem & The "So-What" (Unit Economics & Compliance Risk)
-*(Directional Fermi sizing model per **10,000 Supported Employees** at \$399+/mo base EOR pricing—explicit assumptions to verify in Week-1 Ops SQL Audit)*:
-- **Current Manual Load:** ~15,000 monthly lifecycle submissions across Time, LOA, and Expenses. Assuming ~65% currently trigger a Local HR touch (~12 min avg for routine timesheet/expense verification; ~45 min for statutory LOA) = **~2,200 specialist hours/month** (~14 dedicated Ops FTEs per 10k EOR staff ≈ **\$12–\$18/employee/month** in direct Ops COGS, or **3–4.5% of gross EOR revenue**).
-- **Target Impact (Tier-1 Markets = ~60% of volume):** Cutting manual HR touches by **≥60%** recovers **~800 specialist hours/month (~36% of global lifecycle Ops load)** per 10k employees—allowing Pebl to scale EOR headcount **~2.5x without linear Ops hiring**, accelerating timesheet approvals from **~4.5 days → <6 hours**, and preventing **\$15k–\$100k+ per statutory non-compliance incident** (CA PAGA, France URSSAF, Japan Art. 36).
+### Sizing (directional, per 10,000 supported employees; validated in Week 1)
 
-| Stakeholder | Today's Friction | Target State with **Alfie Lifecycle Guard** |
-| :--- | :--- | :--- |
-| **Supported Employees** | Opaque country rules, surprise rejections, confusing LOA pay splits, missed rollover notices, slow payouts. | Real-time inline guardrails, payroll preview before submit, guided LOA & PTO rollover concierge, <6h approvals. |
-| **Client Admins / Managers** | Fear of approving illegal OT/leave abroad; unapproved items stalling monthly payroll cutoff. | Green "Compliance Verified" badges, 1-click batch approval for Tier-0 items, automated payroll-cutoff SLA nudges. |
-| **Pebl Local HR Specialists** | Manual touches scale linearly with headcount; payroll-cutoff crunch; chasing missing certificates. | **≥60% fewer manual touches** in Tier-1 countries; Tier-2 escalations arrive as pre-assembled **Evidence Dossiers**. |
+- **Today:** ~15,000 Time, Leave and Expense submissions a month. If ~65% need a specialist touch (~12 min routine, ~45 min statutory leave), that is **~2,200 specialist hours a month**: about 14 FTEs, or $12–18 per employee per month (3–4.5% of a $399 seat).
+- **Prize:** if the 6 launch markets carry ~60% of that load and we remove 60% of touches there, we save **~800 hours a month (~36% of the total)**. The launch markets could grow ~2.5x before needing more specialists; across all markets that is ~1.5x.
+- **Risk:** a wrong automated verdict is a wrong paycheck. Exposure varies by country: in California, PAGA penalties are charged per employee per pay period; in Japan, an Article 36 violation carries up to ¥300k or 6 months' imprisonment, plus possible public naming; in France, it means back-pay of overtime premiums. For an EOR, the bigger cost is losing the client's trust.
 
----
+| User | Today | With Lifecycle Guard |
+| --- | --- | --- |
+| **Supported employee** | Doesn't know local rules until something is rejected; unclear leave pay; waits days. | Sees the rule and the pay impact before submitting; most items approved same day. |
+| **Client admin / manager** | Unsure whether approving overtime or leave abroad is legal; late approvals hold up payroll. | Items marked as already checked against local law; batch-approve the clean ones; reminders before cutoff. |
+| **Pebl local HR specialist** | Workload grows with headcount; cutoff crunch; chasing documents. | Only sees real exceptions, each arriving with documents, the applicable rules and the pay impact. |
 
-## 2. Strategic Architecture: Alfie Lifecycle Guard
+## 2. Approach: AI explains, rules decide, people handle exceptions
 
-### Core Principle: *"AI Orchestrates & Explains; Deterministic Rules Compute & Gate; Humans Resolve True Exceptions."*
+Even a 99%-accurate model produces 1,000 wrong decisions per 100,000 submissions. So the language model never makes the compliance call. It sits on either side of a deterministic rules engine:
 
-Embedded natively inside Pebl's **Global Work Platform™** and **Ask Alfie** sidebar—extending (not replacing) Pebl's existing Leave Forecasting and HRIS/Payroll systems of record:
+**Alfie (intake and explanation).** Reads the request, receipt or certificate in the employee's language and explains the outcome. Never calculates pay, caps or tax. Before an explanation is shown, a check confirms it matches the engine's verdict; if it doesn't, Alfie falls back to a fixed template.
 
-```
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│ LAYER 1: ALFIE AGENTIC UX (Intake, OCR & Localized Explanation — 50+ Languages) │
-│ • Inline inside Timesheets, LOA/PTO, Expenses + Ask Alfie Sidebar + Slack/Teams │
-│ • Extracts dates, leave intent & receipt VAT fields; explains verdicts simply   │
-│ ⛔ STRICT BOUNDARY: LLM NEVER computes statutory rates, caps, or tax math.       │
-│ ✓ AI EVAL GUARDRAIL: Post-check verifies explanation matches engine verdict 100% │
-└───────────────────────────────────────┬─────────────────────────────────────────┘
-                                        ▼
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│ LAYER 2: VERSIONED JURISDICTION POLICY GRAPH (Deterministic Compliance OS)      │
-│ Reads Source of Truth: HRIS/Contracts + Leave Ledger (zero duplicate master DB) │
-│ 4-Tier Precedence Chain evaluated at exact effective_date:                      │
-│   1. Statutory Law (Country/State/Region — immutable legal floor/cap)           │
-│   2. CBA / Pebl Entity Policy (65 owned entities; e.g., Syntec CBA)             │
-│   3. Client Company Policy (validated >= Statutory Floor at setup)              │
-│   4. Contract & Tenure (exempt/non-exempt, forfait jours, inherited M&A tenure) │
-│ Outputs: PASS / SOFT_WARN / HARD_BLOCK / ESCALATE_HR + Payroll Delta + SHA-256  │
-└───────────────────────────────────────┬─────────────────────────────────────────┘
-                                        ▼
-┌─────────────────────────────────────────────────────────────────────────────────┐
-│ LAYER 3: RISK-TIERED ROUTING & OWNED-VS-PARTNER EXECUTION                       │
-│ • Tier 0 (70–80%): Clean owned-entity items → Straight-Through to Payroll       │
-│ • Tier 1 (15–20%): Caught inline BEFORE submit (Art. 36 warn, missing VAT ID)   │
-│ • Tier 2 (5–10%): Complex LOA / Special OT → Local HR Evidence Dossier          │
-│ • Partner Entities (120+ ICP countries): Alfie Guided Intake → ICP Handoff Pack │
-└─────────────────────────────────────────────────────────────────────────────────┘
-```
+**Rules engine (the decision).** Versioned rules per jurisdiction, applied in order: statute → collective agreement / entity policy → client policy → individual contract. Reads from HRIS and the leave ledger rather than keeping its own copy. Returns pass, warn, block or send-to-specialist, plus the pay impact and an audit record.
 
-### Handling Pebl's Real Operating Reality: Owned Entities (65) vs. Partner Entities (120+)
-- **Owned Entities (Tier 1 & Tier 2 — 65 countries):** Pebl owns the local legal entity and payroll rails → full deterministic Policy Graph + Tier-0 Straight-Through Processing directly into Pebl Payroll.
-- **In-Country Partner (ICP) Entities (Tier 3 — 120+ countries):** Local partners control payroll filings and cutoffs → Alfie provides localized guided checklists + pre-validated **ICP Handoff Packets** (cutting partner back-and-forth by ~50% without brittle unowned payroll integrations).
+**Routing.** *Auto-clear* (est. 70–80%) goes straight to payroll · *Self-fix* (15–20%) is caught before submit · *Specialist review* (5–10%) arrives as a prepared case. In partner countries, where Pebl doesn't run payroll, nothing auto-clears: Alfie collects a complete, pre-checked packet for the partner instead.
 
----
+## 3. Assumptions, what I'd test first, and what I cut
 
-## 3. Showing Our Work: Assumptions, First Tests & What We Cut
+| # | Assumption | How I'd check it |
+| --- | --- | --- |
+| A1 | 6 owned-entity markets (US, UK, DE, FR, JP, CA) drive 55–65% of manual Time and Leave hours. | Week 1: 90 days of ticket and handle-time data by country and type. |
+| A2 | 70–80% of timesheets and routine leave are clean once rules are encoded. | Shadow mode over 2 real payroll cycles (below). |
+| A3 | 40%+ of specialist leave time goes to chasing documents and working out who pays what. | Week 2: shadow 8 specialists across regions. |
+| A4 | Showing the rule before submit gets >75% of employees to fix issues themselves, without hurting CSAT. | Weeks 2–3: prototype test, 12 users (employees, admins, specialists). |
+| A5 | Payroll can accept overtime and leave adjustments through an API without re-architecture. | Week 1: spike with Payroll and HRIS engineering. Biggest delivery risk. |
 
-### Five Falsifiable Assumptions & Validation Plan
-| # | Assumption | Why It Matters | How We Validate First (Weeks 1–3) |
-| :--- | :--- | :--- | :--- |
-| **A1** | Top 6 owned-entity markets (**US, UK, Germany, France, Japan, Canada**) drive **55–65%** of manual Time/LOA HR hours. | Determines MVP country wedge & Fermi ROI sizing. | SQL audit of 90d Zendesk/HR touch logs + payroll retro adjustments by country & category. |
-| **A2** | **70–80%** of timesheet & routine leave submissions are Tier-0 compliant once codified. | Drives achievable Ops COGS reduction. | **2-Cycle Shadow Mode** dry run over live payrolls in FR, US (CA), JP. |
-| **A3** | Local HR spends **40%+ of LOA handle time** chasing docs, checking eligibility & splitting Employer/State pay. | Validates ROI of Tier-2 Evidence Dossiers. | Time-motion shadowing of 8 Local HR specialists across NAMER, EMEA & APAC. |
-| **A4** | Glass-Box inline alerts drive **>75% Tier-1 self-correction** without hurting CSAT or causing under-reporting. | Shifts work left from Ops to self-service safely. | Moderated prototype usability study (n=12: 4 employees, 4 client admins, 4 HR specialists). |
-| **A5** | Existing **Pebl Payroll APIs** accept idempotent OT/LOA earning/deduction deltas without core payroll re-architecture. | Primary engineering critical-path risk. | Week-1 joint architecture spike with Payroll & HRIS Engineering leads. |
+**Launch gate (shadow mode, Weeks 5–12, 2 monthly payroll cycles in FR, US-CA and JP):** the engine runs silently next to specialists. Auto-clear turns on per market only if it agrees with specialists ≥99.5% of the time, never passes something a specialist blocked, and extraction scores F1 ≥98.5% on a labeled set of real Pebl requests.
 
-### What We Test FIRST (Before Automating a Single Paycheck)
-1. **Weeks 1–2 — Ops Forensic Audit & Payroll API Spike:** Verify the Pareto country curve and specialist handle-time economics. *(If data shows Expenses dwarfs Time/LOA in HR hours and payroll risk, we cleanly swap Phase 1/2 sequencing on the exact same Compliance Gate!)*
-2. **Weeks 2–3 — Glass-Box Prototype Study (n=12):** Test whether live cap bars, legal citations, and pay previews feel *protective* rather than punitive across employees, US managers, and local HR.
-3. **Weeks 6–8 — 2-Cycle Shadow Mode ("Dark Launch"):** Run Policy Graph silently alongside live payroll in France, US (CA), and Japan. **Hard Launch Gate:** `≥99.5%` HR verdict agreement, **`0.00%` false-pass statutory breaches**, and Layer-1 AI extraction `F1 ≥ 98.5%` before enabling Tier-0 auto-clear.
+I built a working version of the rules engine and a test harness to show how these gates would run in CI (linked above). Its test cases are synthetic ones I wrote, so the harness shows the mechanism. It is not evidence that the targets are reachable on Pebl's data.
 
-### What We Explicitly DID NOT Prioritize in MVP (and Why)
-| Deprioritized Item | Why We Cut It from Phase 1 | When / How We Revisit |
-| :--- | :--- | :--- |
-| **185-Country Day-1 Rules** | Encoding 185 labor codes upfront stalls launch 12+ mos; long-tail partner entities have tiny touch volume. | **Tiered Coverage:** 6 owned-entity archetypes (MVP) → 20+ markets via Legal-Ops Rule DSL (Phase 2); 120+ ICP countries get guided Handoff Packets. |
-| **Full Expense Suite in Phase 1** | Expense tax errors are generally financially recoverable next cycle; OT/LOA carry acute legal/criminal liability & payroll stoppage. Matches **Sr. PM, Time** charter. | **Phase 2 (Weeks 13–22):** Plugs directly into the identical Compliance Verdict API, Audit Receipt & Payroll Delta rail built in Phase 1. |
-| **Autonomous LLM Math & Gov E-Filing** | Even 1% LLM error = 1,000 illegal paychecks per 100k submissions; government filing portals break silently. | Deterministic engine always computes; Local HR signs statutory filings using pre-built Evidence Dossiers. |
-| **Frontline Shift Kiosks / Biometrics** | Pebl's EOR ICP is distributed knowledge, technical & hybrid workers—not brick-and-mortar retail kiosks. | Serve niche frontline clients via headless Verdict API / **Pebl Partner Ecosystem**. |
-| **Auto-Scraping Client Handbooks** | Client handbooks routinely violate local statutory floors; silent import risks encoding illegal defaults. | Guided Policy Builder enforcing statutory floors automatically with explicit Client Admin sign-off. |
+| Not in MVP | Why | When |
+| --- | --- | --- |
+| **All 185 countries** | Encoding every labor code up front delays launch by a year; long-tail countries have little volume and run on partner payroll. | 6 markets in MVP → 20+ in Phase 2; partner packets elsewhere. |
+| **Expenses in Phase 1** | Overtime and leave errors are wage violations; expense errors are usually fixable next cycle. Also the core of a Time PM's charter. | Phase 2, on the same engine. If Week-1 data shows expenses cost more hours, I'd swap the order. |
+| **AI doing the math or filing with governments** | Models get boundary math wrong; government portals change without notice. | Engine computes; specialists sign filings using the prepared case. |
+| **Importing client handbooks automatically** | Handbooks often fall below local minimums, so importing them would encode illegal defaults. | Guided policy setup that enforces statutory floors, with admin sign-off. |
 
----
+## 4. MVP plan
 
-## 4. Phased MVP Plan & Execution Roadmap
+- **Phase 1 (Weeks 1–12): Time and statutory leave in 6 owned-entity markets.** Chosen to cover 4 different kinds of rules: daily overtime and exempt status (US-CA/FLSA); a 35-hour week with 25%/50% tiers and *forfait jours* (France); multi-window caps (Japan Art. 36: 45h/month, 360h/year, special clause up to 720h/year with 80h 2–6-month average and <100h in any month); and split-payer leave plus holiday expiry rules (Germany, UK, Canada). Ships the rules engine, timesheet pre-check, leave assistant, specialist queue and shadow mode.
+- **Phase 2 (Weeks 13–24): expenses and 20+ markets.** Receipt reading plus deterministic VAT/GST, meal-cap and mileage checks on the same engine. A rule-authoring tool lets Legal Ops add countries and annual law changes; each rule pack needs ≥25 test cases and a 30-day replay before release.
+- **Phase 3 (Months 6–12): cross-module checks.** Work logged during leave, travel that triggers tax residency, and alerts 10 days before cutoff.
 
-- **Phase 1 — MVP (Weeks 1–12): Time & Statutory LOA Core in 6 Owned-Entity Markets (`US [Fed/CA/NY], FR, JP, DE, UK, CA`).** Intentionally chosen to validate **4 distinct regulatory archetypes**: (1) daily/weekly OT + exempt split (US CA/FLSA), (2) strict 35h workweek + 25%/50% tiers + *forfait jours* day-count exemption (FR), (3) multi-window monthly/rolling/annual cap agreement (JP Art. 36: 45h/mo, >60h 50% rate, 80h 2–6mo avg, 720h/yr), and (4) split-payer statutory LOA + mandatory PTO rollover notice (DE *Mutterschutz*/*BUrlG*, UK SSP/Fit Note, CA provincial). Ships: Policy Graph v1, Pre-Flight Timesheet Guard (with Public Holiday auto-detection), Alfie LOA & PTO Rollover Concierge, Local HR Cockpit, and 2-Cycle Shadow Mode.
-- **Phase 2 — Scale (Weeks 13–22): Expense Tax Compliance + 20+ Markets (~85% Volume).** Plug multi-currency receipt OCR + deterministic VAT/GST invoice checks, statutory meal/per-diem caps, and mileage tables onto the exact Phase 1 Compliance Gate. Launch **Legal-Ops YAML Rule Studio** (gated by ≥25 golden fixtures + 30-day shadow replay) so Legal Ops scales countries and annual statutory changes without engineering bottlenecks. Open headless Verdict API for external trackers (Jira/Harvest/Workday).
-- **Phase 3 — Months 6–12: Proactive Workforce Intelligence.** Cross-module conflict detection (work logged during mandatory LOA or cross-border travel tax residency) + 10-day pre-cutoff Predictive Payroll Risk Radar.
+## 5. PRD excerpt: Timesheet pre-check and leave assistant
 
----
+| ID | User | Requirement |
+| --- | --- | --- |
+| FR-1 | Employee | As hours are entered, show progress against local limits, the overtime split and the gross pay impact (incl. public holidays) in <200ms. The form adapts to the contract (e.g., France hourly vs. *forfait jours* day count with rest-period attestation). "Why?" shows the rule and its source. |
+| FR-2 | Employee | A warning asks for confirmation; a block stops submission and offers "adjust to the limit", "request an exception" (e.g., Japan special clause) or "ask a specialist" with context attached. |
+| FR-3 | Employee | Leave assistant (builds on Nov 2026 Leave Forecasting): describe the leave in plain language → dates, job-protection period, who pays what, missing documents. Medical details are hidden from client admins (GDPR Art. 9). Warns before holiday expires (Germany: the employer must notify the employee before carried-over leave lapses, per BAG/CJEU case law on BUrlG §7). |
+| FR-4 | Client admin | Clean items batch-approve in one click. Reminders at 72h and 24h before cutoff (24h goes to a backup admin). At cutoff, base pay runs on time; unapproved overtime moves to the next cycle *only where local pay-timing law allows*, otherwise it escalates to a specialist. |
+| FR-5 | Local specialist | Queue shows only exceptions, each with verified documents, applicable rules, deadlines and pay impact; one-click approve and sync to payroll. |
 
-## 5. Experience-Level PRD Excerpt: Pre-Flight Compliance Guard & Statutory LOA / PTO Concierge
+**Edge cases:** edits after payroll lock create an adjustment dated to the original period; inherited tenure after acquisitions; shifts crossing midnight or a regional holiday use the work location's time zone; unmapped collective agreements or engine timeouts always route to a specialist and never pass silently.
 
-### User Stories & Functional Acceptance Criteria
-| ID | Persona | Core Functional Requirements |
-| :--- | :--- | :--- |
-| **FR-1** | Supported Employee | **Live Timesheet Pre-Flight Guard (<200ms):** Updates statutory accumulator gauge, exact OT tier breakdown, auto-detected regional **Public Holiday** premiums, and local-currency gross pay preview on every cell edit. Automatically adapts UI by Tier-4 contract (e.g., France `35h Hourly` grid vs. `Forfait Jours` day-count + 11h/35h rest attestation). Clicking *"Why?"* opens 4-tier Glass-Box citation. |
-| **FR-2** | Supported Employee | **Preventive Actionable Remediation:** `SOFT_WARN` prompts inline confirmation or 1-click adjustment; `HARD_BLOCK` prevents non-compliant submission and offers **"Adjust to Cap"** OR **"Request Special Exception"** (e.g., Japan Art. 36 Special Clause counter) + calm **"Ask a Local Specialist"** escape hatch carrying full context. |
-| **FR-3** | Supported Employee | **Statutory LOA & PTO Rollover Concierge (extending Nov 2026 Leave Forecasting):** Natural-language intake → deterministic job-protected timeline, Employer vs. State split-payer breakdown, doc completeness check with **GDPR Art. 9 diagnosis redaction** from Client Admins, AND proactive statutory PTO rollover guard (e.g., Germany *BUrlG* §7(3) mandatory written expiry notice). |
-| **FR-4** | Client Admin / Manager | **Signal-Over-Noise Queue + Payroll Cutoff SLA:** Tier-0 items collapse into 1-click **"Batch Approve Verified"**; Tier-1/2 items display plain-English risk & cost delta. **Cutoff Escalation Ladder:** `T-72h` nudge → `T-24h` backup admin escalation → `Cutoff Lock` pays verified base salary on time and carries unapproved OT deltas cleanly to next cycle as retro-deltas (employees never miss rent!). |
-| **FR-5** | Local HR Specialist | **Tier-2 Exception Cockpit:** Hides Tier-0 auto-cleared volume; surfaces pre-assembled **Evidence Dossiers** (verified docs, 4-tier rule diff, statutory filing deadlines, payroll delta) with 1-click **Sign & Sync to Payroll**. |
+## 6. How we'd know it worked
 
-### Critical Engineering & AI Reliability Requirements
-- **System-of-Record Boundaries:** `HRIS/Contracts` (classification, jurisdiction, inherited M&A `recognized_service_start_date`) + `Leave Ledger` (accruals) → stateless `PolicyGraphService` + append-only `compliance_audit_receipts` → idempotent `Payroll Engine`.
-- **Immutable Payroll Lock & Edge Cases:** Post-lock edits emit signed `payroll_retro_delta` evaluated at original `effective_date`; cross-midnight shifts & regional holidays split by employment jurisdiction timezone; unmapped CBAs or service degradation **fail safe to `TIER_2_HR_ESCALATION`** (never silent `PASS`).
-- **Layer 1 AI Evaluation Guardrails (Executable CI Suite in [`evals/`](../evals/) & [`.github/workflows/evals.yml`](../.github/workflows/evals.yml)):** Multilingual golden extraction suite (`99.01% F1` vs. `≥98.5%` gate; `100%` date exact match), deterministic **Explanation-to-Verdict Verifier** (`100%` adversarial hallucination catch rate), **GDPR Art. 9 redaction eval** (`0` PII leaks), and **200-submission Shadow-Mode replay** (`99.5%` HR agreement, `0.00%` false-pass breaches)—runnable via `node evals/run_all_evals.mjs` or live at [`evals/index.html`](../evals/index.html).
+**North star: Compliant Straight-Through Rate**, the share of Time and Leave submissions paid correctly with no specialist touch and no later correction. Baseline is unknown; the 65% touch estimate implies it's at most ~35%. Measure in Week 1. Target ≥70% in launch markets by month 6.
 
----
-
-## 6. Success Metrics & Hard Guardrails ("How We'd Know It Worked")
-
-- **North Star — Compliant Straight-Through Rate (CSTR):** `% of submitted Time & LOA requests finalized for payroll with 0 Local HR manual touches AND 0 compliance/payroll retro-adjustments.` *(Baseline est.: ~15–20% → 6-Month Tier-1 Target: **≥70%**)*
-
-| Category | Metric | 6-Mo Tier-1 Target | Guardrail / Counter-Check |
-| :--- | :--- | :--- | :--- |
-| **Ops Efficiency** | Local HR Manual Touches / 1k Supported Employees / Mo | **-60%** (Time/LOA deflection **18% → ≥65%**) | Track HR Specialist re-check rate & dossier handle time (45m → <5m). |
-| **Speed** | Median Time-to-Approval (Timesheets / LOA Plan) | **<6h** (from ~4.5d) / **<24h** (from ~7d) | Track Cutoff SLA auto-escalations (<5% of submissions). |
-| **Compliance (Hard Gate)** | Statutory Compliance Breach Rate | **0.00%** | Zero unpaid OT tiers, Art. 36 breaches, invalid LOA denials, or missed *BUrlG* notices. |
-| **Quality & Anti-Gaming** | False-Positive Blocks / Retro Payroll Edits | **<3.0%** / **<0.5%** | **Cap-Clustering Telemetry:** alert Legal Ops if hours spike abnormally at 44.5–45.0h (JP) or 7.9h (CA). |
-| **Customer Trust** | Employee & Client Admin CSAT + Tier-1 Self-Fix | **≥4.6 / 5.0** · **≥75% self-fix** | Monitor "Alfie confused me" ticket tag (<1%). |
+| Area | Metric | Target (launch markets, 6 months) |
+| --- | --- | --- |
+| **Ops load** | Specialist touches per 1k employees per month | −60% (~800 hrs per 10k) |
+| **Speed** | Median time to approval: timesheets / leave plan | <6h / <24h (baseline measured Week 1) |
+| **Compliance (hard gate)** | Breaches found by specialists re-checking a random 2% of auto-cleared items each week | 0. Any miss pauses auto-clear for that rule pack. |
+| **Quality** | Wrongful blocks / later payroll corrections | <3% / <0.5% |
+| **Gaming** | Hours bunching just under a limit (e.g., 44.5–45h in Japan, 7.9h in California) | Alert Legal Ops above normal levels |
+| **Satisfaction** | Employee and admin CSAT; self-fix rate | ≥4.6/5; ≥75% |
