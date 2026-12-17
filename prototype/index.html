@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pebl + Alfie Lifecycle Guard — Interactive Prototype</title>
+  <title>Lifecycle Guard — Prototype (demo data)</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563EB'/><text x='16' y='22' font-family='sans-serif' font-size='18' font-weight='800' fill='white' text-anchor='middle'>P</text></svg>" />
   <style>
     :root {
@@ -518,7 +518,7 @@
   <!-- TOP DEMO CONTROL BAR -->
   <div class="demo-ribbon">
     <div class="demo-left">
-      <span class="demo-tag">Live Prototype</span>
+      <span class="demo-tag">Prototype · demo data</span>
       <span style="font-size:11.5px; color:#94A3B8; font-weight:600;">Persona:</span>
       <div class="persona-group" id="personaSwitcher">
         <button class="persona-btn active" data-persona="employee">Supported Employee</button>
@@ -528,7 +528,7 @@
     </div>
     <div class="demo-right">
       <button class="ctrl-btn" id="toggleEngBtn">{ } Rule Engine Inspector</button>
-      <a class="ctrl-btn" href="../evals/index.html" target="_blank" style="border-color:rgba(52,211,153,0.45); color:#6EE7B7;">✓ Live Evals ↗</a>
+      <a class="ctrl-btn" href="../evals/index.html" target="_blank" style="border-color:rgba(52,211,153,0.45); color:#6EE7B7;">Test harness ↗</a>
       <button class="ctrl-btn" id="toggleAlfieBtn">Ask Alfie Sidebar</button>
       <button class="ctrl-btn" id="resetDemoBtn">↺ Reset</button>
       <a class="ctrl-btn" href="../deck/index.html">← Slide Deck</a>
@@ -555,19 +555,14 @@
             <span class="phase-tag mvp">MVP</span>
           </button>
           <button class="nav-item" data-mod="loa">
-            <span>🌿 LOA &amp; PTO Rules</span>
+            <span>🌿 Leave</span>
             <span class="phase-tag mvp">MVP</span>
           </button>
           <button class="nav-item" data-mod="expense">
-            <span>🧾 Expense Tax Guard</span>
+            <span>🧾 Expenses</span>
             <span class="phase-tag p2">Ph 2</span>
           </button>
         </div>
-      </div>
-
-      <div style="background:var(--brand-soft); border:1px solid #BFDBFE; border-radius:10px; padding:10px; font-size:11.5px; line-height:1.45; color:#1E3A8A;">
-        <strong>Extends Pebl 2026 Base</strong><br/>
-        Connects Leave Forecasting (Nov '26) &amp; Ask Alfie Sidebar (Dec '26) to 1 deterministic Compliance Gate.
       </div>
 
       <div class="user-card" id="activeUserCard"></div>
@@ -581,7 +576,7 @@
           <strong style="color:#1E3A8A;">60-Sec Walkthrough:</strong>
           <button class="tour-btn" id="tourStep1">1. Trigger Japan Art. 36 Cap</button>
           <button class="tour-btn" id="tourStep2">2. Batch Approve (Manager)</button>
-          <button class="tour-btn" id="tourStep3">3. Resolve Dossier (Local HR)</button>
+          <button class="tour-btn" id="tourStep3">3. Resolve case (Local HR)</button>
         </div>
         <button class="btn sm" id="dismissTourBtn" style="padding:2px 8px;">Dismiss ×</button>
       </div>
@@ -594,7 +589,7 @@
           <div>
             <span class="pill blue" style="background:rgba(37,99,235,0.25); color:#93C5FD; border-color:rgba(96,165,250,0.4);">ENGINEERING INSPECTOR · LIVE DETERMINISTIC ENGINE OUTPUT</span>
             <div style="font-size:12px; color:#CBD5E1; margin-top:5px;">
-              <strong>Hard AI Boundary:</strong> Alfie LLM only extracts/explains (protected by Explanation-to-Verdict Verifier). All caps, tiers, verdicts &amp; SHA-256 audit hashes compute deterministically inside <code>PolicyGraphService</code>.
+              <strong>AI boundary:</strong> Alfie only reads input and explains results, and each explanation is checked against the verdict. Every limit, pay figure, verdict and audit ID below is computed deterministically by <code>PolicyGraphService</code>.
             </div>
           </div>
           <button class="ctrl-btn" id="closeEngBtn">Hide Inspector</button>
@@ -613,12 +608,12 @@
             <div style="font-size:10.5px; color:#475569;">Workforce Agent · 50+ languages</div>
           </div>
         </div>
-        <span class="pill pass" style="font-size:10px;">Verified Mode</span>
+        <span class="pill pass" style="font-size:10px;">Checked against rules</span>
       </div>
       <div class="alfie-messages" id="alfieMessages"></div>
       <div class="alfie-prompts" id="alfiePrompts"></div>
       <form class="alfie-input-row" id="alfieForm">
-        <input class="alfie-input" id="alfieInput" placeholder="Ask Alfie about rules, pay, or SLA..." />
+        <input class="alfie-input" id="alfieInput" placeholder="Ask Alfie about your hours, leave or pay..." />
         <button class="btn primary sm" type="submit">Send</button>
       </form>
     </aside>
@@ -636,7 +631,7 @@
         statute: 'Japan Labor Standards Act Art. 36 (45h/mo std · >60h 50% · 80h 2–6m avg · 720h/yr)',
         currency: 'JPY', symbol: '¥', hourlyRate: 4500, priorMtdOt: 39.0,
         rolling2to6Avg: 52.5, annualOtYtd: 342.0, specialMonthsUsed: 2, specialMonthsMax: 6,
-        holidayName: 'Statutory Rest Day (+35%)',
+        holidayName: 'statutory day off worked, +35%',
         entityPolicy: 'Pebl Japan KK Owned Entity (45h/mo std, Special Clause enabled)',
         clientPolicy: 'Acme Robotics Standard (enforces statutory floor)',
         defaultHours: [8, 8, 9, 9.5, 11.5],
@@ -653,13 +648,13 @@
         rulePack: 'FR-CDT-2026.4',
         statute: 'France Code du Travail (Art. L3121-27 to L3121-36 — 35h Week)',
         currency: 'EUR', symbol: '€', hourlyRate: 42, priorMtdOt: 0,
-        holidayName: 'Jour Férié / May 1 (+100%)',
+        holidayName: 'public holiday worked, +100% as on May 1',
         entityPolicy: 'Pebl France SAS Owned Entity (Syntec CBA)',
         clientPolicy: 'Acme Robotics EU Policy (+25% / +50% statutory OT)',
         defaultHours: [7, 8, 8, 8, 8],
         presets: [
           { label: 'Standard 35h Week', hours: [7, 7, 7, 7, 7] },
-          { label: '39h Week (+4h @ 125% Tier 0)', hours: [7, 8, 8, 8, 8] },
+          { label: '39h week (+4h at 125%)', hours: [7, 8, 8, 8, 8] },
           { label: 'Trigger 10h Daily Max Breach (46h)', hours: [8, 9, 9, 9, 11] }
         ]
       },
@@ -670,7 +665,7 @@
         rulePack: 'US-CA-LC510-2026.1',
         statute: 'CA Labor Code §510 & §226.7 (Daily >8h 1.5x, >12h 2.0x, Meal Break)',
         currency: 'USD', symbol: '$', hourlyRate: 60, priorMtdOt: 0,
-        holidayName: 'Company Holiday Worked (1.5x)',
+        holidayName: 'company holiday worked, 1.5x by client policy',
         entityPolicy: 'Pebl US LLC Owned Entity (CA Non-Exempt)',
         clientPolicy: 'Acme Robotics US Handbook (CA statutory floor enforced)',
         defaultHours: [8, 10, 8, 6, 6],
@@ -689,39 +684,43 @@
         employee: 'Hannah Weber (Berlin, DE)',
         country: 'Germany',
         rulePack: 'DE-MUSCHG-2026.1',
-        statute: 'German Maternity Protection Act (MuSchG §3) & BEEG',
-        prompt: '"My baby is due August 15 in Berlin. How do I set up statutory maternity leave and pay?"',
+        statute: 'Maternity Protection Act (MuSchG §§3, 19–20) & Parental Allowance Act (BEEG)',
+        flag: '🇩🇪', who: 'Hannah Weber', meta: 'Account Executive<br/>Berlin · Acme Robotics',
+        prompt: '"My baby is due August 15, 2027. How do I set up maternity leave and pay in Germany?"',
         timeline: [
-          { title: 'Pre-Birth Protected (6 wks)', dates: 'Jul 4 – Aug 15, 2026', note: 'Optional to work with written consent' },
-          { title: 'Mandatory Post-Birth (8 wks)', dates: 'Aug 16 – Oct 10, 2026', note: 'Absolute legal work prohibition (MuSchG)' },
-          { title: 'Parental Leave (Elternzeit)', dates: 'Oct 11, 2026 – Aug 14, 2027', note: 'Job-protected up to 36 mos; notice due 7 wks prior' }
+          { title: 'Before birth (6 weeks)', dates: 'Jul 4 – Aug 15, 2027', note: 'Protected; she may choose to keep working' },
+          { title: 'After birth (8 weeks)', dates: 'Aug 16 – Oct 10, 2027', note: 'Work not allowed (MuSchG)' },
+          { title: 'Parental leave (Elternzeit)', dates: 'Oct 11, 2027 – Aug 14, 2028', note: 'Job-protected; give notice 7 weeks before it starts' }
         ],
-        employerPct: 82, statePct: 18,
-        employerLabel: 'Employer Top-Up (82% · €4,920/mo)',
-        stateLabel: 'Krankenkasse State (18% · €13/day)',
-        ptoRule: 'Statutory PTO continues accruing at 100% during Mutterschutz (MuSchG §24). Auto-preserved in Pebl Leave Ledger.',
-        privacyNote: 'Expected delivery certificate processed under GDPR Art. 9; medical details redacted from Client Admin view.',
+        employerPct: 93, statePct: 7,
+        employerLabel: 'Employer top-up (~€4,920/mo)',
+        stateLabel: 'Health insurer maternity pay (€13/day, ~€390/mo)',
+        payNote: 'During maternity protection (Jul 4 – Oct 10, 2027) her take-home pay stays at her average net pay. Pebl is refunded the top-up through the U2 levy. Elterngeld during parental leave is paid by the state, not through payroll.',
+        ptoRule: 'Holiday keeps accruing in full during maternity protection (MuSchG §24), and days she couldn\'t take beforehand carry over. Kept on the Pebl leave ledger.',
+        privacyNote: 'The client admin sees the dates only, never medical details (GDPR Art. 9).',
         docName: 'Ärztliche Bescheinigung (Expected Delivery Date Certificate)',
-        filingTask: 'Submit German U2 Maternity Reimbursement Claim to Techniker Krankenkasse within 14 days of start.'
+        filingTask: 'Submit the U2 maternity refund claim (Aufwendungsausgleich) to Hannah\'s health insurer.'
       },
       uk_sick: {
         id: 'uk_sick',
         label: '🇬🇧 UK Statutory Sick (14d · Fit Note)',
         employee: 'Oliver Grant (London, UK)',
+        flag: '🇬🇧', who: 'Oliver Grant', meta: 'Solutions Engineer<br/>London · Acme Robotics',
         country: 'United Kingdom',
-        rulePack: 'GB-SSP-2026.2',
-        statute: 'UK Statutory Sick Pay (SSP) Regulations + Fit Note (>7d)',
+        rulePack: 'GB-SSP-2026.4',
+        statute: 'Statutory Sick Pay (as changed April 2026) + fit note after 7 days',
         prompt: '"I had surgery and need 14 days sick leave in London. What documents do I upload?"',
         timeline: [
-          { title: 'Self-Certification Window', dates: 'Days 1–7 (Dec 1 – Dec 7)', note: 'No GP note required; statutory SSP applies' },
-          { title: 'Medical Evidence Required', dates: 'Days 8–14 (Dec 8 – Dec 14)', note: 'NHS Fit Note mandatory under UK law' },
-          { title: 'Return-to-Work Check', dates: 'Dec 15, 2026', note: 'Auto-clears timesheet block upon return' }
+          { title: 'Self-certified', dates: 'Days 1–7 (Dec 1 – Dec 7)', note: 'No fit note needed; SSP paid from day 1 (since Apr 2026)' },
+          { title: 'Fit note needed', dates: 'Days 8–14 (Dec 8 – Dec 14)', note: 'Fit note from a GP or hospital' },
+          { title: 'Back at work', dates: 'Dec 15, 2026', note: 'Timesheets reopen automatically' }
         ],
-        employerPct: 78, statePct: 22,
-        employerLabel: 'Client Sick Top-Up (78%)',
-        stateLabel: 'Statutory SSP Floor (22% · £118.75/wk)',
-        ptoRule: 'Statutory UK annual leave (28 days) continues accruing uninterrupted during medical leave.',
-        privacyNote: 'GDPR Art. 9 Redaction Active: Alfie extracts ONLY dates & "Not Fit for Work" flag. Diagnosis hidden from Client Admin.',
+        employerPct: 77, statePct: 23,
+        employerLabel: 'Company sick pay (client policy)',
+        stateLabel: 'Statutory Sick Pay (£123.25/wk)',
+        payNote: 'Since April 2026, SSP is paid from day 1 at £123.25/week or 80% of earnings, whichever is lower. The client\'s sick policy tops this up to full pay.',
+        ptoRule: 'UK statutory holiday (5.6 weeks) keeps accruing during sick leave.',
+        privacyNote: 'Alfie reads only the dates and the "not fit for work" result. The diagnosis is never shown to the client admin (GDPR Art. 9).',
         docName: 'NHS Statement of Fitness for Work (Fit Note)',
         filingTask: 'Verify SSP payroll code mapping & confirm HMRC RTI payroll submission.'
       },
@@ -729,20 +728,22 @@
         id: 'fr_paternity',
         label: '🇫🇷 France Paternity (25 Days)',
         employee: 'Camille Laurent (Paris, FR)',
+        flag: '🇫🇷', who: 'Camille Laurent', meta: 'Product Designer<br/>Paris · Acme Robotics',
         country: 'France',
         rulePack: 'FR-PAT-2026.1',
         statute: 'Code du Travail Art. L1225-35 (Congé de paternité — 25 days)',
         prompt: '"My partner is having a baby next month in Paris—how does French paternity leave work?"',
         timeline: [
-          { title: 'Birth Leave + Mandatory Block', dates: '3 working + 4 mandatory days', note: 'Absolute legal requirement immediately after birth' },
-          { title: 'Remaining Paternity Period', dates: '21 calendar days (split up to 2x)', note: 'Must be taken within 6 months of birth' },
-          { title: 'Employer Notice Cutoff', dates: '1 month prior to start', note: 'Automated notice sent to Client Admin & Pebl France' }
+          { title: 'Birth leave + first block', dates: '3 working days + 4 days', note: 'Must be taken right after the birth' },
+          { title: 'Remaining leave', dates: '21 calendar days (up to 2 blocks)', note: 'Within 6 months of the birth' },
+          { title: 'Notice', dates: '1 month before', note: 'Alfie sends it to the client admin and Pebl France' }
         ],
         employerPct: 35, statePct: 65,
-        employerLabel: 'Syntec CBA Top-Up (35%)',
-        stateLabel: 'CPAM Social Security IJSS (65%)',
+        employerLabel: 'Employer top-up (client policy)',
+        stateLabel: 'CPAM daily allowance (IJSS)',
+        payNote: 'Illustrative split for this salary. The CPAM allowance is capped, so the client\'s policy decides whether pay is topped up to full.',
         ptoRule: 'CP (Congés Payés) accrual maintained in full under French law during statutory paternity leave.',
-        privacyNote: 'Birth certificate verified by Pebl France SAS; Client Admin sees only approved dates & payroll top-up cost.',
+        privacyNote: 'Pebl France checks the birth certificate. The client admin sees the approved dates and the top-up cost only.',
         docName: 'Acte de Naissance (Official Birth Certificate)',
         filingTask: 'File DSN Attestation de Salaire with CPAM within 5 days of leave start.'
       }
@@ -774,45 +775,45 @@
         expenses: [
           {
             id: 'exp_de_104', employee: 'Hannah Weber', country: 'Germany 🇩🇪',
-            title: 'Client Dinner — Munich Enterprise Pitch', amount: '€185.00', category: 'Meals & Hospitality',
-            rulePack: 'DE-ESTG-2026.1', statute: 'German Income Tax Act (§4 Abs. 5 EStG) & UStG §14 VAT Invoice Rule',
+            title: 'Client dinner, Munich', amount: '€285.00', category: 'Meals & hospitality',
+            rulePack: 'DE-ESTG-2026.1', statute: 'Receipts over €250 need a full invoice (UStDV §33, UStG §14); hospitality record (EStG §4(5))',
             fixed: false, verdict: 'HARD_BLOCK',
-            issue: 'Missing supplier German VAT ID (USt-IdNr) & hospitality attendee list (Bewirtungsbeleg). Without compliant tax invoice, 100% (€185) must be taxed as employee wage income.',
-            fixedNote: 'VAT ID DE298441092 & 4 attendees verified via Alfie OCR → 70% deductible business expense, 0% taxable employee benefit. Auto-cleared Tier 0!'
+            issue: 'This receipt is over €250, so German VAT rules need a full invoice with the restaurant\'s tax number or VAT ID. The hospitality record (who attended and why) is also missing. Without them, Pebl can\'t reclaim the VAT or deduct the cost.',
+            fixedNote: 'Full invoice (VAT ID DE298441092) and 4 attendees captured by Alfie. VAT reclaimable; 70% of the cost deductible. Auto-cleared.'
           },
           {
             id: 'exp_jp_209', employee: 'Kenji Sato', country: 'Japan 🇯🇵',
-            title: 'Shinkansen Nozomi Rail (Tokyo ↔ Osaka)', amount: '¥14,170', category: 'Business Transit',
-            rulePack: 'JP-INV-2026.2', statute: 'Japan Qualified Invoice System (Tekikaku Seikyusho)',
+            title: 'Shinkansen, Tokyo → Shin-Osaka', amount: '¥14,170', category: 'Business travel',
+            rulePack: 'JP-INV-2026.2', statute: 'Invoice system: rail fares under ¥30,000 need no qualified invoice',
             fixed: true, verdict: 'PASS', issue: '',
-            fixedNote: 'Qualified Invoice T1010401089281 verified. 100% tax-free transit reimbursement → Tier-0 Auto-Cleared (0 HR touches).'
+            fixedNote: 'Business travel fare, reimbursed tax-free. Rail fares under ¥30,000 need no qualified invoice. Auto-cleared.'
           },
           {
             id: 'exp_uk_315', employee: 'Oliver Grant', country: 'United Kingdom 🇬🇧',
             title: 'Client Site Visit Mileage — 140 miles', amount: '£63.00', category: 'Statutory Mileage',
             rulePack: 'GB-HMRC-AMAP-2026', statute: 'HMRC Approved Mileage Allowance Payments (£0.45/mi first 10k mi)',
             fixed: true, verdict: 'PASS', issue: '',
-            fixedNote: '140 mi × £0.45/mi = £63.00 (YTD: 1,420 / 10,000 mi). 100% tax-exempt → Tier-0 Auto-Cleared (0 HR touches).'
+            fixedNote: '140 mi × £0.45 = £63.00 (1,420 of the first 10,000 miles this tax year). Tax-free. Auto-cleared.'
           }
         ],
         queue: [
           {
             id: 'sub_fr_001', module: 'TIME', employee: 'Camille Laurent', flag: '🇫🇷', country: 'France',
-            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 39.0h', tier: 'TIER_0', verdict: 'PASS', status: 'PENDING_ADMIN',
+            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 39.0h', tier: 'AUTO_CLEAR', verdict: 'PASS', status: 'PENDING_ADMIN',
             rulePack: 'FR-CDT-2026.4',
             summary: '35.0h regular + 4.0h OT @ 125% (+€210.00). Within 10h daily & 48h weekly statutory limits.',
             payrollDelta: '+€210.00 (FR_OT_125)', hrTouches: 0, auditHash: 'sha256:4a91e8c02fb7d1'
           },
           {
             id: 'sub_uk_002', module: 'TIME', employee: 'Oliver Grant', flag: '🇬🇧', country: 'United Kingdom',
-            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 40.0h', tier: 'TIER_0', verdict: 'PASS', status: 'PENDING_ADMIN',
+            title: 'Weekly Timesheet (Dec 7 – Dec 11) · 40.0h', tier: 'AUTO_CLEAR', verdict: 'PASS', status: 'PENDING_ADMIN',
             rulePack: 'GB-WTR-2026.1',
             summary: '40.0h standard workweek. Within UK Working Time Regulations (48h avg cap). 0 OT premium.',
             payrollDelta: '£0.00 (Standard)', hrTouches: 0, auditHash: 'sha256:88cd12f90e14a3'
           },
           {
             id: 'sub_de_003', module: 'LOA', employee: 'Lukas Meyer', flag: '🇩🇪', country: 'Germany',
-            title: 'Extended Sick Leave (>6 Weeks Krankengeld Transition)', tier: 'TIER_2', verdict: 'ESCALATE_HR', status: 'PENDING_HR',
+            title: 'Extended Sick Leave (>6 Weeks Krankengeld Transition)', tier: 'SPECIALIST_REVIEW', verdict: 'ESCALATE_HR', status: 'PENDING_HR',
             rulePack: 'DE-EFZG-2026.1',
             summary: 'Employer 100% Entgeltfortzahlung ends Day 42 (Dec 19). Statutory transition to Krankenkasse sick pay requires Pebl Germany HR payroll proration & eAU verification.',
             payrollDelta: 'Prorate Dec Salary (-12 days) + State Transition', hrTouches: 1,
@@ -824,8 +825,8 @@
         alfieMessages: [
           {
             role: 'alfie',
-            text: 'Hi! I\'m Alfie, embedded directly in your Lifecycle workflow. Adjust any hours, simulate a Public Holiday, or switch France to Forfait Jours—I\'ll translate deterministic Policy Graph verdicts into plain language.',
-            cite: 'PolicyGraph v2.4 · Explanation-to-Verdict Verifier Active'
+            text: 'Hi, I\'m Alfie. Change some hours, mark Friday as a holiday, or switch Camille to forfait jours, and I\'ll explain what the rules engine decided.',
+            cite: 'Rules engine v2.4 · each answer checked against its verdict'
           }
         ]
       };
@@ -861,7 +862,7 @@
       const weeklyTotal = hrs.reduce((a, b) => a + b, 0);
       const maxDaily = Math.max(...hrs);
       let verdict = 'PASS';
-      let routingTier = 'TIER_0_AUTO_CLEAR';
+      let routingTier = 'AUTO_CLEAR';
       let violations = [];
       let payrollLines = [];
       let accumulators = {};
@@ -871,7 +872,7 @@
       if (empKey === 'fr' && state.frForfaitJours) {
         const daysWorked = hrs.filter(h => h > 0).length;
         verdict = state.frRestAttested ? 'PASS' : 'HARD_BLOCK';
-        routingTier = state.frRestAttested ? 'TIER_0_AUTO_CLEAR' : 'TIER_2_HR_ESCALATION';
+        routingTier = state.frRestAttested ? 'AUTO_CLEAR' : 'SPECIALIST_REVIEW';
         if (!state.frRestAttested) {
           violations.push({
             code: 'FR_FORFAIT_REST_ATTESTATION_MISSING',
@@ -928,7 +929,7 @@
         };
         if (mtdOt > 45) {
           verdict = 'HARD_BLOCK';
-          routingTier = 'TIER_2_HR_ESCALATION';
+          routingTier = 'SPECIALIST_REVIEW';
           violations.push({
             code: 'JP_ART36_MONTHLY_STD_EXCEEDED',
             severity: 'HARD_BLOCK',
@@ -937,7 +938,7 @@
           });
         } else if (mtdOt >= 42) {
           verdict = 'SOFT_WARN';
-          routingTier = 'TIER_1_INLINE_SELF_FIX';
+          routingTier = 'SELF_FIX';
           violations.push({
             code: 'JP_ART36_APPROACHING_CAP',
             severity: 'SOFT_WARN',
@@ -953,8 +954,8 @@
         const ot50Hrs = Math.max(0, stdTotal - 43);
         payrollLines = [
           { code: 'FR_REG_100', label: `Base 35h Statutory (${regularHrs.toFixed(1)}h × 1.0x)`, amount: regularHrs * emp.hourlyRate },
-          { code: 'FR_OT_125', label: `Tier 1 OT Hrs 36–43 (${ot25Hrs.toFixed(1)}h × 1.25x)`, amount: ot25Hrs * emp.hourlyRate * 1.25 },
-          { code: 'FR_OT_150', label: `Tier 2 OT Hrs 44+ (${ot50Hrs.toFixed(1)}h × 1.50x)`, amount: ot50Hrs * emp.hourlyRate * 1.50 }
+          { code: 'FR_OT_125', label: `OT hours 36–43 (${ot25Hrs.toFixed(1)}h × 1.25x)`, amount: ot25Hrs * emp.hourlyRate * 1.25 },
+          { code: 'FR_OT_150', label: `OT hours 44+ (${ot50Hrs.toFixed(1)}h × 1.50x)`, amount: ot50Hrs * emp.hourlyRate * 1.50 }
         ];
         if (friHolHrs > 0) {
           payrollLines.push({ code: 'FR_HOL_200', label: `Public Holiday Worked (${friHolHrs.toFixed(1)}h × 2.0x)`, amount: friHolHrs * emp.hourlyRate * 2.0 });
@@ -968,7 +969,7 @@
         };
         if (maxDaily > 10 || weeklyTotal > 48) {
           verdict = 'HARD_BLOCK';
-          routingTier = 'TIER_2_HR_ESCALATION';
+          routingTier = 'SPECIALIST_REVIEW';
           violations.push({
             code: maxDaily > 10 ? 'FR_DAILY_MAX_10H_EXCEEDED' : 'FR_WEEKLY_MAX_48H_EXCEEDED',
             severity: 'HARD_BLOCK',
@@ -977,7 +978,7 @@
           });
         } else if (weeklyTotal > 43) {
           verdict = 'SOFT_WARN';
-          routingTier = 'TIER_1_INLINE_SELF_FIX';
+          routingTier = 'SELF_FIX';
           violations.push({
             code: 'FR_TIER2_50PCT_OT_ACTIVE',
             severity: 'SOFT_WARN',
@@ -1012,7 +1013,7 @@
         };
         if (dt20Hrs > 0 || state.usMealMissed) {
           verdict = 'HARD_BLOCK';
-          routingTier = 'TIER_2_HR_ESCALATION';
+          routingTier = 'SPECIALIST_REVIEW';
           violations.push({
             code: state.usMealMissed ? 'US_CA_MEAL_PENALTY_TRIGGERED' : 'US_CA_DOUBLE_TIME_TRIGGERED',
             severity: 'HARD_BLOCK',
@@ -1021,7 +1022,7 @@
           });
         } else if (ot15Hrs > 0) {
           verdict = 'SOFT_WARN';
-          routingTier = 'TIER_1_INLINE_SELF_FIX';
+          routingTier = 'SELF_FIX';
           violations.push({
             code: 'US_CA_DAILY_OT_ACTIVE',
             severity: 'SOFT_WARN',
@@ -1050,10 +1051,10 @@
           deterministic_engine_actions: ['overtime_tier_math', 'statutory_cap_gating', 'holiday_multiplier', 'payroll_delta_generation', 'audit_receipt_signing']
         },
         inheritance_trace: [
-          { tier: '1. Statutory Floor', value: emp.statute },
-          { tier: '2. Pebl Entity / CBA', value: emp.entityPolicy },
-          { tier: '3. Client Policy', value: emp.clientPolicy },
-          { tier: '4. Contract Profile', value: empKey === 'fr' && state.frForfaitJours ? 'Forfait Jours Exempt Executive (218 days/yr)' : emp.contract }
+          { tier: '1. Law', value: emp.statute },
+          { tier: '2. Collective agreement / Pebl entity', value: emp.entityPolicy },
+          { tier: '3. Client policy', value: emp.clientPolicy },
+          { tier: '4. Employment contract', value: empKey === 'fr' && state.frForfaitJours ? 'Forfait Jours Exempt Executive (218 days/yr)' : emp.contract }
         ],
         accumulators,
         weekly_total_hours: weeklyTotal,
@@ -1098,7 +1099,20 @@
 
     function updateSidebarUser() {
       const card = document.getElementById('activeUserCard');
-      if (state.persona === 'employee') {
+      if (state.persona === 'employee' && state.module === 'loa') {
+        const sc = LOA_SCENARIOS[state.loaKey];
+        card.innerHTML = `
+          <div class="user-role-tag">Supported Employee</div>
+          <div class="user-name">${sc.flag} ${sc.who}</div>
+          <div class="user-meta">${sc.meta}</div>
+        `;
+      } else if (state.persona === 'employee' && state.module === 'expense') {
+        card.innerHTML = `
+          <div class="user-role-tag">Expense claims</div>
+          <div class="user-name">3 employees</div>
+          <div class="user-meta">Germany, Japan, UK<br/>Acme Robotics</div>
+        `;
+      } else if (state.persona === 'employee') {
         const emp = EMPLOYEES[state.empKey];
         card.innerHTML = `
           <div class="user-role-tag">Supported Employee</div>
@@ -1115,7 +1129,7 @@
         card.innerHTML = `
           <div class="user-role-tag" style="color:#059669;">Pebl Local HR Specialist</div>
           <div class="user-name">🌐 Elena Rostova</div>
-          <div class="user-meta">Senior Compliance Specialist<br/>Tier-2 Exception Cockpit</div>
+          <div class="user-meta">Senior Compliance Specialist<br/>Germany, France, UK</div>
         `;
       }
     }
@@ -1139,16 +1153,17 @@
       const hrs = state.hoursByEmp[state.empKey];
       const verdictClass = evalRes.verdict === 'PASS' ? 'pass' : evalRes.verdict === 'SOFT_WARN' ? 'warn' : 'block';
       const verdictLabel = evalRes.verdict === 'PASS'
-        ? '✓ Compliance Verified — Tier 0 Straight-Through (0 HR Touches)'
+        ? '✓ All checks passed. Goes straight to your manager.'
         : evalRes.verdict === 'SOFT_WARN'
-        ? '⚠ Soft Warning — Inline Review Recommended'
-        : '⛔ Statutory Guardrail Active — Action Required Before Submit';
+        ? '⚠ Close to a legal limit. Please review.'
+        : '⛔ Over a legal limit. Change needed before you submit.';
+      const routeLabel = { AUTO_CLEAR: 'Auto-clear', SELF_FIX: 'Self-fix', SPECIALIST_REVIEW: 'Specialist review' }[evalRes.routing_tier] || evalRes.routing_tier;
 
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Time &amp; Overtime Compliance Guard</h1>
-            <p class="page-sub">Real-time pre-flight validation powered by Pebl's deterministic Policy Graph — preventing breaches <em>before</em> submission.</p>
+            <h1 class="page-title">Timesheet</h1>
+            <p class="page-sub">Hours are checked against local rules as you enter them, so problems show up before you submit.</p>
           </div>
           <div class="chip-row" id="empSelector">
             ${Object.entries(EMPLOYEES).map(([k, e]) => `
@@ -1160,7 +1175,7 @@
         <!-- Scenario Presets & EOR Modifiers -->
         <div class="card" style="padding:11px 14px; background:var(--surface-2); display:flex; flex-direction:column; gap:9px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <span style="font-size:11.5px; font-weight:700; color:var(--subtle); text-transform:uppercase; letter-spacing:0.05em;">Quick Scenarios (${emp.country}):</span>
+            <span style="font-size:11.5px; font-weight:700; color:var(--subtle); text-transform:uppercase; letter-spacing:0.05em;">Demo scenarios (${emp.country}):</span>
             <div class="chip-row" id="presetRow">
               ${emp.presets.map((p, idx) => `<button class="btn sm" data-preset="${idx}">${p.label}</button>`).join('')}
             </div>
@@ -1168,12 +1183,12 @@
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--border); font-size:12px;">
             <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--indigo); font-weight:600;">
               <input type="checkbox" id="friHolidayToggle" ${state.friHoliday ? 'checked' : ''} />
-              Simulate Regional Public Holiday on Fri Dec 18 (${emp.holidayName})
+              Simulate: Fri Dec 18 is a holiday (${emp.holidayName})
             </label>
             ${state.empKey === 'fr' ? `
               <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; color:var(--brand); font-weight:600;">
                 <input type="checkbox" id="frForfaitToggle" ${state.frForfaitJours ? 'checked' : ''} />
-                Switch Tier-4 Contract to France <em>Forfait Jours</em> (218d/yr Executive)
+                Switch contract to <em>forfait jours</em> (218 days/year)
               </label>
             ` : ''}
           </div>
@@ -1193,8 +1208,8 @@
 
               ${state.empKey === 'fr' && state.frForfaitJours ? `
                 <div style="background:var(--indigo-soft); border:1px solid #C7D2FE; border-radius:10px; padding:14px;">
-                  <div style="font-weight:800; font-size:13.5px; color:#312E81;">Adaptive Tier-4 UI: France <em>Forfait Jours</em> Day-Count Mode</div>
-                  <p style="font-size:12.5px; color:#3730A3; margin-top:4px; line-height:1.45;">Because Camille's Tier-4 contract is <strong>Forfait Jours</strong>, 35h weekly overtime rules do not apply. Instead, French law (Art. L3121-60) requires tracking worked days against the <strong>218-day annual cap</strong> and documenting mandatory rest periods:</p>
+                  <div style="font-weight:800; font-size:13.5px; color:#312E81;">Day-count mode for <em>forfait jours</em></div>
+                  <p style="font-size:12.5px; color:#3730A3; margin-top:4px; line-height:1.45;">Because Camille's contract is <strong>forfait jours</strong>, 35h weekly overtime rules do not apply. Instead, French law (Art. L3121-60) requires tracking worked days against the <strong>218-day annual cap</strong> and documenting mandatory rest periods:</p>
                   <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:#FFF; padding:10px 12px; border-radius:8px; border:1px solid #C7D2FE;">
                     <span style="font-weight:700; font-size:13px;">Days Worked This Week: 5.0 days (YTD: 209 / 218)</span>
                     <label style="display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; cursor:pointer;">
@@ -1255,21 +1270,21 @@
                   <span>${verdictLabel}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span class="pill slate">⚙ Deterministic Rule</span>
-                  <span class="pill indigo">✦ Alfie Explanation</span>
-                  <button class="btn sm" id="toggleGlassBtn">${state.glassBoxOpen ? 'Hide Legal & Policy Chain' : 'Why? View Legal & Policy Chain'}</button>
+                  <span class="pill slate">⚙ Decided by rules</span>
+                  <span class="pill indigo">✦ Explained by Alfie</span>
+                  <button class="btn sm" id="toggleGlassBtn">${state.glassBoxOpen ? 'Hide' : 'Why?'}</button>
                 </div>
               </div>
               <div class="guard-desc">
                 ${evalRes.violations.length > 0
                   ? `<strong>${evalRes.violations[0].title}:</strong> ${evalRes.violations[0].detail}`
-                  : `All entries comply with <strong>${emp.statute}</strong> and your Tier-4 contract. Submitting now routes straight to Manager approval with <strong>zero Local HR manual touches</strong>.`
+                  : `All entries meet <strong>${emp.statute}</strong> and your contract. Submitting sends this straight to your manager; no specialist review needed.`
                 }
               </div>
 
               <!-- Expandable Glass-Box 4-Tier Inheritance Proof -->
               <div class="glass-box ${state.glassBoxOpen ? 'open' : ''}">
-                <div style="font-weight:700; color:var(--ink);">Glass-Box Policy Graph Trace · Rule Version <code>${evalRes.rule_pack_version}</code> · Audit Hash <code>${evalRes.audit_receipt_hash}</code></div>
+                <div style="font-weight:700; color:var(--ink);">Rules applied, in order · Rule pack <code>${evalRes.rule_pack_version}</code> · Audit ID <code>${evalRes.audit_receipt_hash}</code></div>
                 <div class="tier-chain">
                   ${evalRes.inheritance_trace.map(t => `
                     <div class="tier-node">
@@ -1283,17 +1298,17 @@
               <!-- Action Row -->
               <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:2px;">
                 ${evalRes.verdict === 'PASS' ? `
-                  <button class="btn success" id="submitCleanBtn">✓ Submit Timesheet (Tier-0 Auto-Verified)</button>
+                  <button class="btn success" id="submitCleanBtn">✓ Submit timesheet</button>
                 ` : evalRes.verdict === 'SOFT_WARN' ? `
                   <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; cursor:pointer;">
                     <input type="checkbox" id="softAckBox" ${state.softAck ? 'checked' : ''} /> I confirm these hours are accurate
                   </label>
-                  <button class="btn primary" id="submitWarnBtn" ${state.softAck ? '' : 'disabled'}>Acknowledge &amp; Submit to Manager</button>
-                  <button class="btn" id="autoFixBtn">Auto-Adjust to Standard Cap</button>
+                  <button class="btn primary" id="submitWarnBtn" ${state.softAck ? '' : 'disabled'}>Confirm and submit</button>
+                  <button class="btn" id="autoFixBtn">Adjust to the limit</button>
                 ` : `
-                  <button class="btn" id="autoFixBtn">↺ Auto-Adjust to Compliant Cap</button>
-                  <button class="btn danger" id="escalateBtn">Request Special Exception → Manager + Local HR</button>
-                  <button class="btn sm" id="askSpecialistBtn" style="margin-left:auto;">💬 Ask a Local Specialist</button>
+                  <button class="btn" id="autoFixBtn">↺ Adjust to the limit</button>
+                  <button class="btn danger" id="escalateBtn">Request an exception</button>
+                  <button class="btn sm" id="askSpecialistBtn" style="margin-left:auto;">💬 Ask a specialist</button>
                 `}
               </div>
             </div>
@@ -1303,10 +1318,10 @@
           <div class="side-stack">
             <div class="card">
               <div class="card-header" style="margin-bottom:8px;">
-                <div class="card-title">Live Payroll Impact Preview</div>
+                <div class="card-title">Pay impact this week</div>
                 <span class="pill blue">${emp.currency}</span>
               </div>
-              <p style="font-size:11.5px; color:var(--subtle); margin-bottom:8px;">Deterministic calculation previewed before submit:</p>
+              <p style="font-size:11.5px; color:var(--subtle); margin-bottom:8px;">Calculated by the rules engine, not by AI:</p>
               <div>
                 ${evalRes.payroll_preview.lines.map(l => `
                   <div class="pay-row">
@@ -1320,19 +1335,19 @@
                 </div>
               </div>
               <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--border); font-size:11px; color:var(--subtle);">
-                <strong>Payroll Rail:</strong> Pebl Owned Entity · Idempotent Delta Lock
+                <strong>Paid through:</strong> ${emp.entityPolicy.split(' Owned')[0]} payroll
               </div>
             </div>
 
             <div class="card" style="background:var(--surface-2);">
-              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;">Routing Outcome Prediction</div>
-              <div style="margin-bottom:8px;"><span class="pill ${verdictClass}">${evalRes.routing_tier}</span></div>
+              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;">What happens next</div>
+              <div style="margin-bottom:8px;"><span class="pill ${verdictClass}">${routeLabel}</span></div>
               <div style="font-size:12px; color:var(--muted); line-height:1.5;">
                 ${evalRes.verdict === 'PASS'
-                  ? '• <strong>Local HR Touches:</strong> 0 (Auto-cleared)<br/>• <strong>Expected Approval:</strong> &lt;6 hours<br/>• <strong>Compliance Risk:</strong> 0.00% (Verified)'
+                  ? '• <strong>Specialist review:</strong> not needed<br/>• <strong>Approval:</strong> your manager, same day (target &lt;6h)'
                   : evalRes.verdict === 'SOFT_WARN'
-                  ? '• <strong>Local HR Touches:</strong> 0 (Self-fixed / Manager ack)<br/>• <strong>Expected Approval:</strong> &lt;12 hours<br/>• <strong>Audit Receipt:</strong> Signed employee ack'
-                  : '• <strong>Local HR Touches:</strong> 1 (Pre-assembled Dossier)<br/>• <strong>Why Escalated:</strong> Legal employer sign-off required<br/>• <strong>HR Handle Time:</strong> ~3.5m (vs 45m manual)'
+                  ? '• <strong>Specialist review:</strong> not needed<br/>• <strong>Approval:</strong> your manager, same day<br/>• <strong>Record:</strong> your confirmation is logged'
+                  : '• <strong>Specialist review:</strong> yes, as a prepared case<br/>• <strong>Why:</strong> exceptions need Pebl\'s sign-off as the legal employer'
                 }
               </div>
             </div>
@@ -1373,12 +1388,12 @@
         if (state.empKey === 'fr' && state.frForfaitJours) { state.frRestAttested = true; }
         else { state.hoursByEmp[state.empKey] = [...EMPLOYEES[state.empKey].presets[0].hours]; state.usMealMissed = false; }
         state.softAck = false;
-        showToast('✓ Alfie adjusted entry to satisfy the compliant statutory rule.');
+        showToast('✓ Hours adjusted to the limit.');
         renderAll();
       });
-      document.getElementById('submitCleanBtn')?.addEventListener('click', () => submitCurrentTimesheet('TIER_0', 'PENDING_ADMIN'));
-      document.getElementById('submitWarnBtn')?.addEventListener('click', () => submitCurrentTimesheet('TIER_1', 'PENDING_ADMIN'));
-      document.getElementById('escalateBtn')?.addEventListener('click', () => submitCurrentTimesheet('TIER_2', 'PENDING_HR'));
+      document.getElementById('submitCleanBtn')?.addEventListener('click', () => submitCurrentTimesheet('AUTO_CLEAR', 'PENDING_ADMIN'));
+      document.getElementById('submitWarnBtn')?.addEventListener('click', () => submitCurrentTimesheet('SELF_FIX', 'PENDING_ADMIN'));
+      document.getElementById('escalateBtn')?.addEventListener('click', () => submitCurrentTimesheet('SPECIALIST_REVIEW', 'PENDING_HR'));
       document.getElementById('askSpecialistBtn')?.addEventListener('click', () => {
         state.alfieOpen = true;
         pushAlfieReply('I\'ve packaged your timesheet snapshot, statutory citation, and payroll preview for a Pebl Local HR Specialist so you never repeat yourself.', EMPLOYEES[state.empKey].rulePack);
@@ -1406,9 +1421,9 @@
       });
       if (status === 'PENDING_ADMIN') {
         state.hrAutoClearedCount++;
-        showToast('✓ Submitted! Routed straight to Client Admin (0 Local HR touches). Click "Client Admin" above to approve.');
+        showToast('✓ Submitted to your manager. Switch to "Client Admin" above to approve it.');
       } else {
-        showToast('⚡ Escalated! Evidence Dossier created in Pebl Local HR Cockpit. Click "Pebl Local HR" above to inspect.');
+        showToast('Exception requested. A prepared case is in the specialist queue (switch to "Pebl Local HR" above).');
       }
       renderAll();
     }
@@ -1421,29 +1436,28 @@
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Statutory LOA &amp; PTO Rollover Concierge</h1>
-            <p class="page-sub">Extends Pebl's Nov 2026 Leave Forecasting from passive balances into compliant statutory execution, split-payer payroll &amp; rollover notices.</p>
+            <h1 class="page-title">Leave</h1>
+            <p class="page-sub">Tell Alfie what's happening. The rules engine works out your dates, who pays what, and which documents are needed.</p>
           </div>
         </div>
 
-        <!-- Proactive PTO Rollover Guard Card (Connecting directly to Nov 2026 Leave Forecasting!) -->
-        <div class="card" style="background:${state.ptoNoticeSent ? 'var(--emerald-soft)' : 'var(--amber-soft)'}; border-color:${state.ptoNoticeSent ? 'var(--emerald-border)' : 'var(--amber-border)'}; padding:13px 16px;">
+        <!-- Leave reminder (Germany only) -->
+        ${state.loaKey === 'de_maternity' ? `<div class="card" style="background:${state.ptoNoticeSent ? 'var(--emerald-soft)' : 'var(--amber-soft)'}; border-color:${state.ptoNoticeSent ? 'var(--emerald-border)' : 'var(--amber-border)'}; padding:13px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <div>
               <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-                <span class="pill ${state.ptoNoticeSent ? 'pass' : 'warn'}">${state.ptoNoticeSent ? '✓ Statutory Notice Logged' : '⚠ Accrued PTO Rollover Risk (Germany BUrlG §7)'}</span>
-                <span style="font-size:11.5px; color:var(--subtle); font-weight:600;">Extends Nov 2026 Leave Forecasting</span>
+                <span class="pill ${state.ptoNoticeSent ? 'pass' : 'warn'}">${state.ptoNoticeSent ? '✓ Reminder logged' : '⚠ Unused 2026 holiday (Germany)'}</span>
               </div>
               <div style="font-size:12.5px; color:var(--ink); margin-top:5px;">
                 ${state.ptoNoticeSent
-                  ? '✓ Formal written <em>Mitwirkungsobliegenheit</em> notice sent via Alfie &amp; archived in audit log (sha256:de7b992a). Unused 6 statutory days now legally compliant through Dec 31.'
-                  : '<strong>Hannah Weber (Berlin)</strong> has <strong>6 unused statutory PTO days</strong> expiring Dec 31. Under German Federal Labor Court (BAG) rules, statutory PTO <strong>cannot legally forfeit</strong> unless Pebl sends formal written notice (<em>Mitwirkungsobliegenheit</em>) inviting the employee to take leave.'
+                  ? 'Reminder sent and logged. Any of the 6 days Hannah can\'t take by Dec 31 stay on her 2027 balance. From 2027, Alfie sends this reminder every September.'
+                  : '<strong>Hannah Weber</strong> has <strong>6 unused days</strong> of 2026 holiday. In Germany, unused holiday only lapses if the employer reminded the employee in good time, in writing, to take it (BAG case law on BUrlG §7). No reminder is on file, so days she can\'t take by Dec 31 will carry into 2027.'
                 }
               </div>
             </div>
-            ${!state.ptoNoticeSent ? `<button class="btn primary sm" id="sendPtoNoticeBtn">Send Compliant Rollover Notice via Alfie</button>` : ''}
+            ${!state.ptoNoticeSent ? `<button class="btn primary sm" id="sendPtoNoticeBtn">Send reminder via Alfie</button>` : ''}
           </div>
-        </div>
+        </div>` : ''}
 
         <div class="chip-row" id="loaSelector">
           ${Object.values(LOA_SCENARIOS).map(sc => `
@@ -1452,7 +1466,7 @@
         </div>
 
         <div class="card" style="background:linear-gradient(135deg,#EFF6FF,#EEF2FF); border-color:#BFDBFE; padding:14px 16px;">
-          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#1D4ED8; letter-spacing:0.05em;">✦ Alfie Conversational Intake → ⚙ Deterministic Policy Graph</div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#1D4ED8; letter-spacing:0.05em;">✦ Alfie reads the request → ⚙ the rules engine builds the plan</div>
           <div style="font-size:15px; font-weight:700; color:#0F172A; margin-top:5px;">${s.prompt}</div>
           <div style="font-size:12px; color:#334155; margin-top:4px;">Employee: <strong>${s.employee}</strong> · Rule Pack: <code>${s.rulePack}</code> · ${s.statute}</div>
         </div>
@@ -1461,7 +1475,7 @@
           <div style="display:flex; flex-direction:column; gap:14px; min-width:0;">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">1. Deterministic Statutory Timeline</div>
+                <div class="card-title">1. Leave timeline</div>
                 <span class="pill blue">Job-Protected</span>
               </div>
               <div class="timeline-row">
@@ -1475,14 +1489,14 @@
                 `).join('')}
               </div>
               <div style="margin-top:12px; padding:9px 11px; border-radius:9px; background:var(--emerald-soft); border:1px solid var(--emerald-border); font-size:12px; color:#065F46;">
-                <strong>PTO Accrual Impact:</strong> ${s.ptoRule}
+                <strong>Holiday balance:</strong> ${s.ptoRule}
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <div class="card-title">2. Split-Payer Payroll Breakdown (Employer vs. State)</div>
-                <span class="pill pass">100% Statutory Compliant</span>
+                <div class="card-title">2. Who pays what</div>
+                <span class="pill slate">Example salary</span>
               </div>
               <div class="split-bar">
                 <div class="split-seg" style="width:${s.employerPct}%; background:#2563EB;">Employer ${s.employerPct}%</div>
@@ -1492,36 +1506,36 @@
                 <span><span class="legend-dot" style="background:#2563EB;"></span><strong>${s.employerLabel}</strong></span>
                 <span><span class="legend-dot" style="background:#059669;"></span><strong>${s.stateLabel}</strong></span>
               </div>
-              <p style="font-size:12px; color:var(--muted); margin-top:8px;">Pebl automatically splits payroll deductions and employer top-up earning codes so neither employee nor client gets surprise retroactive adjustments.</p>
+              <p style="font-size:12px; color:var(--muted); margin-top:8px;">${s.payNote}</p>
             </div>
           </div>
 
           <div class="side-stack">
             <div class="card">
               <div class="card-header">
-                <div class="card-title">3. Mandatory Document Verification</div>
-                <span class="pill ${state.loaDocUploaded ? 'pass' : 'warn'}">${state.loaDocUploaded ? '✓ Verified' : 'Doc Required'}</span>
+                <div class="card-title">3. Documents needed</div>
+                <span class="pill ${state.loaDocUploaded ? 'pass' : 'warn'}">${state.loaDocUploaded ? '✓ Received' : 'Needed'}</span>
               </div>
               <div style="border:1.5px dashed ${state.loaDocUploaded ? '#10B981' : '#CBD5E1'}; border-radius:10px; padding:12px; background:${state.loaDocUploaded ? '#ECFDF5' : 'var(--surface-2)'};">
                 <div style="font-weight:700; font-size:12.5px;">${s.docName}</div>
                 <p style="font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
                   ${state.loaDocUploaded
-                    ? '✓ Alfie completeness check passed (F1 ≥98.5% eval gate): issuer signature &amp; dates verified. Medical diagnosis stripped for Client Admin.'
-                    : 'Upload certificate so Alfie verifies dates &amp; legibility upfront—eliminating Local HR doc-chasing.'
+                    ? '✓ Alfie read the dates and checked the document is complete. Medical details are hidden from the client admin.'
+                    : 'Upload it now and Alfie checks the dates straight away, so nobody has to chase it later.'
                   }
                 </p>
                 <div style="margin-top:9px;">
                   <button class="btn ${state.loaDocUploaded ? 'sm' : 'primary sm'}" id="uploadLoaDocBtn">
-                    ${state.loaDocUploaded ? '✓ Document Verified (Re-upload)' : '↑ Simulate Certificate Upload'}
+                    ${state.loaDocUploaded ? '✓ Received (upload again)' : '↑ Upload certificate (demo)'}
                   </button>
                 </div>
               </div>
               <div style="margin-top:10px; padding:9px; border-radius:8px; background:#F8FAFC; border:1px solid var(--border); font-size:11.5px; color:var(--muted);">
-                🔒 <strong>GDPR Art. 9 Privacy Guard:</strong> ${s.privacyNote}
+                🔒 <strong>Privacy:</strong> ${s.privacyNote}
               </div>
               <div style="margin-top:12px;">
                 <button class="btn success" id="submitLoaBtn" style="width:100%; justify-content:center;" ${state.loaDocUploaded ? '' : 'disabled'}>
-                  ${state.loaSubmitted ? '✓ Leave Plan Routed to Local HR Cockpit' : 'Submit Leave Plan & Assemble HR Dossier'}
+                  ${state.loaSubmitted ? '✓ Sent to your Pebl specialist' : 'Submit leave plan'}
                 </button>
               </div>
             </div>
@@ -1533,7 +1547,7 @@
     function bindEmployeeLoaEvents() {
       document.getElementById('sendPtoNoticeBtn')?.addEventListener('click', () => {
         state.ptoNoticeSent = true;
-        showToast('✓ German holiday-expiry notice (BUrlG §7) sent via Alfie & logged in audit trail.');
+        showToast('✓ Reminder sent and logged. Unused days carry into 2027.');
         renderAll();
       });
       document.querySelectorAll('#loaSelector .chip').forEach(btn => {
@@ -1541,7 +1555,7 @@
       });
       document.getElementById('uploadLoaDocBtn')?.addEventListener('click', () => {
         state.loaDocUploaded = true;
-        showToast('✓ Certificate verified! Dates extracted & medical details redacted under GDPR Art. 9.');
+        showToast('✓ Certificate read. Dates captured; medical details hidden from the client admin.');
         renderAll();
       });
       document.getElementById('submitLoaBtn')?.addEventListener('click', () => {
@@ -1549,14 +1563,14 @@
         state.loaSubmitted = true;
         state.queue.unshift({
           id: `loa_${state.loaKey}_${Date.now().toString().slice(-4)}`,
-          module: 'LOA', employee: s.employee, flag: s.label.split(' ')[0], country: s.country,
-          title: `Statutory Leave Plan: ${s.label.slice(3)}`, tier: 'TIER_2', verdict: 'ESCALATE_HR', status: 'PENDING_HR',
+          module: 'LOA', employee: s.who, flag: s.flag, country: s.country,
+          title: `Leave plan: ${s.label.slice(s.label.indexOf(' ') + 1)}`, tier: 'SPECIALIST_REVIEW', verdict: 'ESCALATE_HR', status: 'PENDING_HR',
           rulePack: s.rulePack,
-          summary: `${s.employerLabel} + ${s.stateLabel}. ${s.docName} pre-verified by Alfie (GDPR Art. 9 redacted for Client Admin).`,
-          payrollDelta: `Split-Payer (${s.employerPct}% Employer / ${s.statePct}% State)`, hrTouches: 1,
+          summary: `${s.employerLabel} + ${s.stateLabel}. ${s.docName} read by Alfie; medical details hidden from the client admin.`,
+          payrollDelta: `Split pay (${s.employerPct}% employer / ${s.statePct}% state)`, hrTouches: 1,
           filingTask: s.filingTask, auditHash: 'sha256:' + simpleHash(s.rulePack + Date.now()), isNew: true
         });
-        showToast('✓ Leave Plan submitted! Pre-assembled Evidence Dossier sent to Pebl Local HR Cockpit.');
+        showToast('✓ Leave plan submitted. Your Pebl specialist has the plan and documents.');
         renderAll();
       });
     }
@@ -1569,11 +1583,11 @@
         <div class="page-header">
           <div>
             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
-              <span class="pill blue">PHASE 2 EXTENSION · WEEKS 13–24</span>
-              <span class="pill pass">Reuses Identical Compliance Gate &amp; Audit Rail</span>
+              <span class="pill blue">Phase 2 preview · Weeks 13–24</span>
+              <span class="pill pass">Same rules engine as Time and Leave</span>
             </div>
-            <h1 class="page-title">Expense Tax &amp; VAT Compliance Guard</h1>
-            <p class="page-sub">Multi-currency receipt OCR + deterministic VAT/GST, meal-cap &amp; statutory mileage validation—built on the exact Policy Graph shipped in Phase 1.</p>
+            <h1 class="page-title">Expenses</h1>
+            <p class="page-sub">Alfie reads each receipt; the rules engine checks it against local VAT, meal and mileage rules before it reaches your manager.</p>
           </div>
         </div>
         <div>
@@ -1584,7 +1598,7 @@
                   <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                     <span style="font-size:14.5px; font-weight:800;">${ex.title}</span>
                     <span class="pill slate">${ex.country}</span>
-                    <span class="pill ${ex.fixed ? 'pass' : 'block'}">${ex.fixed ? '✓ PASS · Tier 0 Auto-Cleared' : '⛔ HARD_BLOCK · Tax Risk'}</span>
+                    <span class="pill ${ex.fixed ? 'pass' : 'block'}">${ex.fixed ? '✓ Auto-cleared' : '⛔ Needs a full invoice'}</span>
                   </div>
                   <div style="font-size:11.5px; color:var(--subtle); margin-top:3px;">${ex.employee} · ${ex.category} · Rule Pack <code>${ex.rulePack}</code> · ${ex.statute}</div>
                 </div>
@@ -1595,8 +1609,8 @@
               </div>
               ${!ex.fixed ? `
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn primary sm" data-fix-exp="${ex.id}">↑ Upload Compliant VAT Invoice (Inline Self-Fix)</button>
-                  <button class="btn sm" data-tax-exp="${ex.id}">Reclassify as Taxable Benefit &amp; Route to Payroll</button>
+                  <button class="btn primary sm" data-fix-exp="${ex.id}">↑ Upload full invoice</button>
+                  <button class="btn sm" data-tax-exp="${ex.id}">Submit without it (VAT not reclaimable)</button>
                 </div>
               ` : ''}
             </div>
@@ -1609,13 +1623,13 @@
       document.querySelectorAll('[data-fix-exp]').forEach(btn => {
         btn.addEventListener('click', () => {
           const ex = state.expenses.find(e => e.id === btn.dataset.fixExp);
-          if (ex) { ex.fixed = true; ex.verdict = 'PASS'; state.hrAutoClearedCount++; showToast('✓ VAT ID & attendees verified via OCR! Flipped from HARD_BLOCK → Tier 0 Auto-Cleared.'); renderAll(); }
+          if (ex) { ex.fixed = true; ex.verdict = 'PASS'; state.hrAutoClearedCount++; showToast('✓ Invoice and attendees read by Alfie. Auto-cleared.'); renderAll(); }
         });
       });
       document.querySelectorAll('[data-tax-exp]').forEach(btn => {
         btn.addEventListener('click', () => {
           const ex = state.expenses.find(e => e.id === btn.dataset.taxExp);
-          if (ex) { ex.fixed = true; ex.verdict = 'PASS'; ex.fixedNote = 'Reclassified as taxable employee benefit per §4 EStG — payroll withholding auto-mapped. Zero tax audit exposure!'; showToast('✓ Reclassified as taxable benefit with automatic German payroll withholding.'); renderAll(); }
+          if (ex) { ex.fixed = true; ex.verdict = 'PASS'; ex.fixedNote = 'Submitted without a full invoice. You are reimbursed in full; Pebl can\'t reclaim the VAT or deduct the cost, so it is flagged on the client\'s expense report.'; showToast('Submitted without a full invoice. Flagged on the client report.'); renderAll(); }
         });
       });
     }
@@ -1624,48 +1638,48 @@
     // VIEW 4: CLIENT ADMIN / MANAGER APPROVAL QUEUE
     // -------------------------------------------------------------------------
     function renderAdminView() {
-      const pendingTier0 = state.queue.filter(q => q.status === 'PENDING_ADMIN' && q.tier !== 'TIER_2');
+      const pendingTier0 = state.queue.filter(q => q.status === 'PENDING_ADMIN' && q.tier !== 'SPECIALIST_REVIEW');
       const pendingExceptions = state.queue.filter(q => q.status === 'PENDING_HR');
       const approved = state.queue.filter(q => q.status === 'PAYROLL_READY');
 
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Client Admin Approval Queue · Acme Robotics</h1>
-            <p class="page-sub">Signal over noise: batch-approve Pebl Compliance-Verified items in 1 click, and review plain-English risk context on active escalations.</p>
+            <h1 class="page-title">Approvals · Acme Robotics</h1>
+            <p class="page-sub">Items already checked against local law can be approved together. Exceptions show what the issue is and that Pebl is handling it.</p>
           </div>
           <button class="btn success" id="batchApproveBtn" ${pendingTier0.length === 0 ? 'disabled' : ''}>
-            ✓ Batch Approve All Verified (${pendingTier0.length})
+            ✓ Approve all checked items (${pendingTier0.length})
           </button>
         </div>
 
         <!-- Payroll Cutoff SLA Banner -->
         <div class="card" style="background:var(--brand-soft); border-color:#BFDBFE; padding:11px 15px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:#1E3A8A;">
-          <div><strong>⏱ Dec Payroll Cutoff SLA Active (T-48h):</strong> Unacted items auto-escalate to Backup Admin (M. Torres) at T-24h. At cutoff, verified base pay locks on time; unapproved OT carries cleanly to Jan cycle as retro-delta.</div>
+          <div><strong>⏱ December payroll cutoff in 48h.</strong> Items still open at 24h go to your backup approver (M. Torres). Base pay always runs on time. Unapproved overtime moves to January only where local law allows; otherwise a Pebl specialist decides before cutoff.</div>
           <span class="pill blue">Base Pay Protected</span>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-lbl">Ready for 1-Click Approve</div><div class="kpi-val" style="color:var(--emerald);">${pendingTier0.length}</div><div class="kpi-sub">Tier-0 Compliance Verified</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">In Pebl Local HR Review</div><div class="kpi-val" style="color:var(--amber);">${pendingExceptions.length}</div><div class="kpi-sub">Tier-2 Statutory Exceptions</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Payroll-Ready This Cycle</div><div class="kpi-val" style="color:var(--brand);">${approved.length + 14}</div><div class="kpi-sub">Idempotent lock verified</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Compliance Breaches</div><div class="kpi-val" style="color:var(--emerald);">0</div><div class="kpi-sub">Protected across 8 countries</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Ready to approve</div><div class="kpi-val" style="color:var(--emerald);">${pendingTier0.length}</div><div class="kpi-sub">Checked against local law</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">With a Pebl specialist</div><div class="kpi-val" style="color:var(--amber);">${pendingExceptions.length}</div><div class="kpi-sub">Exceptions</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Ready for payroll</div><div class="kpi-val" style="color:var(--brand);">${approved.length + 14}</div><div class="kpi-sub">This cycle, incl. earlier approvals</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Issues found on re-check</div><div class="kpi-val" style="color:var(--emerald);">0</div><div class="kpi-sub">Weekly 2% sample, 8 countries</div></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">Compliance-Verified Submissions (Zero Local HR Touches Required)</div>
-            <span class="pill pass">Straight-Through Ready</span>
+            <div class="card-title">Checked and ready to approve</div>
+            <span class="pill pass">No specialist needed</span>
           </div>
           ${pendingTier0.length === 0
-            ? `<p style="color:var(--subtle); font-size:13px;">All clean Tier-0 submissions approved! Submit a compliant timesheet in the <strong>Supported Employee</strong> view to see it appear here live.</p>`
+            ? `<p style="color:var(--subtle); font-size:13px;">All checked items approved. Submit a timesheet in the <strong>Supported Employee</strong> view to see it appear here live.</p>`
             : pendingTier0.map(item => `
               <div class="queue-item ${item.isNew ? 'highlight' : ''}">
                 <div class="queue-top">
                   <div>
                     <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                       <strong>${item.flag} ${item.employee}</strong>
-                      <span class="pill pass">✓ Compliance Verified</span>
+                      <span class="pill pass">✓ Checked</span>
                       <span class="pill slate">${item.rulePack}</span>
                     </div>
                     <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">${item.title} — ${item.summary}</div>
@@ -1683,8 +1697,8 @@
         ${pendingExceptions.length > 0 ? `
           <div class="card" style="border-color:var(--amber-border); background:#FFFDF5;">
             <div class="card-header">
-              <div class="card-title">Active Statutory Escalations (Co-Managed with Pebl Local HR)</div>
-              <span class="pill warn">Protected by Pebl EOR</span>
+              <div class="card-title">With a Pebl specialist</div>
+              <span class="pill warn">Pebl is handling these</span>
             </div>
             ${pendingExceptions.map(item => `
               <div class="queue-item">
@@ -1692,13 +1706,13 @@
                   <div>
                     <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                       <strong>${item.flag} ${item.employee}</strong>
-                      <span class="pill block">${item.verdict}</span>
+                      <span class="pill block">Specialist review</span>
                       <span class="pill slate">${item.module}</span>
                     </div>
                     <div style="font-size:13px; color:var(--ink); margin-top:4px;"><strong>${item.title}</strong></div>
                     <div style="font-size:12px; color:var(--muted); margin-top:3px;">${item.summary}</div>
                   </div>
-                  <button class="btn sm" data-jump-hr="1">Inspect in Local HR View →</button>
+                  <button class="btn sm" data-jump-hr="1">Open specialist view →</button>
                 </div>
               </div>
             `).join('')}
@@ -1711,13 +1725,13 @@
       document.getElementById('batchApproveBtn')?.addEventListener('click', () => {
         let count = 0;
         state.queue.forEach(q => { if (q.status === 'PENDING_ADMIN') { q.status = 'PAYROLL_READY'; q.isNew = false; count++; } });
-        showToast(`✓ Batch approved ${count} verified submissions straight to Payroll (0 Local HR touches)!`);
+        showToast(`✓ Approved ${count} items for payroll.`);
         renderAll();
       });
       document.querySelectorAll('[data-approve-one]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = state.queue.find(q => q.id === btn.dataset.approveOne);
-          if (item) { item.status = 'PAYROLL_READY'; item.isNew = false; showToast(`✓ ${item.employee} approved & locked for payroll!`); renderAll(); }
+          if (item) { item.status = 'PAYROLL_READY'; item.isNew = false; showToast(`✓ ${item.employee} approved for payroll.`); renderAll(); }
         });
       });
       document.querySelectorAll('[data-jump-hr]').forEach(btn => btn.addEventListener('click', () => { state.persona = 'hr'; renderAll(); }));
@@ -1734,33 +1748,33 @@
       return `
         <div class="page-header">
           <div>
-            <h1 class="page-title">Pebl Local HR Exception Cockpit (Tier-2 Only)</h1>
-            <p class="page-sub">Owned-entity Tier-0 volume is auto-cleared. Every Tier-2 escalation arrives with a pre-assembled Evidence Dossier &amp; payroll delta.</p>
+            <h1 class="page-title">Specialist queue · exceptions only</h1>
+            <p class="page-sub">Routine items clear automatically. Each exception arrives as a prepared case: documents, the rules that apply, deadlines and pay impact.</p>
           </div>
-          <span class="pill pass">Shadow Mode Validated · 99.8% Agreement</span>
+          <span class="pill slate">Metrics below are demo data</span>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-lbl">Compliant Straight-Through Rate</div><div class="kpi-val" style="color:var(--brand);">${cstrPct}%</div><div class="kpi-sub">Target: ≥70% (Tier-1 Markets)</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Tier-0 Auto-Cleared (Zero Touch)</div><div class="kpi-val" style="color:var(--emerald);">${state.hrAutoClearedCount}</div><div class="kpi-sub">Hidden from HR queue</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Tier-2 Dossiers Open</div><div class="kpi-val" style="color:${pendingHr.length > 0 ? 'var(--red)' : 'var(--emerald)'};">${pendingHr.length}</div><div class="kpi-sub">Avg handle time: 3.5m (vs 45m)</div></div>
-          <div class="kpi-card"><div class="kpi-lbl">Statutory Breaches</div><div class="kpi-val" style="color:var(--emerald);">0.00%</div><div class="kpi-sub">Hard launch guardrail</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Compliant Straight-Through Rate</div><div class="kpi-val" style="color:var(--brand);">${cstrPct}%</div><div class="kpi-sub">Target ≥70% in launch markets</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Auto-cleared this cycle</div><div class="kpi-val" style="color:var(--emerald);">${state.hrAutoClearedCount}</div><div class="kpi-sub">Not in your queue</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Open cases</div><div class="kpi-val" style="color:${pendingHr.length > 0 ? 'var(--red)' : 'var(--emerald)'};">${pendingHr.length}</div><div class="kpi-sub">Each with documents attached</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">Issues found on re-check</div><div class="kpi-val" style="color:var(--emerald);">0</div><div class="kpi-sub">Any miss pauses that rule pack</div></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">Pre-Assembled Evidence Dossiers Requiring Legal Employer Sign-Off</div>
-            <span class="pill block">${pendingHr.length} Actionable</span>
+            <div class="card-title">Cases needing Pebl's sign-off as employer</div>
+            <span class="pill block">${pendingHr.length} open</span>
           </div>
           ${pendingHr.length === 0
-            ? `<p style="color:var(--emerald); font-weight:600; font-size:13px;">✓ Inbox Zero! All Tier-2 statutory exceptions resolved and synced to payroll. Trigger an Art. 36 breach or submit an LOA in the <strong>Supported Employee</strong> view to see a live dossier land here.</p>`
+            ? `<p style="color:var(--emerald); font-weight:600; font-size:13px;">✓ All cases resolved and synced to payroll. Trigger the Japan overtime limit or submit a leave plan in the <strong>Supported Employee</strong> view to see a new case arrive.</p>`
             : pendingHr.map(item => `
               <div class="queue-item ${item.isNew ? 'highlight' : ''}" style="border-left:4px solid var(--red);">
                 <div class="queue-top">
                   <div>
                     <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                       <strong style="font-size:14.5px;">${item.flag} ${item.employee}</strong>
-                      <span class="pill block">${item.module} · TIER 2</span>
+                      <span class="pill block">${item.module} · specialist review</span>
                       <span class="pill slate">Rule Pack: ${item.rulePack}</span>
                     </div>
                     <div style="font-size:13px; font-weight:700; margin-top:4px;">${item.title}</div>
@@ -1768,12 +1782,12 @@
                   <div style="font-family:ui-monospace,monospace; font-size:11px; color:var(--subtle);">${item.auditHash}</div>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; background:var(--surface-2); padding:10px; border-radius:9px; border:1px solid var(--border); font-size:12px;">
-                  <div><div style="font-weight:700; color:var(--ink); margin-bottom:2px;">⚙ Deterministic Rule Evaluation</div><div style="color:var(--muted);">${item.summary}</div></div>
-                  <div><div style="font-weight:700; color:var(--ink); margin-bottom:2px;">Statutory Filing &amp; Payroll Delta</div><div style="color:var(--muted);"><strong>Payroll:</strong> ${item.payrollDelta}<br/><strong>Next Ops Step:</strong> ${item.filingTask}</div></div>
+                  <div><div style="font-weight:700; color:var(--ink); margin-bottom:2px;">⚙ What the rules engine found</div><div style="color:var(--muted);">${item.summary}</div></div>
+                  <div><div style="font-weight:700; color:var(--ink); margin-bottom:2px;">Filing and pay impact</div><div style="color:var(--muted);"><strong>Payroll:</strong> ${item.payrollDelta}<br/><strong>Next step:</strong> ${item.filingTask}</div></div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn success sm" data-hr-approve="${item.id}">✓ Sign Legal Employer Approval &amp; Sync to Payroll</button>
-                  <button class="btn sm" data-hr-info="${item.id}">Ask Employee for Clarification via Alfie</button>
+                  <button class="btn success sm" data-hr-approve="${item.id}">✓ Approve and sync to payroll</button>
+                  <button class="btn sm" data-hr-info="${item.id}">Ask the employee via Alfie</button>
                 </div>
               </div>
             `).join('')
@@ -1782,7 +1796,7 @@
 
         ${resolvedHr.length > 0 ? `
           <div class="card" style="background:var(--surface-2);">
-            <div class="card-title" style="font-size:13px; margin-bottom:8px;">Recently Synced to Payroll (Immutable Audit Receipts)</div>
+            <div class="card-title" style="font-size:13px; margin-bottom:8px;">Recently synced to payroll</div>
             ${resolvedHr.slice(0, 4).map(r => `
               <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:12px; padding:6px 0; border-bottom:1px solid var(--border);">
                 <span><strong>${r.flag} ${r.employee}</strong> · ${r.title}</span>
@@ -1798,11 +1812,11 @@
       document.querySelectorAll('[data-hr-approve]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = state.queue.find(q => q.id === btn.dataset.hrApprove);
-          if (item) { item.status = 'PAYROLL_READY'; item.isNew = false; showToast(`✓ Legal Employer sign-off recorded! Signed payroll delta synced (${item.auditHash}).`); renderAll(); }
+          if (item) { item.status = 'PAYROLL_READY'; item.isNew = false; showToast(`✓ Approved and synced to payroll (${item.auditHash}).`); renderAll(); }
         });
       });
       document.querySelectorAll('[data-hr-info]').forEach(btn => {
-        btn.addEventListener('click', () => showToast('💬 Alfie sent a localized clarification prompt to the employee with full dossier context.'));
+        btn.addEventListener('click', () => showToast('💬 Alfie asked the employee for the missing detail, in their language.'));
       });
     }
 
@@ -1821,10 +1835,10 @@
 
       const promptsEl = document.getElementById('alfiePrompts');
       const chips = state.module === 'time'
-        ? ['Why did this rule trigger?', 'Owned vs. Partner (ICP) entities?', 'Explain LLM eval verifier', 'What if Manager ignores cutoff?']
+        ? ['Why was this flagged?', 'How is my overtime paid?', 'What if my manager doesn\'t approve in time?']
         : state.module === 'loa'
-        ? ['Why Germany BUrlG PTO notice?', 'How is GDPR Art. 9 handled?']
-        : ['Why is Expense Management Phase 2?', 'Explain German VAT invoice rule'];
+        ? ['Why the holiday reminder?', 'Who can see my medical certificate?']
+        : ['Why do I need a full invoice?', 'When will I be reimbursed?'];
 
       promptsEl.innerHTML = chips.map(c => `<button class="prompt-chip" data-q="${c}">${c}</button>`).join('');
       promptsEl.querySelectorAll('.prompt-chip').forEach(btn => btn.addEventListener('click', () => handleAlfieQuestion(btn.dataset.q)));
@@ -1837,47 +1851,58 @@
       const lower = q.toLowerCase();
       const emp = EMPLOYEES[state.empKey];
 
-      if (lower.includes('llm') || lower.includes('eval') || lower.includes('verifier')) {
+      if (lower.includes('paid') && lower.includes('overtime')) {
+        const ev0 = evaluateTimesheet(state.empKey);
         pushAlfieReply(
-          'Alfie LLM NEVER calculates overtime pay, statutory caps, or tax splits. A runtime Explanation-to-Verdict Verifier checks every reply against PolicyGraphService JSON verbatim—falling back to a localized deterministic template on any drift.',
-          'Layer 1 AI Eval Guardrail · F1 ≥98.5%'
+          `This week: ${ev0.payroll_preview.lines.map(l => `${l.label} = ${formatMoney(l.amount, emp)}`).join('; ')}. The rules engine calculates this; I only explain it.`,
+          `${emp.rulePack}`
+        );
+      } else if (lower.includes('reimburs')) {
+        pushAlfieReply(
+          'Once an expense is cleared and your manager approves it, it is paid with your next payroll run.',
+          'Expenses · payroll timing'
+        );
+      } else if (lower.includes('llm') || lower.includes('eval') || lower.includes('verifier')) {
+        pushAlfieReply(
+          'I never calculate pay, limits or tax. The rules engine does, and each of my answers is checked against its verdict before you see it. If they disagree, you get a standard message instead.',
+          'Rules engine · explanation check'
         );
       } else if (lower.includes('partner') || lower.includes('icp') || lower.includes('owned')) {
         pushAlfieReply(
-          'In Pebl\'s 65 Owned Entities (Tier 1 & 2), the Policy Graph writes straight to Pebl Payroll. In our 120+ In-Country Partner (ICP) markets (Tier 3), Alfie performs guided intake & doc verification and emits a standardized ICP Handoff Packet—cutting partner email ping-pong by ~50%.',
-          'Entity-Aware Architecture · 65 Owned vs. 120+ ICP'
+          'Where Pebl has its own entity, approved items go straight into Pebl payroll. In partner countries, I collect the details and documents and send a complete, pre-checked packet to the local partner, who runs payroll there.',
+          'Owned entity vs. partner country'
         );
-      } else if (lower.includes('cutoff') || lower.includes('ignore') || lower.includes('sla')) {
+      } else if (lower.includes('cutoff') || lower.includes('ignore') || lower.includes('in time') || lower.includes('sla')) {
         pushAlfieReply(
-          'Our 3-Stage Payroll Cutoff Escalation Ladder protects employees: T-72h Slack/Email batch nudge → T-24h Backup Admin auto-escalation → Cutoff Lock pays verified standard base salary on time while deferring unapproved OT deltas cleanly to next cycle as retro-deltas.',
-          'Payroll Cutoff SLA · Zero Missed Base Pay'
+          'Your manager gets a reminder 3 days before payroll cutoff, and a backup approver is asked a day before. Your base pay always runs on time. Unapproved overtime is paid next cycle where local law allows; otherwise a Pebl specialist approves it before cutoff.',
+          'Payroll cutoff process'
         );
-      } else if (lower.includes('burlg') || lower.includes('rollover') || lower.includes('pto')) {
+      } else if (lower.includes('burlg') || lower.includes('rollover') || lower.includes('pto') || lower.includes('reminder')) {
         pushAlfieReply(
-          'Under German Federal Labor Court rulings (BUrlG §7 Abs. 3), unused statutory vacation cannot legally expire on Dec 31 unless the employer proactively sends formal written notice (Mitwirkungsobliegenheit). Alfie automates & audit-logs this notice directly atop Nov 2026 Leave Forecasting.',
-          'DE-BURLG-2026.1 · Statutory PTO Rollover'
+          'In Germany, unused holiday can only lapse if your employer reminded you in good time, in writing, to take it. This is that reminder. Because it is late in the year, 2026 days you can\'t take by Dec 31 stay on your 2027 balance.',
+          'DE-BURLG-2026.1 · BAG case law on BUrlG §7'
         );
-      } else if (lower.includes('gdpr') || lower.includes('privacy')) {
+      } else if (lower.includes('gdpr') || lower.includes('privacy') || lower.includes('medical') || lower.includes('certificate')) {
         pushAlfieReply(
-          'Medical certificates are GDPR Art. 9 Special Category Data. Alfie extracts ONLY payroll-required dates and Fit status—stripping medical diagnoses before Client Admins view the leave. Only RBAC-authorized Local HR Specialists view raw certificates.',
-          'GDPR Art. 9 · Minimum-Necessary Redaction'
+          'Only your Pebl specialist sees the certificate. Your manager and the client admin see the dates and the decision, never medical details. Health data is special-category data under GDPR Art. 9.',
+          'GDPR Art. 9 · need-to-know access'
         );
       } else if (lower.includes('phase 2') || lower.includes('expense')) {
         pushAlfieReply(
-          'Time & Statutory LOA ship first because OT and statutory leave carry acute legal/criminal liability and block payroll cutoffs. Expenses plugs into the identical Compliance Verdict API & Audit Rail in Phase 2 (Weeks 13–24).',
-          'MVP Sequencing · Phase 1 → Phase 2'
+          'Overtime and statutory leave come first because mistakes there are wage violations. Expenses use the same rules engine and follow in Phase 2 (Weeks 13–24).',
+          'MVP sequencing'
         );
-      } else if (lower.includes('vat')) {
+      } else if (lower.includes('vat') || lower.includes('invoice')) {
         pushAlfieReply(
-          'Under German UStG §14 and §4 Abs. 5 EStG, hospitality receipts require supplier VAT ID (USt-IdNr) and attendee list. Without them, Pebl must tax the reimbursement as employee wage income to prevent audit penalties.',
-          'DE-ESTG-2026.1 · German Tax Compliance'
+          'For restaurant bills over €250, German VAT rules need a full invoice with the restaurant\'s tax number or VAT ID. For any business meal, Pebl also needs who attended and why. With both, Pebl can reclaim the VAT and deduct 70% of the cost. You are reimbursed either way.',
+          'DE-ESTG-2026.1 · UStDV §33, EStG §4(5)'
         );
       } else {
         const ev = evaluateTimesheet(state.empKey);
         pushAlfieReply(
           ev.violations.length > 0
             ? `For ${emp.name} (${emp.country}), ${ev.violations[0].title}. ${ev.violations[0].detail}`
-            : `${emp.name}'s current entry passes all checks under ${emp.statute} (${emp.rulePack}), qualifying for Tier-0 straight-through approval with 0 Local HR touches.`,
+            : `${emp.name}'s hours pass all checks under ${emp.statute} (${emp.rulePack}). This goes straight to the manager; no specialist review needed.`,
           `${emp.rulePack} · Audit ${ev.audit_receipt_hash}`
         );
       }
@@ -1917,14 +1942,14 @@
           pto_rollover_notice_sent: state.ptoNoticeSent,
           gdpr_art9_redaction: 'ENABLED_FOR_CLIENT_ADMIN',
           split_payer: { employer_pct: s.employerPct, social_security_pct: s.statePct },
-          routing_tier: 'TIER_2_HR_ESCALATION',
+          routing_tier: 'SPECIALIST_REVIEW',
           statutory_filing_task: s.filingTask
         }, null, 2);
       } else {
         pre.textContent = JSON.stringify({
           endpoint: 'POST /v1/compliance/evaluate-expense (Phase 2 — Shared Gate)',
           active_expenses: state.expenses.map(e => ({
-            id: e.id, rule_pack: e.rulePack, verdict: e.verdict, routing_tier: e.fixed ? 'TIER_0_AUTO_CLEAR' : 'TIER_1_INLINE_SELF_FIX'
+            id: e.id, rule_pack: e.rulePack, verdict: e.verdict, routing_tier: e.fixed ? 'AUTO_CLEAR' : 'SELF_FIX'
           }))
         }, null, 2);
       }
@@ -1949,17 +1974,17 @@
       state.persona = 'employee'; state.module = 'time'; state.empKey = 'jp';
       state.hoursByEmp.jp = [...EMPLOYEES.jp.presets[2].hours];
       state.glassBoxOpen = true; state.engInspectorOpen = true;
-      showToast('Step 1: Japan Art. 36 (47h/45h) triggered + Rule Engine Inspector opened! Click "Request Special Exception" next.');
+      showToast('Step 1: Kenji is over the Japan Art. 36 monthly limit (47h of 45h). Rule inspector opened. Click "Request an exception" next.');
       renderAll();
     });
     document.getElementById('tourStep2').addEventListener('click', () => {
       state.persona = 'admin';
-      showToast('Step 2: Client Admin view — click "Batch Approve All Verified" to clear Tier-0 items with 0 HR touches.');
+      showToast('Step 2: Client admin view. Click "Approve all checked items".');
       renderAll();
     });
     document.getElementById('tourStep3').addEventListener('click', () => {
       state.persona = 'hr';
-      showToast('Step 3: Local HR Cockpit — inspect Tier-2 Evidence Dossier & click "Sign Legal Employer Approval".');
+      showToast('Step 3: Specialist view. Review the case and click "Approve and sync to payroll".');
       renderAll();
     });
 
