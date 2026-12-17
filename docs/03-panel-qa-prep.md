@@ -16,7 +16,19 @@ Short answers first, detail only if they push. When you don't know something, sa
 - A back-of-envelope estimate: 15k submissions per 10k employees × 65% touched × 12–45 minutes. Every input gets replaced with real data in Week 1.
 - The savings are ~36% overall. That's ~2.5x headroom in the launch markets but ~1.5x across the business.
 
+**Q. Where did the 18% time-off number come from—and hasn't Leave Forecasting moved it since?**
+- From Pebl's June 17, 2026 Alfie Workforce Agent announcement (98.2% hiring/compliance deflection, 83.5% overall support deflection, 18% time-off ticket reduction).
+- Because Leave Forecasting shipped five months later (Nov 2026), that number may already be higher today—checking current Time/LOA ticket and specialist touch volume is my first Week-1 query.
+
 ## Product
+
+**Q. If deterministic rules make the decision, what is the AI agent actually doing—why not just regular forms?**
+- Static forms break down in the messy middle: employees don't know which local leave type applies, upload blurry/incomplete receipts or fit notes that get rejected 4 days later, get stuck on cryptic error codes, or stall waiting on a busy manager before cutoff.
+- Alfie eliminates that messy middle: natural-language intake in 50+ languages, document/receipt triage + GDPR diagnosis redaction at upload, plain-language explanations with 1-click fixes, cutoff approval nudges, and pre-assembled specialist cases (plus partner packets in 120+ partner countries).
+
+**Q. How do you know you're getting "good deflection" instead of frustrating users into giving up?**
+- Deflection only counts if the request reaches a verified, payroll-ready state with no reopen or follow-up ticket.
+- We pair deflection with employee/admin CSAT (≥4.6/5), ticket-reopen / repeat-contact rate, and specialist case-acceptance rate (≥90%).
 
 **Q. Why Time and Leave before Expenses?**
 - Overtime and leave errors are wage violations with legal exposure. Expense errors are usually fixable next cycle.

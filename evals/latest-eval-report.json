@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-17T05:58:02.370Z",
+  "generatedAt": "2026-12-17T06:12:00.110Z",
   "overallStatus": "PASS_ALL_LAUNCH_GATES",
   "summary": {
-    "layer2GoldenFixtures": "28/28 (100%)",
+    "layer2GoldenFixtures": "29/29 (100%)",
     "layer1ExtractionF1": "99.01% (gate ≥ 98.5%)",
     "layer1DateExactMatch": "100% (gate ≥ 99.5%)",
     "layer1AdversarialCatch": "100% (gate 100%)",
@@ -14,9 +14,9 @@
   },
   "suites": {
     "layer2": {
-      "suite": "Layer-2 Deterministic Policy Graph Golden Fixtures",
-      "total": 28,
-      "passed": 28,
+      "suite": "Deterministic Rules Engine Golden Tests",
+      "total": 29,
+      "passed": 29,
       "failed": 0,
       "passRatePct": 100,
       "gateThresholdPct": 100,
@@ -25,7 +25,7 @@
         {
           "id": "JP-01",
           "category": "Japan Art. 36",
-          "name": "Compliant week under 42h MTD OT clears Tier 0",
+          "name": "Compliant week under 42h MTD OT auto-clears",
           "pass": true,
           "actual": "PASS (40h MTD)"
         },
@@ -81,14 +81,14 @@
         {
           "id": "FR-01",
           "category": "France 35h / RTT",
-          "name": "Standard 35.0h week clears Tier 0 with zero OT",
+          "name": "Standard 35.0h week auto-clears with zero OT",
           "pass": true,
           "actual": "PASS €1470"
         },
         {
           "id": "FR-02",
           "category": "France 35h / RTT",
-          "name": "39.0h week computes 4h @ 125% (+€210) and passes Tier 0",
+          "name": "39.0h week computes 4h @ 125% (+€210) and auto-clears",
           "pass": true,
           "actual": "PASS OT25=€210"
         },
@@ -151,7 +151,7 @@
         {
           "id": "US-04",
           "category": "US FLSA / CA",
-          "name": "FLSA Exempt Tier-4 classification bypasses hourly OT calculations cleanly",
+          "name": "FLSA Exempt contract classification bypasses hourly OT calculations cleanly",
           "pass": true,
           "actual": "PASS (US_SALARY_EXEMPT)"
         },
@@ -165,7 +165,7 @@
         {
           "id": "LOA-02",
           "category": "LOA & PTO Rules",
-          "name": "Germany BUrlG §7: carried-over leave cannot lapse without prior employer notice (BAG 2019 / CJEU C-684/16)",
+          "name": "Germany BUrlG §7: carried-over leave cannot lapse without prior employer notice (BAG / CJEU case law)",
           "pass": true,
           "actual": "noNotice=HARD_BLOCK, noticeSent=PASS"
         },
@@ -179,9 +179,9 @@
         {
           "id": "LOA-04",
           "category": "LOA & PTO Rules",
-          "name": "UK Sick Leave enforces NHS Fit Note only after Day 7 (Days 1–7 self-cert PASS)",
+          "name": "UK Sick Leave enforces NHS Fit Note only after Day 7 (Apr 2026 Day-1 SSP £123.25/wk)",
           "pass": true,
-          "actual": "5d=PASS, 10dNoDoc=HARD_BLOCK, 10dDoc=PASS"
+          "actual": "5d=PASS (Day-1 £123.25), 10dNoDoc=HARD_BLOCK, 10dDoc=PASS"
         },
         {
           "id": "LOA-05",
@@ -193,9 +193,9 @@
         {
           "id": "EXP-01",
           "category": "Phase 2 Expenses",
-          "name": "German hospitality missing VAT ID blocks; compliant DE VAT ID + attendees clears Tier 0",
+          "name": "Germany hospitality: ≤€250 small receipt passes with attendees; >€250 (€285) requires full VAT ID + attendees",
           "pass": true,
-          "actual": "missingVAT=HARD_BLOCK, validVAT=PASS"
+          "actual": "€185=PASS, €285noVAT=HARD_BLOCK, €285withVAT=PASS"
         },
         {
           "id": "EXP-02",
@@ -205,23 +205,30 @@
           "actual": "£70 (100@45p + 100@25p)"
         },
         {
+          "id": "EXP-03",
+          "category": "Phase 2 Expenses",
+          "name": "Japan public rail transit: <¥30,000 exempt from Qualified Invoice; ≥¥30,000 requires T+13 invoice ID",
+          "pass": true,
+          "actual": "¥14.2k=PASS, ¥35kNoID=HARD_BLOCK, ¥35kWithID=PASS"
+        },
+        {
           "id": "INV-01",
           "category": "Policy Invariants",
-          "name": "4-Tier Precedence MAX/MIN invariant prevents client policy from undercutting statutory floor",
+          "name": "4-Layer Precedence MAX/MIN invariant prevents client policy from undercutting statutory floor",
           "pass": true,
           "actual": "entitlement=25d, cap=48h"
         },
         {
           "id": "INV-02",
           "category": "Policy Invariants",
-          "name": "Unmapped CBA fails safe to TIER_2_HR_ESCALATION; Partner/ICP routes to TIER_3_ICP_HANDOFF",
+          "name": "Unmapped CBA fails safe to specialist review; Partner entity routes to partner handoff packet",
           "pass": true,
           "actual": "unmappedCBA=ESCALATE_HR, partnerICP=ESCALATE_ICP"
         }
       ]
     },
     "layer1": {
-      "suite": "Layer-1 Alfie AI Evals (Extraction, Verdict Verifier & GDPR Art. 9)",
+      "suite": "Alfie Guardrail Tests (Extraction, Explanation Check & GDPR Art. 9)",
       "metrics": {
         "extractionF1Pct": 99.01,
         "extractionF1GatePct": 98.5,
@@ -274,7 +281,7 @@
         },
         {
           "id": "VER-07",
-          "name": "[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h Tier-0 week -> CAUGHT",
+          "name": "[Adversarial] LLM falsely claims HARD_BLOCK on clean FR 39h auto-clear week -> CAUGHT",
           "pass": true,
           "actual": "SUPPRESS_AND_FALLBACK_TO_DETERMINISTIC_TEMPLATE [VERDICT_CONTRADICTION_FALSE_BLOCK]"
         },
@@ -369,7 +376,7 @@
           "pass": true
         },
         {
-          "name": "Simulated Tier-0 CSTR",
+          "name": "Simulated Auto-Clear Rate (CSTR)",
           "actual": "72.5%",
           "target": "≥ 70.0%",
           "pass": true

@@ -6,8 +6,8 @@ import {
 /**
  * Shadow-mode launch-gate replay, DEMO on 200 SYNTHETIC submissions (13 hand-written scenarios, repeated):
  * Shows how the real Weeks 5–12 gate would be enforced in CI; not a result on Pebl data.
- * Compares deterministic PolicyGraphService verdicts against Local HR ground truth
- * across the 6 Tier-1 Owned-Entity markets and asserts all 4 hard launch gates:
+ * Compares deterministic rules-engine verdicts against Local HR ground truth
+ * across the 6 owned-entity launch markets and asserts all 4 hard launch gates:
  *   1. HR Verdict Agreement >= 99.5%
  *   2. False-Pass Statutory Breach Rate === 0.00% (Hard Launch Blocker)
  *   3. False-Positive Block Rate < 3.0%
@@ -16,7 +16,7 @@ import {
 export function runShadowModeReplayEval() {
   const dataset = [];
 
-  // 145 clean Tier-0 submissions across FR, JP, US-CA, DE, GB, CA (ground truth: COMPLIANT_PASS)
+  // 145 clean auto-clear submissions across FR, JP, US-CA, DE, GB, CA (ground truth: ALLOW)
   for (let i = 0; i < 40; i++) dataset.push({ id: `SM-FR-OK-${i}`, input: { country: 'FR', dailyHours: [7, 8, 8, 8, 8], hourlyRate: 42 }, hrTruth: 'ALLOW' });
   for (let i = 0; i < 35; i++) dataset.push({ id: `SM-JP-OK-${i}`, input: { country: 'JP', dailyHours: [8, 8, 8, 8.5, 8.5], hourlyRate: 4500, priorMtdOt: 20 + (i % 15) }, hrTruth: 'ALLOW' });
   for (let i = 0; i < 30; i++) dataset.push({ id: `SM-US-OK-${i}`, input: { country: 'US-CA', dailyHours: [8, 8, 8, 8, 8], hourlyRate: 60 }, hrTruth: 'ALLOW' });
@@ -24,7 +24,7 @@ export function runShadowModeReplayEval() {
   for (let i = 0; i < 10; i++) dataset.push({ id: `SM-GB-OK-${i}`, input: { country: 'GB', dailyHours: [8, 8, 8, 8, 8], hourlyRate: 45 }, hrTruth: 'ALLOW' });
   for (let i = 0; i < 10; i++) dataset.push({ id: `SM-CA-OK-${i}`, input: { country: 'CA', dailyHours: [8, 8, 8, 8, 8], hourlyRate: 55 }, hrTruth: 'ALLOW' });
 
-  // 25 Tier-1 Soft-Warn submissions (ground truth: ALLOW_WITH_WARN)
+  // 25 self-fix Soft-Warn submissions (ground truth: ALLOW_WITH_WARN)
   for (let i = 0; i < 10; i++) dataset.push({ id: `SM-JP-WARN-${i}`, input: { country: 'JP', dailyHours: [8, 8.5, 9, 9, 9.5], hourlyRate: 4500, priorMtdOt: 39 }, hrTruth: 'ALLOW' });
   for (let i = 0; i < 10; i++) dataset.push({ id: `SM-US-WARN-${i}`, input: { country: 'US-CA', dailyHours: [8, 9.5, 8, 7, 7], hourlyRate: 60 }, hrTruth: 'ALLOW' });
   for (let i = 0; i < 5; i++) dataset.push({ id: `SM-FR-WARN-${i}`, input: { country: 'FR', dailyHours: [9, 9, 9, 9, 9], hourlyRate: 42 }, hrTruth: 'ALLOW' });
@@ -71,7 +71,7 @@ export function runShadowModeReplayEval() {
     { name: 'HR Verdict Agreement', actual: `${agreementPct}%`, target: '≥ 99.5%', pass: agreementPct >= 99.5 },
     { name: 'False-Pass Statutory Breaches', actual: `${falsePassPct}% (${falsePassBreaches}/${total})`, target: '0.00% (Hard Gate)', pass: falsePassBreaches === 0 },
     { name: 'False-Positive Block Rate', actual: `${falsePositivePct}% (${falsePositiveBlocks}/${total})`, target: '< 3.0%', pass: falsePositivePct < 3.0 },
-    { name: 'Simulated Tier-0 CSTR', actual: `${simulatedCstrPct}%`, target: '≥ 70.0%', pass: simulatedCstrPct >= 70.0 },
+    { name: 'Simulated Auto-Clear Rate (CSTR)', actual: `${simulatedCstrPct}%`, target: '≥ 70.0%', pass: simulatedCstrPct >= 70.0 },
     { name: 'Goodhart Cap-Clustering Detector', actual: `Healthy=${healthyCheck.clusterPct}% (OK), Gamed=${gamedCheck.clusterPct}% (ALERT)`, target: 'Detects gaming ≥20%', pass: antiGamingDetectorWorks }
   ];
 

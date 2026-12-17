@@ -6,47 +6,47 @@
 
 ## 1. The Core Architectural Boundary: LLM vs. Deterministic Rules
 
-In global EOR, **probabilistic reasoning is ideal for unstructured language and documents, and unacceptable for statutory math or legal gating**. Alfie Lifecycle Guard enforces a hard architectural boundary:
+In global EOR, **probabilistic reasoning is ideal for unstructured language and documents, and unacceptable for statutory math or legal gating**. Lifecycle Guard enforces a hard architectural boundary:
 
-| Responsibility | **Alfie Agent Layer (LLM + Vision)** | **Policy Graph Engine (Deterministic Service)** | **Local HR Specialist (Human-in-the-Loop)** |
+| Responsibility | **Alfie Agent Layer (LLM + Vision)** | **Deterministic Rules Engine** | **Local HR Specialist (Human-in-the-Loop)** |
 | :--- | :--- | :--- | :--- |
-| **Input Parsing** | Extracts dates, leave intent, receipt line items, VAT IDs, and exception rationale from natural language / images. | Validates typed schema, currency codes, jurisdiction IDs, and employee contract state. | Reviews ambiguous legal facts or contested employee/client claims. |
-| **Rule Computation** | **NEVER** computes overtime multipliers, statutory caps, accrual proration, or tax thresholds. | Evaluates versioned 4-tier Policy Graph at exact `effective_date`; computes exact earning/deduction deltas. | Approves Tier-2 discretionary exceptions (e.g., Japan Art. 36 Special Clause, intermittent LOA). |
+| **Input Parsing** | Extracts dates, leave intent, receipt line items, VAT IDs, and exception rationale from natural language / images; strips clinical diagnoses (GDPR Art. 9). | Validates typed schema, currency codes, jurisdiction IDs, and employee contract state. | Reviews ambiguous legal facts or contested employee/client claims. |
+| **Rule Computation** | **NEVER** computes overtime multipliers, statutory caps, accrual proration, or tax thresholds. | Evaluates versioned 4-layer precedence rules at exact `effective_date`; computes exact earning/deduction deltas. | Approves discretionary exceptions (e.g., Japan Art. 36 Special Clause, intermittent LOA). |
 | **Gating & Enforcement** | Cannot mutate verdicts or bypass `HARD_BLOCK` / `ESCALATE_HR`. | Emits signed `PASS`, `SOFT_WARN`, `HARD_BLOCK`, or `ESCALATE_HR` + immutable audit receipt. | Holds legal override authority with mandatory reason code + audit signature. |
-| **Explanation** | Translates structured `rule_trace` + legal citations into plain, localized language (50+ languages). | Supplies exact statute IDs, clause URLs, and rule-version hashes cited by Alfie. | Handles bespoke escalations and statutory government filings. |
+| **Explanation & Coordination** | Translates structured `rule_trace` + legal citations into plain, localized language (50+ languages), nudges before cutoff, and assembles specialist cases / partner packets. | Supplies exact statute IDs, clause URLs, and rule-version hashes cited by Alfie. | Handles bespoke escalations and statutory government filings. |
 
 ### Layer 1 AI Evaluation & Hallucination Guardrail Framework *(Implemented in [`evals/`](../evals/) & [CI](../.github/workflows/evals.yml))*
-Because Alfie operates in **50+ languages** on legally consequential workflows, Layer 1 requires continuous evaluation alongside Layer 2's deterministic test suite—the gate mechanics are runnable in this repo via `node evals/run_all_evals.mjs` and at [`evals/index.html`](../evals/index.html).
+Because Alfie operates in **50+ languages** on legally consequential workflows, Layer 1 requires continuous evaluation alongside the deterministic rules engine's test suite—the gate mechanics are runnable in this repo via `node evals/run_all_evals.mjs` and at [`evals/index.html`](../evals/index.html).
 
 > **Note:** the harness uses synthetic test cases I wrote, and the extraction "predictions" are hand-written stand-ins (no model is called). It demonstrates how each gate is enforced in CI; it is not a measurement on Pebl data. Real numbers come from shadow mode.
 
 - **Offline Golden Extraction Evals (Pre-Deploy Gate — [`alfie-layer1-ai.eval.mjs`](../evals/alfie-layer1-ai.eval.mjs)):** Annotated multilingual fixtures (EN, FR, DE, JA) covering LOA requests, receipts (VAT ID, supplier, line items), and certificates. Launch gate: **field-extraction F1 ≥ 98.5%** and **date exact match ≥ 99.5%**, measured on a labeled set of real Pebl requests (target ≥500).
-- **Runtime Explanation-to-Verdict Verifier ([`verifyAlfieExplanation`](../evals/engine.mjs)):** Before any Alfie response renders to a user, a deterministic post-check validates every referenced `verdict`, `rule_pack_version`, OT rate, and currency figure against `PolicyGraphService` JSON verbatim; falls back to a localized template on any mismatch. Gate: every adversarial test case must be caught.
+- **Runtime Explanation-to-Verdict Verifier ([`verifyAlfieExplanation`](../evals/engine.mjs)):** Before any Alfie response renders to a user, a deterministic post-check validates every referenced `verdict`, `rule_pack_version`, OT rate, and currency figure against the rules engine JSON verbatim; falls back to a localized template on any mismatch. Gate: every adversarial test case must be caught.
 - **GDPR Art. 9 Medical Privacy Redaction Eval ([`redactMedicalForClientAdmin`](../evals/engine.mjs)):** Gate: **0 diagnostic leaks** into Client Admin payloads across German *eAU*, UK NHS Fit Notes, and maternity certificates.
-- **Shadow-Mode Launch-Gate Replay ([`shadow-mode-replay.eval.mjs`](../evals/shadow-mode-replay.eval.mjs)):** In production, replays 2 monthly payroll cycles (Weeks 5–12) of real submissions against specialist decisions. The repo version runs 200 synthetic submissions to demo the check, enforcing `≥99.5%` HR agreement, `0.00%` false-pass statutory breaches, `<3.0%` false-positive blocks, `≥70%` CSTR, and Goodhart's Law cap-clustering anomaly detection.
-- **Online Ops Feedback Loop:** Track `hr_dossier_summary_edit_rate` and `user_thumbs_down_by_locale` across EN, FR, DE, and JA as continuous prompt/eval regression triggers.
+- **Shadow-Mode Launch-Gate Replay ([`shadow-mode-replay.eval.mjs`](../evals/shadow-mode-replay.eval.mjs)):** In production, replays 2 monthly payroll cycles (Weeks 5–12) of real submissions against specialist decisions. The repo version runs 200 synthetic submissions to demo the check, enforcing `≥99.5%` HR agreement, `0.00%` false-pass statutory breaches, `<3.0%` false-positive blocks, `≥70%` CSTR, and cap-clustering anomaly detection.
+- **Online Ops Feedback Loop:** Track `specialist_case_edit_rate`, `ticket_reopen_rate`, and `user_thumbs_down_by_locale` across EN, FR, DE, and JA as continuous prompt/eval regression triggers.
 
 ---
 
-## 2. System-of-Record Boundaries & Four-Tier Policy Graph
+## 2. System-of-Record Boundaries & 4-Layer Rule Precedence
 
-`PolicyGraphService` is **stateless** and never duplicates core employee or payroll master data:
+The deterministic rules engine is **stateless** and never duplicates core employee or payroll master data:
 ```
 [HRIS / Contracts SoR]  ──(classification, jurisdiction, recognized_service_start_date)──┐
-[Leave Ledger SoR]      ──(PTO balances, Nov 2026 Leave Forecast, carryover rules)───────┼─► [PolicyGraphService]
+[Leave Ledger SoR]      ──(PTO balances, Nov 2026 Leave Forecast, carryover rules)───────┼─► [Rules Engine]
 [Versioned Rule Packs]  ──(Statutory, CBA/Entity, Client policies by effective_date)─────┘         │
                                                                                                    ├─► [compliance_audit_receipts] (append-only)
                                                                                                    ├─► [Owned Entities (65): Pebl Payroll Delta API]
-                                                                                                   └─► [Partner Entities (120+): ICP Handoff Packet]
+                                                                                                   └─► [Partner Entities (120+): Partner Handoff Packet]
 ```
 
-Every jurisdiction rule is modeled as an **effective-dated, versioned graph** evaluated deterministically across 4 precedence tiers:
+Every jurisdiction rule is modeled as an **effective-dated, versioned pack** evaluated deterministically across 4 precedence layers:
 
 ```
-Tier 1: Statutory Law (Country / State / Region)     ──► Immutable legal floor / hard cap
-Tier 2: CBA / Pebl Owned-Entity Policy               ──► Sector or entity-specific overrides
-Tier 3: Client Company Policy                        ──► Client generosity / approval rules
-Tier 4: Employee Contract & Tenure Profile           ──► Classification, workweek, inherited tenure
+Layer 1: Statutory Law (Country / State / Region)    ──► Immutable legal floor / hard cap
+Layer 2: CBA / Pebl Owned-Entity Policy              ──► Sector or entity-specific overrides
+Layer 3: Client Company Policy                       ──► Client generosity / approval rules
+Layer 4: Employee Contract & Tenure Profile          ──► Classification, workweek, inherited tenure
 ```
 
 ### Deterministic Conflict Resolution Operators
@@ -55,7 +55,7 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
   *(A client policy can NEVER reduce an entitlement below statutory law; invalid configurations are rejected at Policy Setup time.)*
 - **Protective Working-Hour & Tax-Free Caps** (e.g., max daily/weekly hours, Japan Art. 36 45h/mo cap, meal tax-free cap):
   `effective_cap = MIN(statutory_cap, cba_cap, client_cap)`
-  *(Unless an explicit statutory exemption applies at Tier 4, e.g., France `forfait_jours` 218-day executive agreement or US FLSA Exempt classification.)*
+  *(Unless an explicit statutory exemption applies at the contract layer, e.g., France `forfait_jours` 218-day executive agreement or US FLSA Exempt classification.)*
 - **Tenure Inheritance (M&A / Contractor-to-EOR Conversions):**
   Statutory eligibility queries evaluate `COALESCE(contract.recognized_service_start_date, contract.pebl_hire_date)` so employees converted onto Pebl don't wrongly lose statutory parental/sick leave tenure.
 
@@ -90,7 +90,7 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
 ```json
 {
   "verdict": "HARD_BLOCK",
-  "routing_tier": "TIER_2_HR_ESCALATION",
+  "routing": "SPECIALIST_REVIEW",
   "rule_pack_version": "JP-LSA-2026.2",
   "effective_date": "2026-12-15",
   "audit_receipt_hash": "sha256:9f84c2b1e7a04d...",
@@ -129,7 +129,7 @@ Tier 4: Employee Contract & Tenure Profile           ──► Classification, w
 Every compliance evaluation writes an immutable, append-only record to `compliance_audit_receipts`:
 - `receipt_id` (UUIDv7) · `entity_type` (`TIMESHEET | LOA | EXPENSE`) · `entity_id`
 - `rule_pack_version` (immutable semantic tag + git SHA of rule DSL)
-- `inheritance_trace` (JSON array of applied Statutory, Entity, Client, Contract nodes)
+- `precedence_trace` (JSON array of applied Statutory, Entity/CBA, Client, Contract nodes)
 - `verdict` (`PASS | SOFT_WARN_ACK | HARD_BLOCK | ESCALATE_HR`)
 - `payroll_idempotency_key` (prevents duplicate payroll writes on retries)
 - `human_override` (nullable: `actor_id`, `role`, `reason_code`, `signed_at`)
@@ -141,11 +141,11 @@ Every compliance evaluation writes an immutable, append-only record to `complian
 ```
 [DRAFT] ──(live edit)──► [PREFLIGHT_EVAL]
                              ├── HARD_BLOCK ────────────► [INLINE_SELF_FIX] ──► (re-eval)
-                             │                        └─► [EXCEPTION_REQUEST] ─► [TIER2_HR_COCKPIT]
+                             │                        └─► [EXCEPTION_REQUEST] ─► [SPECIALIST_QUEUE]
                              ├── PASS / SOFT_WARN_ACK ──► [MANAGER_QUEUE]
                              │                                ├─(approve)─────────► [PAYROLL_READY]
-                             │                                └─(no response SLA)─► [T-72h Nudge → T-24h Backup Admin → Cutoff Base-Only Lock]
-                             └── ESCALATE_HR (e.g., LOA) ─► [TIER2_HR_COCKPIT]
+                             │                                └─(no response SLA)─► [T-72h Nudge → T-24h Backup Admin → Cutoff Base-Pay Lock]
+                             └── ESCALATE_HR (e.g., LOA) ─► [SPECIALIST_QUEUE]
                                                                 └─(sign-off)──────► [PAYROLL_READY]
                                                                                          │
                                                                              (payroll cutoff lock)
@@ -158,16 +158,16 @@ Every compliance evaluation writes an immutable, append-only record to `complian
 ```
 
 ### Payroll Cutoff SLA & Manager Non-Response Protection
-- **`T-72h` Before Cutoff:** Alfie sends a contextual Slack/Teams/Email digest to Client Admin with 1-click **"Approve Verified Batch"** action.
+- **`T-72h` Before Cutoff:** Alfie sends a contextual Slack/Teams/Email digest to Client Admin with 1-click **"Approve checked items"** action.
 - **`T-24h` Before Cutoff:** Unacted items automatically escalate to the designated **Backup Client Admin** (configured per client entity).
-- **At Cutoff Lock (Zero Missed Base Pay):** If a manager still hasn't approved an overtime/exception item, Pebl **pays verified standard base salary on time** (so the employee never misses rent) while deferring the unapproved OT/exception delta into the next open payroll cycle as a tracked `retro_adjustment_delta` once approved.
+- **At Cutoff Lock (Base Pay Always On Time):** If a manager still hasn't approved an overtime/exception item, Pebl **pays verified standard base salary on time**. Unapproved overtime carries over into the next payroll cycle as a `retro_adjustment_delta` **only where local pay-timing law allows**; in jurisdictions that require overtime to be paid on the current cycle, the item escalates to a local specialist *before* cutoff.
 
 ### Five High-Risk Edge Cases Engineered Upfront
 1. **Retroactive Edits After Payroll Lock:** Closed payroll records are strictly immutable. Any post-lock timesheet or LOA revision evaluates both `old_snapshot` and `new_snapshot` under the *original* `effective_date` rule pack, emitting a signed `retro_adjustment_delta` into the next open payroll cycle.
 2. **Mid-Period Classification or Location Change:** Time entries are evaluated per-day (then aggregated per statutory window), slicing intervals automatically when an employee transitions exempt↔non-exempt or relocates jurisdictions mid-month.
 3. **Cross-Midnight Shifts & Sub-National Holidays:** Shifts crossing 00:00 split minutes across calendar dates in the employee's statutory jurisdiction timezone, applying exact regional holiday tables (e.g., Germany *Bundesland*, Canada provincial, US state).
-4. **Cross-Module Conflict Guard (Phase 3):** Flags overlap between logged work hours and approved statutory LOA (e.g., working during mandatory German *Mutterschutz* or UK sick leave invalidates social-security reimbursement!).
-5. **Fail-Safe Degradation:** Unmapped country rules, ambiguous CBA overrides, or Policy Graph latency/outage **never default to `PASS`**—requests gracefully fail safe to `TIER_2_HR_ESCALATION` with full context preserved.
+4. **Cross-Module Conflict Guard (Phase 3):** Flags overlap between logged work hours and approved statutory LOA (e.g., working during mandatory German *Mutterschutz* or UK sick leave invalidates social-security reimbursement).
+5. **Fail-Safe Degradation:** Unmapped country rules, ambiguous CBA overrides, or rules-engine latency/outage **never default to `PASS`**—requests gracefully fail safe to `SPECIALIST_REVIEW` with full context preserved.
 
 ---
 
@@ -183,7 +183,7 @@ A key Engineering & Legal concern is *"Do engineers have to code 185 labor laws 
 
 ## 6. SQL Instrumentation & Success Metric Queries
 
-### Query 1: Compliant Straight-Through Rate (North Star) by Tier-1 Country
+### Query 1: Compliant Straight-Through Rate (North Star) by Launch Market
 ```sql
 WITH lifecycle_finalized AS (
   SELECT

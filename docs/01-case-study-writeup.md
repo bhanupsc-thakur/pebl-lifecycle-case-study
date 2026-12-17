@@ -6,9 +6,9 @@ Bhanu Pratap Singh · Senior Product Manager, Time · Strategy, MVP plan and PRD
 
 ## 1. The problem
 
-Pebl is the legal employer for workers in 185+ countries: 65 through its own entities and the rest through in-country partners, backed by 200+ local HR and legal experts. Alfie already carries a lot of support load. Pebl reports 83.5% support-ticket deflection and 98.2% on hiring and compliance questions. Time-off tickets, though, fell only 18%.
+Pebl is the legal employer for workers in 185+ countries: 65 through its own entities and the rest through in-country partners, backed by 200+ local HR and legal experts. Alfie already carries a lot of support load: in June 2026, Pebl reported 83.5% overall support-ticket deflection and 98.2% on hiring and compliance questions, while time-off tickets had fallen 18% at that point (five months before Leave Forecasting shipped in November—I'd verify where time-off and LOA ticket volume sits today in Week 1).
 
-My read on that gap: questions deflect well because an answer changes nothing. A timesheet, leave request or expense claim changes someone's pay and can create a legal obligation for Pebl as employer, so today a local specialist checks most of them by hand before payroll cutoff. A better chatbot won't close the gap. What's missing is a check between "employee submits" and "payroll pays" that Pebl can trust without a person in the loop.
+My read on that gap: questions deflect well because an answer changes nothing. A timesheet, leave request or expense claim changes someone's pay and can create a legal obligation for Pebl as employer, so today a local specialist checks most of them by hand before payroll cutoff—eyeballing clean timesheets, splitting overtime brackets, chasing fit notes and receipts, calculating state-vs-employer pay splits, and nudging late managers. A better chatbot won't close the gap. What's missing is a check between "employee submits" and "payroll pays" that Pebl can trust without a person in the loop.
 
 ### Sizing (directional, per 10,000 supported employees; validated in Week 1)
 
@@ -22,15 +22,15 @@ My read on that gap: questions deflect well because an answer changes nothing. A
 | **Client admin / manager** | Unsure whether approving overtime or leave abroad is legal; late approvals hold up payroll. | Items marked as already checked against local law; batch-approve the clean ones; reminders before cutoff. |
 | **Pebl local HR specialist** | Workload grows with headcount; cutoff crunch; chasing documents. | Only sees real exceptions, each arriving with documents, the applicable rules and the pay impact. |
 
-## 2. Approach: AI explains, rules decide, people handle exceptions
+## 2. Approach: AI handles the messy middle, rules decide, people handle exceptions
 
-Even a 99%-accurate model produces 1,000 wrong decisions per 100,000 submissions. So the language model never makes the compliance call. It sits on either side of a deterministic rules engine:
+Even a 99%-accurate model produces 1,000 wrong decisions per 100,000 submissions. So the language model never makes the compliance call. Instead, Alfie handles the unstructured work where rigid forms fail, while a deterministic rules engine decides:
 
-**Alfie (intake and explanation).** Reads the request, receipt or certificate in the employee's language and explains the outcome. Never calculates pay, caps or tax. Before an explanation is shown, a check confirms it matches the engine's verdict; if it doesn't, Alfie falls back to a fixed template.
+**Alfie (what the agent actually does).** (1) Turns plain-language requests in 50+ languages into structured submissions using contract and tenure context; (2) checks uploaded certificates and receipts *before* submit and hides clinical diagnoses from client admins (GDPR Art. 9); (3) explains blocks in plain language with 1-click compliant fixes; and (4) chases cutoff approvals and pre-assembles specialist cases. Never calculates pay, caps or tax. Before an explanation is shown, a check confirms it matches the engine's verdict; if it doesn't, Alfie falls back to a fixed template.
 
 **Rules engine (the decision).** Versioned rules per jurisdiction, applied in order: statute → collective agreement / entity policy → client policy → individual contract. Reads from HRIS and the leave ledger rather than keeping its own copy. Returns pass, warn, block or send-to-specialist, plus the pay impact and an audit record.
 
-**Routing.** *Auto-clear* (est. 70–80%) goes straight to payroll · *Self-fix* (15–20%) is caught before submit · *Specialist review* (5–10%) arrives as a prepared case. In partner countries, where Pebl doesn't run payroll, nothing auto-clears: Alfie collects a complete, pre-checked packet for the partner instead.
+**Routing (mapping 32 manual HR touches — see [HR Touch Map](./05-hr-touch-map-and-agent-scope.md)).** *Auto-clear* (est. 70–80%) goes straight to payroll · *Self-fix* (15–20%) is caught before submit · *Specialist review* (5–10%) arrives as a prepared case, while contested leave, disputes and legal filings intentionally stay human. In partner countries, where Pebl doesn't run payroll, nothing auto-clears: Alfie collects a complete, pre-checked packet for the partner instead.
 
 ## 3. Assumptions, what I'd test first, and what I cut
 
@@ -80,6 +80,6 @@ I built a working version of the rules engine and a test harness to show how the
 | **Ops load** | Specialist touches per 1k employees per month | −60% (~800 hrs per 10k) |
 | **Speed** | Median time to approval: timesheets / leave plan | <6h / <24h (baseline measured Week 1) |
 | **Compliance (hard gate)** | Breaches found by specialists re-checking a random 2% of auto-cleared items each week | 0. Any miss pauses auto-clear for that rule pack. |
-| **Quality** | Wrongful blocks / later payroll corrections | <3% / <0.5% |
-| **Gaming** | Hours bunching just under a limit (e.g., 44.5–45h in Japan, 7.9h in California) | Alert Legal Ops above normal levels |
-| **Satisfaction** | Employee and admin CSAT; self-fix rate | ≥4.6/5; ≥75% |
+| **Agent quality** | Self-fix rate; specialist prepared-case acceptance without rework; explanation-check match | ≥75%; ≥90%; 100% |
+| **Quality & gaming** | Wrongful blocks / later payroll corrections / hours bunching just under caps (44.5–45h JP, 7.9h CA) | <3% / <0.5% / alert Legal Ops |
+| **Real deflection** | Employee & admin CSAT paired with ticket-reopen / repeat-contact rate (guards against "bad deflection") | ≥4.6/5; no rise in reopens |

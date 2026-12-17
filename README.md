@@ -2,7 +2,7 @@
 
 [![Launch-gate test harness](https://github.com/bhanupsc-thakur/pebl-lifecycle-case-study/actions/workflows/evals.yml/badge.svg)](https://github.com/bhanupsc-thakur/pebl-lifecycle-case-study/actions/workflows/evals.yml)
 
-**Lifecycle Guard.** Alfie deflects 83.5% of Pebl support tickets, but time-off tickets fell only 18% (Pebl, June 2026). Requests that change pay still go through a local specialist. This proposal puts a deterministic rules engine between "employee submits" and "payroll pays": AI handles intake and explanation, the engine decides, and specialists handle real exceptions. The MVP covers Time and statutory leave in 6 owned-entity markets, gated by 2 payroll cycles of shadow mode. Expenses follow on the same engine.
+**Lifecycle Guard.** In June 2026, Pebl reported 83.5% overall Alfie ticket deflection while time-off tickets had fallen 18% (five months before Leave Forecasting shipped in November). Requests that change pay still go through a local specialist. This proposal puts a deterministic rules engine between "employee submits" and "payroll pays": Alfie handles intake, document triage, explanations and cutoff chasing, the engine decides, and specialists handle real exceptions. The MVP covers Time and statutory leave in 6 owned-entity markets, gated by 2 payroll cycles of shadow mode. Expenses follow on the same engine.
 
 ## Links (GitHub Pages)
 
@@ -19,8 +19,9 @@
 | Write-up | [`docs/case-study-writeup.html`](./docs/case-study-writeup.html) · [`docs/01-case-study-writeup.md`](./docs/01-case-study-writeup.md) | Problem and sizing, approach, assumptions, cuts, MVP plan, PRD excerpt, metrics. |
 | Deck | [`deck/index.html`](./deck/index.html) | Speaker notes (`N`), timer (`T`), slide grid (`G`). |
 | Talk track | [`docs/02-panel-presentation-guide.md`](./docs/02-panel-presentation-guide.md) | Timing, demo script, tailoring by audience. |
-| Q&A prep | [`docs/03-panel-qa-prep.md`](./docs/03-panel-qa-prep.md) | Likely questions with short answers. |
+| Q&A prep | [`docs/03-panel-qa-prep.md`](./docs/03-panel-qa-prep.md) | Likely questions with short answers (incl. deflection quality, agent vs. forms, 18% stat timing). |
 | Appendix | [`docs/04-architecture-and-prd-specs.md`](./docs/04-architecture-and-prd-specs.md) | Data boundaries, rule precedence, Japan Art. 36 rule format, cutoff state machine, metric queries. |
+| HR Touch Map & Agent Scope | [`docs/05-hr-touch-map-and-agent-scope.md`](./docs/05-hr-touch-map-and-agent-scope.md) | Pebl 60-sec primer, 32 manual Local HR touches mapped to automation outcomes, and what Alfie owns. |
 | Prototype | [`prototype/index.html`](./prototype/index.html) | Employee, client admin and specialist views on one rules engine. Self-contained. |
 | Test harness | [`evals/`](./evals/) | Shows how launch gates run in CI. See the note below. |
 

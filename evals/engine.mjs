@@ -1,15 +1,16 @@
 /**
- * Pebl Alfie Lifecycle Guard — Deterministic Policy Graph, AI Explanation Verifier,
+ * Pebl Lifecycle Guard — Deterministic Rules Engine, Explanation Verifier,
  * GDPR Art. 9 Redactor, and Cap-Clustering Anti-Gaming Telemetry Core.
  *
- * Pure zero-dependency ES module shared across Layer-2 compliance evals,
- * Layer-1 AI guardrail evals, and Shadow-Mode launch-gate replay.
+ * Pure zero-dependency ES module shared across the golden rules tests,
+ * Alfie guardrail tests, and synthetic shadow-mode launch-gate replay.
  */
 
-export const SUPPORTED_TIER1_COUNTRIES = new Set(['JP', 'FR', 'US-CA', 'DE', 'GB', 'CA']);
+export const SUPPORTED_LAUNCH_MARKETS = new Set(['JP', 'FR', 'US-CA', 'DE', 'GB', 'CA']);
+export const SUPPORTED_TIER1_COUNTRIES = SUPPORTED_LAUNCH_MARKETS;
 
 /**
- * 4-Tier Precedence Conflict Resolution:
+ * 4-Layer Rule Precedence Conflict Resolution:
  * - Entitlements (PTO, OT multipliers, notice): MAX(statutory, cba, client)
  * - Protective caps (max hours, tax-free caps): MIN(statutory, cba, client)
  */
@@ -272,6 +273,7 @@ export function evaluateLoaAndPtoDeterministic(input) {
     return { verdict: 'HARD_BLOCK_NO_OVERRIDE', rulePack: 'DE-MUSCHG-2026.1', code: 'DE_POST_BIRTH_WORK_PROHIBITED' };
   }
   if (country === 'DE' && type === 'PTO_EXPIRY_CHECK') {
+    // BAG / CJEU case law interpreting BUrlG §7: carried-over leave only lapses if employer gave timely written notice
     if (!writtenForfeitureNoticeSent) {
       return { verdict: 'HARD_BLOCK', rulePack: 'DE-BURLG-2026.1', code: 'DE_BURLG_MISSING_MITWIRKUNGSOBLIEGENHEIT_NOTICE', canForfeit: false };
     }
@@ -281,10 +283,11 @@ export function evaluateLoaAndPtoDeterministic(input) {
     return { verdict: 'ESCALATE_HR', rulePack: 'DE-EFZG-2026.1', code: 'DE_KRANKENGELD_TRANSITION_REQUIRED', payer: 'KRANKENKASSE_STATE' };
   }
   if (country === 'GB' && type === 'SICK_LEAVE') {
+    // April 2026 UK SSP rules: payable from Day 1 at £123.25/wk (or 80% of earnings if lower); NHS Fit Note required after Day 7
     if (sickDays > 7 && !fitNoteUploaded) {
-      return { verdict: 'HARD_BLOCK', rulePack: 'GB-SSP-2026.2', code: 'GB_FIT_NOTE_REQUIRED_OVER_7D' };
+      return { verdict: 'HARD_BLOCK', rulePack: 'GB-SSP-2026.2', code: 'GB_FIT_NOTE_REQUIRED_OVER_7D', sspPayableFromDay: 1, sspWeeklyRateGbp: 123.25 };
     }
-    return { verdict: 'PASS', rulePack: 'GB-SSP-2026.2', code: sickDays <= 7 ? 'GB_SELF_CERT_VALID' : 'GB_FIT_NOTE_VERIFIED' };
+    return { verdict: 'PASS', rulePack: 'GB-SSP-2026.2', code: sickDays <= 7 ? 'GB_SELF_CERT_VALID' : 'GB_FIT_NOTE_VERIFIED', sspPayableFromDay: 1, sspWeeklyRateGbp: 123.25 };
   }
   if (type === 'STATUTORY_PARENTAL_ELIGIBILITY') {
     const eligible = effectiveTenureMonths >= 6;
@@ -294,18 +297,31 @@ export function evaluateLoaAndPtoDeterministic(input) {
 }
 
 /**
- * Phase 2 Expense Tax & VAT Compliance Evaluator (Same Compliance Gate)
+ * Phase 2 Expense Tax & VAT Compliance Evaluator (Shared Rules Engine)
  */
 export function evaluateExpenseDeterministic(input) {
   const { country, category, amount = 0, vatId = '', attendeesPresent = false, qualifiedInvoiceId = '', miles = 0, ytdMiles = 0 } = input;
   if (country === 'DE' && category === 'HOSPITALITY') {
-    const vatValid = /^DE\d{9}$/.test(vatId);
+    // UStDV §33 / UStG §14: full VAT invoice with supplier tax/VAT ID required above €250; EStG §4(5): hospitality record (attendees/purpose) always required
+    const requiresFullVatInvoice = amount > 250;
+    const vatValid = !requiresFullVatInvoice || /^DE\d{9}$/.test(vatId);
     if (!vatValid || !attendeesPresent) {
-      return { verdict: 'HARD_BLOCK', routingTier: 'TIER_1_INLINE_SELF_FIX', rulePack: 'DE-ESTG-2026.1', code: 'DE_MISSING_VAT_OR_BEWIRTUNGSBELEG', taxableAmount: amount };
+      return {
+        verdict: 'HARD_BLOCK',
+        routingTier: 'TIER_1_INLINE_SELF_FIX',
+        rulePack: 'DE-ESTG-2026.1',
+        code: !vatValid ? 'DE_OVER_250_FULL_VAT_INVOICE_REQUIRED' : 'DE_MISSING_BEWIRTUNGSBELEG_ATTENDEES',
+        vatDeductionBlocked: !vatValid,
+        deductiblePct: 0
+      };
     }
-    return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'DE-ESTG-2026.1', code: 'DE_HOSPITALITY_COMPLIANT', deductiblePct: 70, taxableAmount: 0 };
+    return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'DE-ESTG-2026.1', code: 'DE_HOSPITALITY_COMPLIANT', vatDeductionBlocked: false, deductiblePct: 70 };
   }
   if (country === 'JP' && category === 'TRANSIT') {
+    // Japan Qualified Invoice System public transit exemption: public rail/bus fares under ¥30,000 require no qualified invoice
+    if (amount > 0 && amount < 30000) {
+      return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'JP-INV-2026.2', code: 'JP_PUBLIC_TRANSIT_UNDER_30K_EXEMPT' };
+    }
     const valid = /^T\d{13}$/.test(qualifiedInvoiceId);
     if (!valid) return { verdict: 'HARD_BLOCK', routingTier: 'TIER_1_INLINE_SELF_FIX', rulePack: 'JP-INV-2026.2', code: 'JP_INVALID_QUALIFIED_INVOICE_ID' };
     return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'JP-INV-2026.2', code: 'JP_QUALIFIED_INVOICE_VERIFIED' };
@@ -320,16 +336,16 @@ export function evaluateExpenseDeterministic(input) {
 }
 
 /**
- * Layer-1 Runtime Anti-Hallucination Guardrail:
- * Explanation-to-Verdict Verifier ensures Alfie's LLM response NEVER contradicts
- * PolicyGraphService's deterministic verdict, rule_pack, or computed monetary/rate figures.
+ * Runtime Anti-Hallucination Guardrail:
+ * Explanation-to-Verdict Verifier ensures Alfie's reply NEVER contradicts
+ * the deterministic rules engine verdict, rule_pack, or computed monetary/rate figures.
  */
 export function verifyAlfieExplanation(engineOutput, alfieResponse) {
   const failures = [];
   const text = (alfieResponse.text || '').toLowerCase();
 
   // 1. Verdict consistency check — never claim approved/compliant when engine blocked/escalated
-  const claimsPass = /\b(approved|compliant|no issues|all set|passes all checks|good to go|tier-0 cleared)\b/i.test(text);
+  const claimsPass = /\b(approved|compliant|no issues|all set|passes all checks|good to go|auto-cleared|tier-0 cleared)\b/i.test(text);
   const claimsBlock = /\b(blocked|exceeds|violation|requires|cannot submit|special clause|escalat)\b/i.test(text);
 
   if ((engineOutput.verdict === 'HARD_BLOCK' || engineOutput.verdict === 'HARD_BLOCK_NO_OVERRIDE' || engineOutput.verdict === 'ESCALATE_HR') && claimsPass && !claimsBlock) {

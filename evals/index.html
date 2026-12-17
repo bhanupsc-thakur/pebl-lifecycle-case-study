@@ -136,7 +136,7 @@
       <div class="card-head">
         <div>
           <div class="card-title">Suite 3 · Shadow-Mode Gate Replay (demo: 200 synthetic submissions across 6 launch markets)</div>
-          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Weeks 5–12 dark-launch exit gates required before enabling Tier-0 Straight-Through Payroll Processing.</p>
+          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Weeks 5–12 dark-launch exit gates required before enabling auto-clear into payroll.</p>
         </div>
         <span class="chip pass" id="shadowChip">PASS</span>
       </div>
@@ -148,13 +148,13 @@
       </div>
     </section>
 
-    <!-- Suite 2: Layer-1 Alfie AI Evals -->
+    <!-- Suite 2: Alfie Guardrail Evals -->
     <div class="grid-2">
       <section class="card">
         <div class="card-head">
           <div>
             <div class="card-title">Suite 2A · Runtime Explanation-to-Verdict Verifier</div>
-            <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Blocks adversarial LLM hallucinations contradicting Layer-2 Policy Graph JSON.</p>
+            <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Blocks adversarial LLM hallucinations contradicting the deterministic rules engine JSON.</p>
           </div>
           <span class="chip pass" id="verifierChip">100% Caught</span>
         </div>
@@ -183,14 +183,14 @@
       </section>
     </div>
 
-    <!-- Suite 1: Layer-2 Golden Fixtures -->
+    <!-- Suite 1: Rules Engine Golden Tests -->
     <section class="card">
       <div class="card-head">
         <div>
-          <div class="card-title">Suite 1 · Layer-2 Deterministic Policy Graph Golden Fixtures (28 Statutory Boundary Cases)</div>
-          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Every country rule pack PR in our Phase 2 Legal-Ops Rule Studio must pass 100% of golden fixtures before promotion.</p>
+          <div class="card-title">Suite 1 · Deterministic Rules Engine Golden Tests (29 Statutory Boundary Cases)</div>
+          <p style="font-size:12px; color:var(--subtle); margin-top:2px;">Every country rule pack PR in our Phase 2 Legal-Ops authoring tool must pass 100% of golden tests before promotion.</p>
         </div>
-        <span class="chip pass" id="l2Chip">28 / 28 PASS</span>
+        <span class="chip pass" id="l2Chip">29 / 29 PASS</span>
       </div>
       <div class="tabs" id="catTabs"></div>
       <div style="overflow-x:auto;">
@@ -233,10 +233,10 @@
       const heroCard = document.getElementById('heroCard');
       heroCard.className = `hero-card ${allPassed ? 'pass' : 'fail'}`;
       document.getElementById('heroHeadline').textContent = allPassed
-        ? 'All Launch Gates Passed — Cleared for Tier-0 GA Promotion'
+        ? 'All Launch Gates Passed — Synthetic Harness Cleared'
         : 'LAUNCH BLOCKED — Hard Compliance / Anti-Hallucination Gate Failed!';
       document.getElementById('heroSub').textContent = allPassed
-        ? 'Ran 28 deterministic statutory fixtures, 12 multilingual extraction fixtures, 8 adversarial verifier tests, 6 GDPR Art. 9 redaction tests, and 200 Shadow-Mode replay submissions live in your browser.'
+        ? `Ran ${l2.total} deterministic statutory tests, 12 synthetic extraction cases, 8 adversarial explanation checks, 6 GDPR Art. 9 redaction tests, and 200 synthetic shadow-mode replay cases live in your browser.`
         : 'Chaos Simulation Active: Even 1 false-pass statutory breach (0.5%) or 1 uncaught LLM hallucination immediately halts GitHub CI & blocks GA rollout.';
 
       const badge = document.getElementById('heroBadge');
@@ -245,11 +245,11 @@
       document.getElementById('runMeta').textContent = `Executed in ${ms}ms · Same ES modules as .github/workflows/evals.yml`;
 
       document.getElementById('kpiGrid').innerHTML = [
-        { lbl: 'Layer-2 Golden Fixtures', val: `${l2.passed}/${l2.total}`, sub: `${l2.passRatePct}% (Hard Gate: 100%)`, col: l2.gatePassed ? 'var(--emerald)' : 'var(--red)' },
-        { lbl: 'Layer-1 Extraction F1', val: `${l1.metrics.extractionF1Pct}%`, sub: `Date Exact: ${l1.metrics.dateExactMatchPct}% (Gate ≥98.5%)`, col: l1.metrics.extractionF1Pct >= 98.5 ? 'var(--emerald)' : 'var(--red)' },
-        { lbl: 'Hallucination Catch Rate', val: `${l1.metrics.adversarialHallucinationCatchPct}%`, sub: 'Runtime Verdict Verifier (Gate 100%)', col: l1.metrics.adversarialHallucinationCatchPct === 100 ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'Rules Engine Golden Tests', val: `${l2.passed}/${l2.total}`, sub: `${l2.passRatePct}% (Hard Gate: 100%)`, col: l2.gatePassed ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'Extraction F1 (Synthetic)', val: `${l1.metrics.extractionF1Pct}%`, sub: `Date Exact: ${l1.metrics.dateExactMatchPct}% (Gate ≥98.5%)`, col: l1.metrics.extractionF1Pct >= 98.5 ? 'var(--emerald)' : 'var(--red)' },
+        { lbl: 'Explanation-Check Catch', val: `${l1.metrics.adversarialHallucinationCatchPct}%`, sub: 'Runtime Verdict Verifier (Gate 100%)', col: l1.metrics.adversarialHallucinationCatchPct === 100 ? 'var(--emerald)' : 'var(--red)' },
         { lbl: 'GDPR Art. 9 PII Leaks', val: `${l1.metrics.gdprMedicalLeakCount}`, sub: 'Medical diagnosis redaction (Gate 0)', col: l1.metrics.gdprMedicalLeakCount === 0 ? 'var(--emerald)' : 'var(--red)' },
-        { lbl: 'Shadow-Mode Breaches', val: `${shadow.falsePassPct}%`, sub: `HR Agreement: ${shadow.agreementPct}% · CSTR: ${shadow.simulatedCstrPct}%`, col: shadow.falsePassBreaches === 0 ? 'var(--emerald)' : 'var(--red)' }
+        { lbl: 'Shadow-Mode Breaches', val: `${shadow.falsePassPct}%`, sub: `HR Agreement: ${shadow.agreementPct}% · Auto-clear: ${shadow.simulatedCstrPct}%`, col: shadow.falsePassBreaches === 0 ? 'var(--emerald)' : 'var(--red)' }
       ].map(k => `
         <div class="kpi">
           <div class="kpi-lbl">${k.lbl}</div>

@@ -259,7 +259,7 @@
   </header>
 
     <!-- 1 TITLE -->
-    <section class="slide hero active" data-title="Title" data-time="0:00–1:00 · Opening" data-notes="Thanks for having me. I'll spend about 20 minutes on this and leave the rest for questions, but please interrupt any time. The short version: Alfie is already very good at answering questions. The next step is having it handle requests that change someone's pay, like timesheets, leave and expenses. That only works if Pebl can trust the decision without a specialist checking it, so my proposal is built around a rules engine that makes the call, with Alfie on either side of it. I'll cover the problem, the approach, a short demo, what I'd test first, what I'd cut, the MVP, and how we'd measure it.">
+    <section class="slide hero active" data-title="Title" data-time="0:00–1:00 · Opening" data-notes="Thanks for having me. I'll spend about 20 minutes on this and leave the rest for questions, but please interrupt any time. The short version: Alfie is already very good at answering questions. The next step is having it handle requests that change someone's pay, like timesheets, leave and expenses. That only works if Pebl can trust the decision without a specialist checking it, so my proposal puts Alfie on the messy unstructured work, a deterministic rules engine on the compliance call, and specialists on genuine exceptions. I'll cover the problem, the approach, a short demo, what I'd test first, what I'd cut, the MVP, and how we'd measure it.">
       <div>
         <div class="eyebrow">Pebl · Core Employee Experience &amp; Workforce Management</div>
         <h1 class="s-title">Lifecycle Guard: automating Time, Leave and Expenses without adding compliance risk</h1>
@@ -268,11 +268,11 @@
       <div class="grid-3" style="margin-top: 12px;">
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
           <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #93C5FD; font-weight: 700;">Problem</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Alfie deflects 83.5% of tickets, but time-off tickets fell only 18%. Requests that change pay still go through a specialist.</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">Alfie deflected 83.5% of tickets (Jun 2026), but time-off fell 18%. Requests that change pay still go through a specialist.</div>
         </div>
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
           <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #6EE7B7; font-weight: 700;">Approach</div>
-          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">AI explains, a deterministic rules engine decides, specialists handle real exceptions.</div>
+          <div style="font-size: 14px; color: #F1F5F9; margin-top: 6px; line-height: 1.45;">AI handles the messy middle, a deterministic rules engine decides, specialists handle real exceptions.</div>
         </div>
         <div style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 16px;">
           <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #FCD34D; font-weight: 700;">Plan</div>
@@ -283,7 +283,7 @@
     </section>
 
     <!-- 2 PROBLEM -->
-    <section class="slide" data-title="Alfie answers well; requests still need a person" data-time="1:00–3:00 · Problem" data-notes="Start with what's already working. Pebl's June announcement reported 98.2% deflection on hiring and compliance questions and 83.5% overall. Leave Forecasting shipped in November, pay slips in Alfie at the end of November, and the new sidebar last week. But time-off tickets only fell 18%. My read is that this isn't a model quality problem. An answer doesn't change anything, so it's safe to automate. A timesheet or a leave request changes someone's pay and can create a legal obligation for Pebl as the employer, so a specialist still checks it before cutoff. The gap is a decision Pebl can trust without a person.">
+    <section class="slide" data-title="Alfie answers well; requests still need a person" data-time="1:00–3:00 · Problem" data-notes="Start with what's already working. Pebl's June 2026 press release reported 98.2% deflection on hiring and compliance questions and 83.5% overall, while time-off tickets were down 18%. Note that June was five months before Leave Forecasting shipped in November, so the first thing I'd check in Week 1 is where time-off and LOA ticket volume sits today. Still, my core read holds: an answer doesn't change anything, so it's safe to deflect. A timesheet, leave request or expense claim changes someone's pay and creates legal employer liability for Pebl, so a specialist still verifies it before cutoff. The gap is a decision Pebl can trust without a person.">
       <div class="s-header">
         <div class="eyebrow">01 · The problem</div>
         <h2 class="s-title">Alfie answers questions well. Requests that change pay still need a person.</h2>
@@ -297,7 +297,7 @@
               <div class="bar-row"><div class="bar-label">All support tickets</div><div class="bar-track"><div class="bar-fill" style="width:83.5%; background:#2563EB;"></div></div><div class="bar-val">83.5%</div></div>
               <div class="bar-row"><div class="bar-label">Time-off tickets</div><div class="bar-track"><div class="bar-fill" style="width:18%; background:#DC2626;"></div></div><div class="bar-val">18%</div></div>
             </div>
-            <p style="font-size:12px; color:var(--subtle); margin-top:10px;">Recent building blocks: Alfie Workforce Agent (Jun), Leave Forecasting (Nov 6), pay slips in Alfie (Nov 30), Ask Alfie sidebar (Dec 11).</p>
+            <p style="font-size:12px; color:var(--subtle); margin-top:10px;">Note: 18% was reported in June 2026, five months before Leave Forecasting shipped (Nov 6) — verify current volume in Week 1. Also shipped: pay slips in Alfie (Nov 30), Ask Alfie sidebar (Dec 11).</p>
           </div>
           <div class="card brand">
             <h3>Why the gap</h3>
@@ -400,16 +400,16 @@
     </section>
 
     <!-- 6 APPROACH -->
-    <section class="slide" data-title="Approach: AI explains, rules decide" data-time="6:00–8:00 · Approach" data-notes="This is the main decision in the proposal. Even a 99% accurate model makes 1,000 wrong decisions per 100,000 submissions, and each one is a wrong paycheck. So the model never makes the compliance call. Alfie handles intake and explanation, and every explanation is checked against the engine's verdict before it's shown. If they disagree, Alfie falls back to a template. The rules engine reads from HRIS and the leave ledger, doesn't keep its own copy of the data, and returns pass, warn, block or send to a specialist, with the pay impact and an audit record. Routing estimates are assumptions I'd confirm in shadow mode. In partner countries, Pebl doesn't run payroll, so nothing auto-clears there.">
+    <section class="slide" data-title="Approach: AI handles the messy middle, rules decide" data-time="6:00–8:00 · Approach" data-notes="This is the main decision in the proposal. Even a 99% accurate model makes 1,000 wrong decisions per 100,000 submissions, and each one is a wrong paycheck. So the model never makes the compliance call. At the same time, people ask: if rules decide, why use an AI agent instead of regular forms? Because regular forms don't handle the messy unstructured middle: employees describing a leave or question in 50+ languages, uploading blurry fit notes or foreign receipts that need pre-checking and medical redaction before submit, understanding a legal block well enough to fix it in one click, or chasing late managers and assembling specialist cases. Alfie owns that messy middle, and every explanation is checked against the engine's verdict before it's shown; on a mismatch, Alfie falls back to a fixed template. The rules engine reads from HRIS and the leave ledger and returns pass, warn, block or send to a specialist. In partner countries, nothing auto-clears—Alfie prepares a complete packet for the partner.">
       <div class="s-header">
         <div class="eyebrow">05 · Approach</div>
-        <h2 class="s-title">AI explains, rules decide, people handle exceptions</h2>
-        <p class="s-sub">Even a 99%-accurate model makes 1,000 wrong decisions per 100,000 submissions. So the model never makes the compliance call.</p>
+        <h2 class="s-title">AI handles the messy middle, rules decide, people handle exceptions</h2>
+        <p class="s-sub">Even a 99%-accurate model makes 1,000 wrong decisions per 100,000 submissions. So the model never makes the compliance call—it owns the unstructured work rigid forms fail at.</p>
       </div>
       <div class="s-body" style="gap:10px;">
         <div class="layer-box" style="border-color:#BFDBFE; background:#EFF6FF;">
-          <div><span class="pill blue">Alfie</span><h3 style="margin-top:6px;">Intake and explanation</h3></div>
-          <p style="font-size:13.5px; color:var(--muted);">Reads requests, receipts and certificates in the employee's language and explains the outcome. Never calculates pay, caps or tax. Each explanation is checked against the engine's verdict before it's shown; on a mismatch, Alfie uses a fixed template.</p>
+          <div><span class="pill blue">Alfie</span><h3 style="margin-top:6px;">The messy middle</h3></div>
+          <p style="font-size:13.5px; color:var(--muted);"><strong>Intake</strong> in 50+ languages · <strong>doc &amp; receipt pre-check</strong> + GDPR diagnosis redaction · <strong>plain-language fixes</strong> · <strong>cutoff chasing &amp; specialist case prep</strong>. Never computes pay or tax; every explanation is checked against the engine's verdict before display (template fallback on mismatch).</p>
         </div>
         <div class="layer-arrow">↓</div>
         <div class="layer-box" style="border-color:#A7F3D0; background:#ECFDF5;">
@@ -423,7 +423,7 @@
           <div class="card red"><h3>Specialist · est. 5–10%</h3><p>Arrives as a prepared case with documents and rules.</p></div>
         </div>
       </div>
-      <div class="s-footer"><span>Split estimates are assumptions, confirmed in shadow mode</span><span class="pg"></span></div>
+      <div class="s-footer"><span>32 manual HR touches mapped in appendix · split estimates confirmed in shadow mode</span><span class="pg"></span></div>
     </section>
 
     <!-- 7 DESIGN & ENG -->
@@ -582,7 +582,7 @@
     </section>
 
     <!-- 13 METRICS -->
-    <section class="slide" data-title="How we'd know it worked" data-time="21:00–22:00 · Metrics" data-notes="The north star pairs automation with correctness: paid correctly, with no specialist touch and no later correction. I don't know the baseline; the 65% touch estimate implies it's at most about 35%, and I'd measure it in Week 1. The compliance metric needs care, because you can't count breaches you don't see. So specialists re-check a random 2% of auto-cleared items every week, and any miss pauses auto-clear for that rule pack. The gaming metric catches people logging 44.5 hours in Japan while actually working more.">
+    <section class="slide" data-title="How we'd know it worked" data-time="21:00–22:00 · Metrics" data-notes="The north star pairs automation with correctness: paid correctly, with no specialist touch and no later correction. I don't know the baseline; the 65% touch estimate implies it's at most about 35%, and I'd measure it in Week 1. The compliance metric needs care, because you can't count breaches you don't see. So specialists re-check a random 2% of auto-cleared items every week, and any miss pauses auto-clear for that rule pack. Two other nuances I'd watch closely: first, we measure agent quality directly—employees self-fixing before submit and specialists accepting prepared cases without rework. Second, we pair CSAT with ticket-reopen rate so we don't celebrate bad deflection where someone just gave up.">
       <div class="s-header">
         <div class="eyebrow">12 · Metrics</div>
         <h2 class="s-title">One north star, with guardrails that stop us gaming it</h2>
@@ -602,12 +602,12 @@
             <tr><td><strong>Ops load</strong></td><td>Specialist touches per 1k employees per month</td><td>−60%</td></tr>
             <tr><td><strong>Speed</strong></td><td>Median time to approval: timesheets / leave plan</td><td>&lt;6h / &lt;24h</td></tr>
             <tr><td><strong>Compliance</strong></td><td>Breaches found in a weekly random 2% re-check of auto-cleared items</td><td>0; any miss pauses that rule pack</td></tr>
-            <tr><td><strong>Quality</strong></td><td>Wrongful blocks / later payroll corrections</td><td>&lt;3% / &lt;0.5%</td></tr>
-            <tr><td><strong>Gaming</strong></td><td>Hours bunching just under limits (44.5–45h JP, 7.9h CA)</td><td>Alert above normal</td></tr>
+            <tr><td><strong>Agent quality</strong></td><td>Self-fix rate / prepared-case acceptance without rework / explanation match</td><td>≥75% / ≥90% / 100%</td></tr>
+            <tr><td><strong>Quality &amp; gaming</strong></td><td>Wrongful blocks / payroll corrections / hours bunching just under limits</td><td>&lt;3% / &lt;0.5% / alert Legal Ops</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="s-footer"><span>Also tracked: employee and admin CSAT (≥4.6/5), self-fix rate (≥75%)</span><span class="pg"></span></div>
+      <div class="s-footer"><span>Real-deflection guard: employee &amp; admin CSAT ≥4.6/5 paired with no rise in ticket reopens / repeat contacts</span><span class="pg"></span></div>
     </section>
 
     <!-- 14 RISKS -->
