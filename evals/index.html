@@ -91,11 +91,13 @@
 
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); background: var(--surface-2); padding: 8px 10px; border-bottom: 1px solid var(--border); }
-    td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); overflow-wrap: anywhere; word-break: break-word; }
     td strong { color: var(--ink); }
     tr:last-child td { border-bottom: none; }
-    code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--ink); }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 > * { min-width: 0; }
+    @media (max-width: 1360px) { .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -155,10 +157,12 @@
           </div>
           <span class="chip pass" id="verifierChip">100% Caught</span>
         </div>
-        <table>
-          <thead><tr><th>ID</th><th>Adversarial / Valid Test Case</th><th>Verifier Action</th><th>Status</th></tr></thead>
-          <tbody id="verifierTable"></tbody>
-        </table>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>ID</th><th>Adversarial / Valid Test Case</th><th>Verifier Action</th><th>Status</th></tr></thead>
+            <tbody id="verifierTable"></tbody>
+          </table>
+        </div>
       </section>
 
       <section class="card">
@@ -169,10 +173,12 @@
           </div>
           <span class="chip pass" id="gdprChip">0 PII Leaks</span>
         </div>
-        <table>
-          <thead><tr><th>ID</th><th>Medical / Fit-Note Fixture</th><th>Redaction Output</th><th>Status</th></tr></thead>
-          <tbody id="gdprTable"></tbody>
-        </table>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>ID</th><th>Medical / Fit-Note Fixture</th><th>Redaction Output</th><th>Status</th></tr></thead>
+            <tbody id="gdprTable"></tbody>
+          </table>
+        </div>
       </section>
     </div>
 
