@@ -503,6 +503,11 @@ function initialExpenses() {
       fields: [['Merchant', 'Restaurant Tantris'], ['Date', 'Dec 12, 2026'], ['Amount', '€285.00 incl. 19% VAT'], ['Receipt type', 'Card slip only'], ['Restaurant tax number / VAT ID', null], ['Attendees and purpose', null]],
       fixedFields: [['Merchant', 'Restaurant Tantris'], ['Date', 'Dec 12, 2026'], ['Amount', '€285.00 incl. 19% VAT'], ['Receipt type', 'Full invoice'], ['Restaurant tax number / VAT ID', 'DE298441092'], ['Attendees and purpose', '4 people, client pitch']],
       state: 'needs', rulePack: 'DE-ESTG-2026.1' },
+    { id: 'fr', who: 'Camille Laurent', flag: '🇫🇷', title: 'Travel meal allowance, Lyon', amount: '€30.00', when: 'Dec 13',
+      fields: [['Trip', 'Client workshop, Lyon'], ['Date', 'Dec 13, 2026'], ['Claim type', 'Flat-rate travel meal allowance'], ['Amount claimed', '€30.00'], ['URSSAF 2026 tax-free cap', '€21.40 / meal'], ['Taxable excess', '€8.60 (above cap)']],
+      fixedFields: [['Trip', 'Client workshop, Lyon'], ['Date', 'Dec 13, 2026'], ['Claim type', 'Flat-rate meal (auto-split)'], ['Amount claimed', '€30.00'], ['Tax-free portion', '€21.40 (URSSAF exempt)'], ['Taxable payroll benefit', '€8.60 (routed to payroll)']],
+      actualFields: [['Trip', 'Client workshop, Lyon'], ['Date', 'Dec 13, 2026'], ['Claim type', 'Actual cost (frais réels)'], ['Merchant', 'Brasserie Georges, Lyon'], ['Itemized receipt', 'Verified by Alfie'], ['Taxable excess', '€0.00 (reimbursed tax-free)']],
+      state: 'needs_meal', rulePack: 'FR-URSSAF-2026.1' },
     { id: 'jp', who: 'Kenji Sato', flag: '🇯🇵', title: 'Shinkansen, Tokyo to Shin-Osaka', amount: '¥14,170', when: 'Dec 14',
       fields: [['Merchant', 'JR Central'], ['Date', 'Dec 14, 2026'], ['Amount', '¥14,170'], ['Receipt type', 'Ticket receipt'], ['Purpose', 'Client visit, Osaka'], ['Qualified invoice', 'Not needed under ¥30,000']],
       state: 'ok', rulePack: 'JP-INV-2026.2' },
@@ -544,7 +549,7 @@ function freshState() {
   return {
     persona: 'employee', module: 'time', empKey: 'jp',
     hours: { jp: [...EMPLOYEES.jp.defaultHours], fr: [...EMPLOYEES.fr.defaultHours], us: [...EMPLOYEES.us.defaultHours] },
-    friHoliday: false, frForfait: false, frRest: true, usMeal: false, softAck: false,
+    friHoliday: false, frForfait: false, frRest: true, usExempt: false, usMeal: false, softAck: false,
     submitted: {},
     leaveKey: 'de', leaveDoc: false, leaveSent: false, reminderSent: false,
     expenses: initialExpenses(), expenseId: 'de',
@@ -583,6 +588,11 @@ function evaluate(key) {
     facts = [['Rest periods', S.frRest ? 'Confirmed' : 'Not confirmed'], ['Rest days (RTT) earned', '10'], ['Weekly hours limit', 'Does not apply']];
     acc = { regime: 'FORFAIT_JOURS_218', days_worked_ytd: ytd, annual_cap_days: 218, rest_attested: S.frRest };
     if (!S.frRest) issue = { code: 'FR_FORFAIT_REST_NOT_CONFIRMED', title: 'Rest periods not confirmed', detail: 'On a forfait jours contract the 35-hour week doesn\'t apply, but you must have at least 11 hours\' rest a day and 35 hours a week. Please confirm before submitting.' };
+  } else if (key === 'us' && S.usExempt) {
+    lines = [{ code: 'US_SALARY_EXEMPT', label: 'Salaried exempt, fixed weekly pay', amount: 40 * e.hourlyRate }];
+    meters = [{ label: 'Hours logged this week', sub: 'FLSA exempt · no statutory overtime cap', value: week, max: 60, marks: [], tone: 'pass', unit: 'h' }];
+    facts = [['Classification', 'FLSA exempt (salaried)'], ['Daily & weekly OT', 'Does not apply'], ['Meal-break penalty', 'Does not apply']];
+    acc = { classification: 'FLSA_EXEMPT', weekly_hours_logged: week, overtime_applicable: false, meal_break_penalty_applicable: false };
   } else if (key === 'jp') {
     const ot = work.reduce((s, h) => s + Math.max(0, h - 8), 0), reg = work.reduce((s, h) => s + Math.min(8, h), 0);
     const mtd = +(e.priorMtdOt + ot).toFixed(1), over60 = Math.max(0, mtd - 60), otStd = Math.max(0, ot - over60);
@@ -649,11 +659,11 @@ function evaluate(key) {
   const round = v => e.currency === 'JPY' ? Math.round(v) : Math.round(v * 100) / 100;
   lines = lines.map(l => ({ ...l, amount: round(l.amount) }));
   const total = round(lines.reduce((s, l) => s + l.amount, 0));
-  const audit = hash(`${e.rulePack}|${hrs.join(',')}|${S.friHoliday}|${S.frForfait}|${S.frRest}|${S.usMeal}|${verdict}`);
+  const audit = hash(`${e.rulePack}|${hrs.join(',')}|${S.friHoliday}|${S.frForfait}|${S.frRest}|${S.usExempt}|${S.usMeal}|${verdict}`);
   return {
     request_id: `eval_${key}_${f1(week)}`, employee_id: e.id, entity: e.entity, rule_pack_version: e.rulePack, effective_date: '2026-12-16',
     verdict, routing: route, issue, accumulators: acc, payroll: { currency: e.currency, lines, total },
-    rules_applied: [['Law', e.law], ['Pebl entity / agreement', e.entityRule], ['Client policy', e.clientRule], ['Your contract', key === 'fr' && S.frForfait ? 'Forfait jours, 218 days a year' : e.contract]],
+    rules_applied: [['Law', e.law], ['Pebl entity / agreement', e.entityRule], ['Client policy', e.clientRule], ['Your contract', key === 'fr' && S.frForfait ? 'Forfait jours, 218 days a year' : key === 'us' && S.usExempt ? 'Salaried, FLSA exempt (29 CFR §541 / CA §515)' : e.contract]],
     meters, facts, dayMarks, week, maxDay, audit_id: audit
   };
 }
@@ -670,6 +680,9 @@ function explainTime(key, r) {
     return r.verdict === 'PASS'
       ? `On a forfait jours contract the 35-hour week doesn't apply. You've worked ${a.days_worked_ytd} of 218 days this year and confirmed your rest periods, so this goes to your manager.`
       : `Please confirm you had at least 11 hours' rest each day and 35 hours each week. It's required on a forfait jours contract before anything can be submitted.`;
+  }
+  if (key === 'us' && S.usExempt) {
+    return `On an FLSA-exempt salaried contract, federal and California overtime rules and meal-break penalties don't apply. Your ${f1(r.week)}h are logged for project tracking only, and your fixed weekly salary goes straight to your manager.`;
   }
   if (key === 'fr') {
     const ot = r.payroll.lines.find(l => l.code === 'FR_OT_125');
@@ -744,6 +757,26 @@ function expenseDecision() {
       questions: ['Why do I need a full invoice?', 'When will I be reimbursed?'], audit: hash(x.id + st),
       raw: { request_id: `exp_${x.id}`, rule_pack_version: x.rulePack, verdict: st === 'needs' ? 'FULL_INVOICE_REQUIRED' : st === 'fixed' ? 'PASS' : 'SUBMITTED_NON_COMPLIANT', routing: map.route, threshold_eur: 250, amount_eur: 285, payout_path: st === 'fixed' ? 'TWICE_MONTHLY' : st === 'without' ? 'MONTHLY_PAYROLL_GROSS_UP' : 'PENDING_FIX' } };
   }
+  if (x.id === 'fr') {
+    const st = x.state;
+    const map = {
+      needs_meal: { status: 'Over €21.40 meal cap', tone: 'warn', route: 'SELF_FIX', note: 'Choose the payroll tax split or upload the itemized receipt.',
+        pay: [['Tax-free (URSSAF cap)', '€21.40'], ['Taxable excess (payroll)', '€8.60']], total: ['Claimed', '€30.00'],
+        explain: "Acme Robotics pays a €30 flat-rate travel meal allowance, which is €8.60 above France's 2026 URSSAF tax-free limit of €21.40 per restaurant meal. To stay compliant, Pebl splits the €8.60 excess as a taxable payroll benefit—or upload the itemized restaurant receipt to claim the actual cost tax-free." },
+      split: { status: 'Split applied, compliant', tone: 'pass', route: 'AUTO_CLEAR', note: 'Tax-free portion + taxable excess routed cleanly to French payroll.',
+        pay: [['Tax-free allowance', '€21.40'], ['Taxable benefit (payroll)', '€8.60']], total: ['Total claimed', '€30.00'],
+        explain: "Done: €21.40 is reimbursed tax-free under the URSSAF 2026 cap, and the €8.60 excess is routed automatically to French payroll as a taxable benefit with zero URSSAF audit exposure." },
+      actual: { status: 'Ready, fast payout', tone: 'pass', route: 'AUTO_CLEAR', note: 'Itemized actual-cost receipt verified; goes straight to your manager.',
+        pay: [['Actual restaurant bill', '€30.00'], ['Taxable excess', '€0.00']], total: ['You receive', '€30.00'],
+        explain: "Got it: Alfie read the itemized Brasserie Georges receipt and switched this from a flat-rate allowance to actual business travel expenses (frais réels). The full €30.00 qualifies for the twice-monthly tax-free payout." }
+    }[st];
+    return { kicker: `Expense, ${x.title}`, status: map.status, tone: map.tone, by: `Rules engine, rule pack ${x.rulePack}`,
+      rules: [['Law', 'URSSAF 2026 travel restaurant meal cap: €21.40/meal tax-free'], ['Tax', 'Flat-rate excess above €21.40 subject to URSSAF social charges'], ['Client policy', 'Travel meal allowance up to €30.00/meal'], ['Alternative', 'Itemized receipt allows actual-cost reimbursement (frais réels)']],
+      payTitle: 'Tax & payout split', pay: map.pay, total: map.total, route: map.route, routeNote: map.note,
+      explain: map.explain, fallback: `This meal claim was checked against rule pack ${x.rulePack}.`,
+      questions: ['Why is €8.60 taxable?', 'When will I be reimbursed?'], audit: hash(x.id + st),
+      raw: { request_id: `exp_${x.id}`, rule_pack_version: x.rulePack, verdict: st === 'needs_meal' ? 'SOFT_WARN_MEAL_CAP' : 'PASS', routing: map.route, urssaf_cap_eur: 21.4, claimed_eur: 30, tax_free_eur: st === 'actual' ? 30 : 21.4, taxable_excess_eur: st === 'actual' ? 0 : 8.6 } };
+  }
   const jp = x.id === 'jp';
   return { kicker: `Expense, ${x.title}`, status: 'Ready, fast payout', tone: 'pass', by: `Rules engine, rule pack ${x.rulePack}`,
     rules: jp ? [['Law', 'Rail fares under ¥30,000 need no qualified invoice'], ['Tax', 'Business travel reimbursed tax-free'], ['Client policy', 'Standard class rail'], ['Pebl policy', 'Paid twice a month']]
@@ -807,6 +840,7 @@ function renderTop() {
 function timeView() {
   const key = S.empKey, e = EMPLOYEES[key], r = evaluate(key), hrs = S.hours[key], sub = S.submitted[key];
   const forfait = key === 'fr' && S.frForfait;
+  const exempt = key === 'us' && S.usExempt;
   const chips = Object.entries(EMPLOYEES).map(([k, x]) => `<button class="chip" data-emp="${k}" aria-pressed="${k === key}">${x.flag} ${x.first}, ${x.city}</button>`).join('');
   const dayCells = DAYS.map(([d, n], i) => {
     const h = hrs[i], isHol = S.friHoliday && i === 4, scale = 13;
@@ -830,6 +864,8 @@ function timeView() {
   const facts = `<div class="facts">${r.facts.map(([k, v]) => `<div class="fact"><b>${v}</b>${k}</div>`).join('')}</div>`;
   const forfaitPanel = `<div class="limits" style="margin-top:22px;">${meters}
     <label class="confirm"><input type="checkbox" id="frRest" ${S.frRest ? 'checked' : ''} ${sub ? 'disabled' : ''}/> I had at least 11 hours' rest each day and 35 hours each week</label>${facts}</div>`;
+  const exemptPanel = `<div class="limits" style="margin-top:22px;">${meters}
+    <p class="small muted" style="margin-top:12px;">Salaried exempt under federal FLSA (29 CFR §541) and California Labor Code §515. Hours are tracked for project allocation only; fixed weekly pay ($2,400.00) auto-clears.</p>${facts}</div>`;
 
   let action = '';
   if (sub) {
@@ -852,14 +888,15 @@ function timeView() {
   const options = sub ? '' : `<div class="options">
       <label><input type="checkbox" id="holToggle" ${S.friHoliday ? 'checked' : ''}/> ${e.holidayLabel}</label>
       ${key === 'fr' ? `<label><input type="checkbox" id="forfaitToggle" ${S.frForfait ? 'checked' : ''}/> Contract: forfait jours (218 days a year)</label>` : ''}
-      ${key === 'us' ? `<label><input type="checkbox" id="mealToggle" ${S.usMeal ? 'checked' : ''}/> Missed meal break on Wednesday</label>` : ''}
-      ${forfait ? '' : `<span class="try">Try: <button data-preset="ok">within limits</button><button data-preset="near">near a limit</button><button data-preset="over">over a limit</button></span>`}
+      ${key === 'us' ? `<label><input type="checkbox" id="exemptToggle" ${S.usExempt ? 'checked' : ''}/> Contract: FLSA exempt (salaried)</label>` : ''}
+      ${key === 'us' && !exempt ? `<label><input type="checkbox" id="mealToggle" ${S.usMeal ? 'checked' : ''}/> Missed meal break on Wednesday</label>` : ''}
+      ${(forfait || exempt) ? '' : `<span class="try">Try: <button data-preset="ok">within limits</button><button data-preset="near">near a limit</button><button data-preset="over">over a limit</button></span>`}
     </div>`;
 
   return `<h1>Week of December 14</h1>
     <p class="lede">${e.name}, ${e.role}. Employed through ${e.entity} for ${e.client}.</p>
     <div class="switch-row"><span class="label">Demo employee</span>${chips}</div>
-    ${forfait ? forfaitPanel : `<div class="week">${dayCells}</div>
+    ${forfait ? forfaitPanel : exempt ? exemptPanel : `<div class="week">${dayCells}</div>
     <div class="section"><div class="section-head"><h2>Limits</h2><span class="small muted">Checked as you type</span></div><div class="limits">${meters}${facts}</div></div>`}
     <div class="section">${action}${options}</div>`;
 }
@@ -892,12 +929,20 @@ function leaveView() {
 function expenseView() {
   const x = S.expenses.find(z => z.id === S.expenseId);
   const rows = S.expenses.map(z => {
-    const st = z.state === 'needs' ? '<span class="status warn">Needs a full invoice</span>' : z.state === 'without' ? '<span class="status neutral">Grossed up</span>' : '<span class="status pass">Fast payout</span>';
+    const st = z.state === 'needs' ? '<span class="status warn">Needs a full invoice</span>'
+      : z.state === 'needs_meal' ? '<span class="status warn">Over €21.40 cap</span>'
+      : z.state === 'without' ? '<span class="status neutral">Grossed up</span>'
+      : z.state === 'split' ? '<span class="status pass">Split for payroll</span>'
+      : '<span class="status pass">Fast payout</span>';
     return `<div class="row" role="button" tabindex="0" data-exp="${z.id}" aria-selected="${z.id === S.expenseId}"><div><div class="row-title">${z.flag} ${z.title}</div><div class="row-sub">${z.who}, ${z.when}</div></div><div class="row-right">${st}<span class="amount">${z.amount}</span></div></div>`;
   }).join('');
-  const fields = (x.state === 'fixed' && x.fixedFields) ? x.fixedFields : x.fields;
+  const fields = (x.state === 'actual' && x.actualFields) ? x.actualFields : ((x.state === 'fixed' || x.state === 'split') && x.fixedFields) ? x.fixedFields : x.fields;
   const read = `<div class="receipt-read">${fields.map(([k, v]) => `<div class="field ${v === null ? 'missing' : ''}"><div class="k">${k}</div><div class="v">${v === null ? 'Missing' : esc(v)}</div></div>`).join('')}</div>`;
-  const acts = x.id === 'de' && x.state === 'needs' ? `<div class="actions"><button class="btn primary" id="fixExp">Upload full invoice</button><button class="btn outline" id="submitWithout">Submit without it</button></div>` : '';
+  const acts = x.id === 'de' && x.state === 'needs'
+    ? `<div class="actions"><button class="btn primary" id="fixExp">Upload full invoice</button><button class="btn outline" id="submitWithout">Submit without it</button></div>`
+    : x.id === 'fr' && x.state === 'needs_meal'
+    ? `<div class="actions"><button class="btn primary" id="splitMeal">Apply €21.40 / €8.60 split</button><button class="btn outline" id="uploadMealReceipt">Upload itemized receipt (actual cost)</button></div>`
+    : '';
   return `<h1>Expenses</h1>
     <p class="lede">Alfie reads each receipt and the rules engine checks it against local VAT, meal and mileage rules before it reaches your manager. Capture still happens in Expensify.</p>
     <div class="section"><div class="list">${rows}</div></div>
@@ -1073,6 +1118,7 @@ function alfieAnswer(q) {
   } else if (l.includes('reminder') || l.includes('holiday')) a = 'In Germany, unused holiday can only lapse if your employer reminded you in good time, in writing, to take it. This is that reminder. Because it\'s late in the year, any 2026 days you can\'t take by Dec 31 stay on your 2027 balance.';
   else if (l.includes('medical') || l.includes('certificate')) a = 'Only your Pebl specialist sees the document. Your manager and the client admin see the dates and the decision, never medical details. Health data is special-category data under GDPR Art. 9.';
   else if (l.includes('invoice') || l.includes('vat')) a = 'For restaurant bills over €250, German VAT rules need a full invoice with the restaurant\'s tax number or VAT ID. For any business meal, Pebl also needs who attended and why. With both, Pebl can reclaim the VAT and you\'re paid on the fast twice-monthly path.';
+  else if (l.includes('8.60') || l.includes('meal') || l.includes('cap') || l.includes('urssaf')) a = 'Under URSSAF\'s 2026 scale, a flat-rate travel meal allowance at a restaurant is exempt from tax and social charges up to €21.40. Paying €30 flat means the extra €8.60 has to be taxed through French payroll — or you can upload the itemized restaurant receipt to claim the actual cost tax-free.';
   else if (l.includes('reimburs') || l.includes('when is this paid')) a = 'Compliant claims are paid on the next twice-monthly payout once your manager approves. Claims without the right documents are grossed up and paid with monthly payroll instead.';
   else if (l.includes('safe')) a = 'The rules engine already checked it against local law, the collective agreement, the client policy and the contract, in that order. Approving it sends it straight to payroll.';
   else if (l.includes('next')) a = 'A Pebl specialist has the prepared case and will decide before the payroll deadline. You\'ll see it move to "In payroll" once it\'s approved.';
@@ -1084,9 +1130,10 @@ function bind() {
   all('#nav button', b => b.addEventListener('click', () => { if (S.persona === 'employee') { S.module = b.dataset.mod; render(); } }));
   all('[data-emp]', b => b.addEventListener('click', () => { S.empKey = b.dataset.emp; S.softAck = false; render(); }));
   all('[data-day]', b => b.addEventListener('click', () => { const i = +b.dataset.day, k = S.empKey; S.hours[k][i] = Math.max(0, Math.min(16, S.hours[k][i] + +b.dataset.delta)); S.softAck = false; render(); }));
-  all('[data-preset]', b => b.addEventListener('click', () => { const k = S.empKey; S.hours[k] = [...EMPLOYEES[k].presets[b.dataset.preset]]; if (k === 'us') S.usMeal = b.dataset.preset === 'over'; S.softAck = false; render(); }));
+  all('[data-preset]', b => b.addEventListener('click', () => { const k = S.empKey; S.hours[k] = [...EMPLOYEES[k].presets[b.dataset.preset]]; if (k === 'us') { S.usMeal = b.dataset.preset === 'over'; S.usExempt = false; } S.softAck = false; render(); }));
   on('holToggle', 'change', ev => { S.friHoliday = ev.target.checked; render(); });
   on('forfaitToggle', 'change', ev => { S.frForfait = ev.target.checked; render(); });
+  on('exemptToggle', 'change', ev => { S.usExempt = ev.target.checked; if (S.usExempt) S.usMeal = false; S.softAck = false; render(); });
   on('mealToggle', 'change', ev => { S.usMeal = ev.target.checked; render(); });
   on('frRest', 'change', ev => { S.frRest = ev.target.checked; render(); });
   on('ackBox', 'change', ev => { S.softAck = ev.target.checked; render(); });
@@ -1115,6 +1162,8 @@ function bind() {
   all('[data-exp]', b => { const go = () => { S.expenseId = b.dataset.exp; render(); }; b.addEventListener('click', go); b.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } }); });
   on('fixExp', 'click', () => { S.expenses.find(z => z.id === 'de').state = 'fixed'; toast('Invoice read. This now qualifies for the twice-monthly payout.'); render(); });
   on('submitWithout', 'click', () => { S.expenses.find(z => z.id === 'de').state = 'without'; toast('Submitted. It will be grossed up and paid with January payroll.'); render(); });
+  on('splitMeal', 'click', () => { S.expenses.find(z => z.id === 'fr').state = 'split'; toast('Split applied: €21.40 tax-free + €8.60 taxable benefit in French payroll.'); render(); });
+  on('uploadMealReceipt', 'click', () => { S.expenses.find(z => z.id === 'fr').state = 'actual'; toast('Itemized receipt verified. €30.00 reimbursed tax-free on the fast path.'); render(); });
   // admin
   all('[data-qsel]', b => { const go = () => { S.adminSel = b.dataset.qsel; render(); }; b.addEventListener('click', ev => { if (ev.target.closest('button')) return; go(); }); b.addEventListener('keydown', ev => { if (ev.key === 'Enter') go(); }); });
   all('[data-approve]', b => b.addEventListener('click', () => { const q = S.queue.find(z => z.id === b.dataset.approve); q.status = 'PAYROLL_READY'; S.adminSel = q.id; S.autoCleared++; toast(`${q.who} approved for payroll.`); render(); }));

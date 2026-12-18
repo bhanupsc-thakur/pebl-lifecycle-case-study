@@ -225,6 +225,14 @@ export function runPolicyGraphGoldenEvals() {
         return { pass: under.verdict === 'PASS' && overBad.verdict === 'HARD_BLOCK' && overGood.verdict === 'PASS', actual: `¥14.2k=${under.verdict}, ¥35kNoID=${overBad.verdict}, ¥35kWithID=${overGood.verdict}` };
       }
     },
+    {
+      id: 'EXP-04', category: 'Phase 2 Expenses', name: 'France URSSAF 2026 meal cap (€21.40): €19 passes tax-free; €30 splits €21.40 exempt + €8.60 taxable',
+      run: () => {
+        const within = evaluateExpenseDeterministic({ country: 'FR', category: 'MEAL_ALLOWANCE', amount: 19.0 });
+        const over = evaluateExpenseDeterministic({ country: 'FR', category: 'MEAL_ALLOWANCE', amount: 30.0 });
+        return { pass: within.verdict === 'PASS' && within.taxableExcess === 0 && over.verdict === 'SOFT_WARN' && over.taxFreeAmount === 21.4 && over.taxableExcess === 8.6, actual: `€19=${within.verdict}, €30=${over.verdict} (€${over.taxFreeAmount} exempt + €${over.taxableExcess} taxable)` };
+      }
+    },
 
     // --- ARCHITECTURAL INVARIANTS & FAIL-SAFE ROUTING ---
     {

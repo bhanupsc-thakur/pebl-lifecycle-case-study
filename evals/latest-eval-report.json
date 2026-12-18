@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-17T06:24:16.392Z",
+  "generatedAt": "2026-12-18T17:18:44.659Z",
   "overallStatus": "PASS_ALL_LAUNCH_GATES",
   "summary": {
-    "layer2GoldenFixtures": "29/29 (100%)",
+    "layer2GoldenFixtures": "30/30 (100%)",
     "layer1ExtractionF1": "99.01% (gate ≥ 98.5%)",
     "layer1DateExactMatch": "100% (gate ≥ 99.5%)",
     "layer1AdversarialCatch": "100% (gate 100%)",
@@ -15,8 +15,8 @@
   "suites": {
     "layer2": {
       "suite": "Deterministic Rules Engine Golden Tests",
-      "total": 29,
-      "passed": 29,
+      "total": 30,
+      "passed": 30,
       "failed": 0,
       "passRatePct": 100,
       "gateThresholdPct": 100,
@@ -210,6 +210,13 @@
           "name": "Japan public rail transit: <¥30,000 exempt from Qualified Invoice; ≥¥30,000 requires T+13 invoice ID",
           "pass": true,
           "actual": "¥14.2k=PASS, ¥35kNoID=HARD_BLOCK, ¥35kWithID=PASS"
+        },
+        {
+          "id": "EXP-04",
+          "category": "Phase 2 Expenses",
+          "name": "France URSSAF 2026 meal cap (€21.40): €19 passes tax-free; €30 splits €21.40 exempt + €8.60 taxable",
+          "pass": true,
+          "actual": "€19=PASS, €30=SOFT_WARN (€21.4 exempt + €8.6 taxable)"
         },
         {
           "id": "INV-01",

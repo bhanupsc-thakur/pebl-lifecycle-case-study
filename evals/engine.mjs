@@ -326,6 +326,31 @@ export function evaluateExpenseDeterministic(input) {
     if (!valid) return { verdict: 'HARD_BLOCK', routingTier: 'TIER_1_INLINE_SELF_FIX', rulePack: 'JP-INV-2026.2', code: 'JP_INVALID_QUALIFIED_INVOICE_ID' };
     return { verdict: 'PASS', routingTier: 'TIER_0_AUTO_CLEAR', rulePack: 'JP-INV-2026.2', code: 'JP_QUALIFIED_INVOICE_VERIFIED' };
   }
+  if (country === 'FR' && category === 'MEAL_ALLOWANCE') {
+    // URSSAF 2026 flat-rate travel restaurant meal cap (indemnité de repas au restaurant en déplacement): €21.40/meal
+    const cap = 21.40;
+    if (amount > cap) {
+      const taxableExcess = roundCurrency(amount - cap, 'EUR');
+      return {
+        verdict: 'SOFT_WARN',
+        routingTier: 'TIER_1_INLINE_SELF_FIX',
+        rulePack: 'FR-URSSAF-2026.1',
+        code: 'FR_URSSAF_MEAL_CAP_EXCEEDED',
+        capEur: cap,
+        taxFreeAmount: cap,
+        taxableExcess
+      };
+    }
+    return {
+      verdict: 'PASS',
+      routingTier: 'TIER_0_AUTO_CLEAR',
+      rulePack: 'FR-URSSAF-2026.1',
+      code: 'FR_URSSAF_MEAL_WITHIN_CAP',
+      capEur: cap,
+      taxFreeAmount: roundCurrency(amount, 'EUR'),
+      taxableExcess: 0
+    };
+  }
   if (country === 'GB' && category === 'MILEAGE') {
     const underCapMiles = Math.max(0, Math.min(miles, 10000 - ytdMiles));
     const overCapMiles = Math.max(0, miles - underCapMiles);
